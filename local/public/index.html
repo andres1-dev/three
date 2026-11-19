@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Reporte y Seguimiento de Novedades | Grupo TDM</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://local.soporte1grupotdm.workers.dev; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com;">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+
+    <!-- Prevenir caché -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#3b82f6">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Novedades TDM">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+
+    <!-- External Styles -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-logo">
+                <img src="assets/icons/app.svg" alt="Logo Grupo TDM" width="80" height="80">
+            </div>
+            <h1 id="headerMainTitle">Reporte de Novedades</h1>
+            <h2 id="headerSubtitle">GRUPO TDM</h2>
+        </div>
+
+        <!-- Form Content -->
+        <div class="form-content">
+
+            <!-- ========================================== -->
+            <!-- VISTA 1: REPORTAR NOVEDAD (FORMULARIO)    -->
+            <!-- ========================================== -->
+            <div id="view-reportar">
+                <!-- Progress Indicator -->
+                <div class="step-indicator">
+                    <div class="step active" id="step1">
+                        <div class="step-circle">1</div>
+                        <div class="step-label">Buscar</div>
+                    </div>
+                    <div class="step" id="step2">
+                        <div class="step-circle">2</div>
+                        <div class="step-label">Confirmar</div>
+                    </div>
+                    <div class="step" id="step3">
+                        <div class="step-circle">3</div>
+                        <div class="step-label">Detalles</div>
+                    </div>
+                    <div class="step" id="step4">
+                        <div class="step-circle">4</div>
+                        <div class="step-label">Enviar</div>
+                    </div>
+                    <div class="step" id="step5">
+                        <div class="step-circle"><i class="fas fa-check"></i></div>
+                        <div class="step-label">Realizado</div>
+                    </div>
+                </div>
+
+                <form id="novedadForm">
+                    <!-- Sección 1: Búsqueda de OP -->
+                    <div id="seccionBusqueda">
+                        <div class="section-title">Buscar Registro</div>
+                        <div class="section-description">
+                            Ingresa el número de tu Orden de Producción (OP) o número del LOTE para cargar los datos e iniciar tu reporte.
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                Orden de Producción (OP) o Número del LOTE <span class="required">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-search input-icon"></i>
+                                <input type="number" id="opSearchInput" class="form-control"
+                                    placeholder="Ingresa la orden de producción o lote..." required inputmode="numeric"
+                                    pattern="[0-9]*">
+                            </div>
+                            <div class="error-message" id="opError">Este campo es obligatorio para continuar</div>
+                        </div>
+
+                        <button type="button" id="btnBuscarOP" class="btn-primary">
+                            <i class="fas fa-search"></i>
+                            <span>Buscar</span>
+                        </button>
+                    </div>
+
+                    <!-- Sección 1.5: Selección de Planta/Productora (Multi-productora) -->
+                    <div id="seccionSeleccionOP" class="hidden">
+                        <div class="section-title">Selecciona tu Planta / Productora</div>
+                        <div class="section-description">
+                            Tu búsqueda #<strong id="opDisplay">0000</strong> está registrada en múltiples plantas o productoras.
+                            Selecciona a continuación la que te corresponde:
+                        </div>
+
+                        <div id="opCardsContainer" class="op-cards-grid">
+                            <!-- Las tarjetas se cargarán dinámicamente -->
+                        </div>
+
+                        <div style="margin-top: 24px; text-align: center;">
+                            <button type="button" id="btnVolverIdentificacion" class="btn-secondary">
+                                <i class="fas fa-arrow-left"></i>
+                                <span>Volver a Buscar</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sección 2: Información del Producto (Sin datos de planta/taller) -->
+                    <div id="seccionDetalles" class="hidden">
+                        <div class="section-title">Información del Producto</div>
+                        <div class="section-description">
+                            Verifica que los datos coincidan con tu orden de producción o lote. Si algo no es correcto, puedes regresar y realizar una nueva búsqueda.
+                        </div>
+
+                        <div id="infoSalidaChipRow" style="display:none; margin-bottom:10px;">
+                            <span id="infoSalidaChip"></span>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="info-row">
+                                <span class="info-label">Planta:</span>
+                                <span class="info-value" id="infoPlanta">-</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Referencia:</span>
+                                <span class="info-value" id="infoReferencia">-</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Orden de Producción:</span>
+                                <span class="info-value" id="infoOP">-</span>
+                            </div>
+                            <div class="info-row" id="infoProcesoRow" style="display: none;">
+                                <span class="info-label">Proceso:</span>
+                                <span class="info-value" id="infoProceso">-</span>
+                            </div>
+                            <div class="info-row" id="infoCantidad">
+                                <span class="info-label">Cantidad:</span>
+                                <span class="info-value" id="infoCantidadVal">-</span>
+                            </div>
+                            <div class="info-row" id="infoPrendaRow" style="display: none;">
+                                <span class="info-label">Tipo de Prenda:</span>
+                                <span class="info-value" id="infoPrenda">-</span>
+                            </div>
+                            <div class="info-row" id="infoGeneroRow" style="display: none;">
+                                <span class="info-label">Género:</span>
+                                <span class="info-value" id="infoGenero">-</span>
+                            </div>
+                            <div class="info-row" id="infoCuentoRow" style="display: none;">
+                                <span class="info-label">Cuento:</span>
+                                <span class="info-value" id="infoCuento">-</span>
+                            </div>
+                            <div class="info-row" id="infoSalidaRow" style="display: none;">
+                                <span class="info-label">Fecha de Salida:</span>
+                                <span class="info-value" id="infoSalida">-</span>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 12px; margin-top: 32px;">
+                            <button type="button" id="btnVolverBusqueda" class="btn-secondary" style="flex: 1;">
+                                <i class="fas fa-arrow-left"></i>
+                                <span>Volver</span>
+                            </button>
+                            <button type="button" id="btnConfirmarProducto" class="btn-primary" style="flex: 2;">
+                                <i class="fas fa-arrow-right"></i>
+                                <span>Continuar</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sección 3: Detalles de la Novedad -->
+                    <div id="seccionNovedadDetalles" class="hidden">
+                        <div class="section-title">Detalles de la Novedad</div>
+                        <div class="section-description">
+                            Completa la información sobre la incidencia que deseas reportar.
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                Área de Servicios <span class="required">*</span>
+                                <span class="helper-text">Selecciona el área relacionada con la novedad</span>
+                            </label>
+                            <div class="input-wrapper select-wrapper">
+                                <i class="fas fa-building input-icon"></i>
+                                <select id="area" class="form-control" required>
+                                    <option value="">Seleccione un área...</option>
+                                    <option value="INSUMOS">Insumos</option>
+                                    <option value="CORTE">Corte</option>
+                                    <option value="TELAS">Telas</option>
+                                    <option value="CODIGOS">Códigos</option>
+                                    <option value="DISEÑO">Diseño</option>
+                                    <option value="OTROS">Otros</option>
+                                </select>
+                            </div>
+                            <div class="error-message" id="areaError">Por favor selecciona un área</div>
+                        </div>
+
+                        <div id="tipoNovedadGroup" class="form-group hidden field-locked">
+                            <label class="form-label">
+                                Tipo de Novedad <span class="required">*</span>
+                                <span class="helper-text">Especifica el tipo de incidencia</span>
+                            </label>
+                            <div class="input-wrapper select-wrapper">
+                                <i class="fas fa-tag input-icon"></i>
+                                <select id="tipoNovedad" class="form-control">
+                                    <option value="">Seleccione un tipo...</option>
+                                    <option value="FALTANTE">Faltante</option>
+                                    <option value="IMPERFECTO">Imperfecto</option>
+                                    <option value="PERDIDA">Pérdida</option>
+                                    <option value="CAMBIO">Cambio</option>
+                                </select>
+                            </div>
+                            <div class="error-message" id="tipoError">Por favor selecciona un tipo de novedad</div>
+                        </div>
+
+                        <!-- INSUMOS -->
+                        <div id="tipoInsumoGroup" class="form-group hidden field-locked">
+                            <label class="form-label">
+                                Insumos Solicitados <span class="required">*</span>
+                                <span class="helper-text">Puedes escribir para filtrar o agregar un insumo personalizado</span>
+                            </label>
+                            <div id="insumosList"></div>
+                            <button type="button" class="btn-add-item" id="btnAddInsumo">
+                                <i class="fas fa-plus"></i>
+                                <span>Agregar Insumo</span>
+                            </button>
+                        </div>
+
+                        <!-- CORTE -->
+                        <div id="tipoCorteGroup" class="form-group hidden field-locked">
+                            <label class="form-label">
+                                Piezas de Corte <span class="required">*</span>
+                                <span class="helper-text">Puedes escribir para filtrar o agregar una pieza personalizada</span>
+                            </label>
+                            <div id="corteList"></div>
+                            <button type="button" class="btn-add-item" id="btnAddCorte">
+                                <i class="fas fa-plus"></i>
+                                <span>Agregar Pieza</span>
+                            </button>
+                        </div>
+
+                        <!-- TELAS -->
+                        <div id="tipoTelasGroup" class="form-group hidden field-locked">
+                            <label class="form-label">
+                                Imperfecciones en Telas <span class="required">*</span>
+                                <span class="helper-text">Puedes escribir para filtrar o agregar una imperfección personalizada</span>
+                            </label>
+                            <div id="telasList"></div>
+                            <button type="button" class="btn-add-item" id="btnAddTela">
+                                <i class="fas fa-plus"></i>
+                                <span>Agregar Imperfección</span>
+                            </button>
+                        </div>
+
+                        <!-- CÓDIGOS -->
+                        <div id="tipoCodigosGroup" class="form-group hidden field-locked">
+                            <label class="form-label">
+                                Solicitud de Códigos <span class="required">*</span>
+                                <span class="helper-text">Selecciona el tipo de solicitud</span>
+                            </label>
+
+                            <div class="input-wrapper select-wrapper" style="margin-bottom: 20px;">
+                                <i class="fas fa-barcode input-icon"></i>
+                                <select id="codigosTipoSolicitud" class="form-control">
+                                    <option value="" disabled selected>Seleccione...</option>
+                                    <option value="LOTE_COMPLETO">Lote Completo</option>
+                                    <option value="UNIDADES">Unidades Específicas</option>
+                                </select>
+                            </div>
+
+                            <div id="codigosLoteCompletoGroup" class="hidden" style="margin-bottom: 20px;">
+                                <label class="form-label">Cantidad Total del Lote</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-hashtag input-icon"></i>
+                                    <input type="number" id="codigosCantidadTotal" class="form-control" readonly>
+                                </div>
+                            </div>
+
+                            <div id="codigosUnidadesGroup" class="hidden">
+                                <div id="codigosList" style="margin-bottom: 12px;"></div>
+                                <button type="button" class="btn-add-item" id="btnAddCodigo">
+                                    <i class="fas fa-plus"></i>
+                                    <span>Agregar Unidad</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- CANTIDAD NORMAL -->
+                        <div id="cantidadNormalGroup" class="form-group hidden field-locked">
+                            <label class="form-label">
+                                Cantidad Solicitada <span class="required">*</span>
+                                <span class="helper-text">Ingresa la cantidad de unidades</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-hashtag input-icon"></i>
+                                <input type="number" id="cantidadNormal" class="form-control" min="1" placeholder="Cantidad">
+                            </div>
+                            <div class="error-message" id="cantidadError">Por favor ingresa la cantidad</div>
+                        </div>
+
+                        <div style="display: flex; gap: 12px; margin-top: 32px;">
+                            <button type="button" id="btnVolverConfirmacion" class="btn-secondary" style="flex: 1;">
+                                <i class="fas fa-arrow-left"></i>
+                                <span>Volver</span>
+                            </button>
+                            <button type="button" id="btnContinuar" class="btn-primary" style="flex: 2;">
+                                <i class="fas fa-arrow-right"></i>
+                                <span>Continuar</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sección 4: Información Adicional y Notificaciones -->
+                    <div id="seccionAdicional" class="hidden">
+                        <div class="section-title">Información Adicional</div>
+                        <div class="section-description">
+                            Agrega detalles adicionales, evidencia fotográfica y configura tus preferencias de notificación.
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                Descripción de la Novedad
+                                <span id="descripcionBadge" class="optional-badge">Opcional</span>
+                                <span class="helper-text">Cuéntanos qué pasó y cualquier detalle que consideres importante</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <textarea id="descripcion" class="form-control textarea-clean"
+                                    placeholder="Escribe aquí los detalles de lo que ocurrió..." maxlength="1000"></textarea>
+                            </div>
+                            <div class="error-message" id="descripcionError">La descripción debe tener al menos 10 caracteres</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                Imagen de Soporte
+                                <span class="optional-badge">Opcional</span>
+                                <span class="helper-text">JPG, PNG o GIF • Máximo 5MB</span>
+                            </label>
+                            <div class="file-upload">
+                                <input type="file" id="imagen" accept="image/jpeg,image/png,image/gif">
+                                <label for="imagen" class="file-upload-label">
+                                    <div class="file-upload-icon">
+                                        <i class="fas fa-image"></i>
+                                    </div>
+                                    <div class="file-upload-text">
+                                        <strong>Selecciona una imagen</strong>
+                                        <span>o arrástrala aquí</span>
+                                    </div>
+                                </label>
+                            </div>
+                            <div id="filePreview" class="hidden"></div>
+                            <div class="error-message" id="imagenError">El archivo debe ser una imagen válida (máx. 5MB)</div>
+                        </div>
+
+                        <!-- Card de Notificación por Correo (Opcional) -->
+                        <div class="notif-toggle-card" id="notifToggleCard">
+                            <div class="notif-toggle-header" id="notifToggleHeader">
+                                <div class="notif-toggle-info">
+                                    <i class="fas fa-bell"></i>
+                                    <div>
+                                        <div class="notif-toggle-title">Notificaciones por correo</div>
+                                        <div class="notif-toggle-subtitle">Te avisaremos cuando haya actualizaciones sobre tu novedad</div>
+                                    </div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="notifToggle">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+
+                            <!-- Estado: correo ya registrado (no se muestra el correo) -->
+                            <div class="notif-registered-wrap hidden" id="notifRegisteredWrap">
+                                <div class="notif-registered-msg">
+                                    <span>
+                                        Tu correo de notificación está registrado. Puedes activar o desactivar las notificaciones con el botón de arriba.
+                                        <button type="button" class="btn-link-inline" id="btnEliminarDatos" style="display:block; margin-top:6px; font-size:0.7rem; color:#94a3b8;">
+                                            Solicitar eliminación de mis datos personales
+                                        </button>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Estado: correo nuevo (primera vez) -->
+                            <div class="notif-email-input-wrap hidden" id="notifEmailWrap">
+                                <label class="form-label" style="margin-bottom: 6px;">
+                                    Correo electrónico <span class="required">*</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-envelope input-icon"></i>
+                                    <input type="email" id="correoNotificacionInput" class="form-control"
+                                        placeholder="ejemplo@correo.com" maxlength="100">
+                                </div>
+                                <div class="error-message" id="correoNotifError">Ingresa un correo electrónico válido</div>
+                                <p class="notif-privacy-note">
+                                    Al ingresar tu correo aceptas nuestra
+                                    <button type="button" class="btn-link-inline" id="btnPoliticaDatos">política de tratamiento de datos personales</button>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 12px; margin-top: 32px;">
+                            <button type="button" id="btnVolverDetalles" class="btn-secondary" style="flex: 1;">
+                                <i class="fas fa-arrow-left"></i>
+                                <span>Volver</span>
+                            </button>
+                            <button type="submit" id="btnSubmit" class="btn-primary" style="flex: 2;">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Enviar Reporte</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sección 5: Confirmación de Envío -->
+                    <div id="seccionExito" class="hidden">
+                        <div style="text-align: center; padding: 60px 20px;">
+                            <div style="width: 80px; height: 80px; margin: 0 auto 24px; border: 3px solid #1e8e3e; border-radius: 50%; display: flex; align-items: center; justify-content: center; animation: successPulse 0.6s ease;">
+                                <i class="fas fa-check" style="font-size: 40px; color: #1e8e3e;"></i>
+                            </div>
+
+                            <h2 style="font-size: 1.5rem; font-weight: 600; color: #202124; margin-bottom: 12px;">
+                                Reporte Enviado
+                            </h2>
+
+                            <p style="font-size: 1rem; color: #5f6368; margin-bottom: 32px; line-height: 1.6;">
+                                Su novedad ha sido registrada exitosamente en el sistema
+                            </p>
+
+                            <div style="background: #f8f9fa; padding: 16px; border-radius: 8px; margin-bottom: 32px; max-width: 400px; margin-left: auto; margin-right: auto;">
+                                <div style="font-size: 0.75rem; color: #80868b; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">
+                                    Número de Reporte
+                                </div>
+                                <div id="novedadIdDisplay" style="font-size: 1.25rem; font-weight: 600; color: #202124; font-family: 'Courier New', monospace;">
+                                    NOV-XXXXXXXX
+                                </div>
+                            </div>
+
+                            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                                <button type="button" id="btnVerSeguimientoCreado" class="btn-primary" style="max-width: 240px;">
+                                    <i class="fas fa-search-location"></i>
+                                    <span>Ver Seguimiento</span>
+                                </button>
+                                <button type="button" id="btnNuevoReporte" class="btn-secondary" style="max-width: 240px;">
+                                    <i class="fas fa-plus"></i>
+                                    <span>Nuevo Reporte</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- VISTA 2: SEGUIMIENTO DE NOVEDAD           -->
+            <!-- ========================================== -->
+            <div id="view-seguimiento" class="hidden">
+                <!-- Barra superior de navegación de Seguimiento -->
+                <div id="seg-top-bar" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:12px;">
+                    <button type="button" id="btnVolverAlFormulario" class="btn-secondary" style="padding:8px 16px; font-size:0.85rem; width:auto;">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Registrar Nueva Novedad</span>
+                    </button>
+                    <button id="refresh-btn" type="button"
+                        style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:#fff;border:1px solid #dadce0;border-radius:20px;font-size:0.8rem;font-weight:500;color:#5f6368;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s;">
+                        <i class="fas fa-sync-alt" style="font-size:0.75rem;"></i>
+                        <span>Actualizar</span>
+                    </button>
+                </div>
+
+                <div id="seg-count" class="seg-count" style="display:none;"></div>
+
+                <!-- Contenedor principal de tarjetas de seguimiento -->
+                <div id="tracking-container">
+                    <div class="seg-state-box">
+                        <i class="fas fa-search-location"></i>
+                        <div class="title">Consulta tu novedad</div>
+                        <div class="sub">Cargando información del reporte...</div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /form-content -->
+
+        <!-- Footer Minimalista -->
+        <footer class="app-footer">
+            <div class="app-footer-brand">
+                <span>Developed by <strong class="dev-name">Andrés Mendoza</strong></span>
+                <span class="ai-badge-mini"><i class="fas fa-bolt"></i> Powered by AI</span>
+            </div>
+            <div class="app-footer-links">
+                <button type="button" class="app-footer-link" id="btnFooterPolitica">
+                    <i class="fas fa-shield-alt"></i> Política y Tratamiento de Datos
+                </button>
+            </div>
+        </footer>
+    </div><!-- /container -->
+
+    <!-- Chat Modal Component -->
+    <div id="chatModal" class="chat-modal hidden">
+        <div class="chat-modal-content">
+            <div class="chat-modal-header">
+                <div>
+                    <div class="chat-modal-title">Chat de la Novedad</div>
+                    <div class="chat-modal-subtitle" id="chatModalSubtitle">Planta - OP</div>
+                </div>
+                <button type="button" class="chat-modal-close" id="chatModalClose" aria-label="Cerrar chat">&times;</button>
+            </div>
+            <div class="chat-modal-body" id="chatMessages">
+                <div class="chat-empty">
+                    <div class="chat-empty-icon">
+                        <i class="far fa-comments"></i>
+                    </div>
+                    <div class="chat-empty-title">Sin mensajes aún</div>
+                    <p class="chat-empty-desc">Escribe un mensaje para comunicarte con el equipo de calidad.</p>
+                </div>
+            </div>
+            <div class="chat-img-preview-wrap" id="chatImgPreviewWrap">
+                <img id="chatImgPreview" src="" alt="Vista previa de adjunto">
+                <button type="button" class="chat-img-preview-remove" id="chatImgPreviewRemove">&times;</button>
+            </div>
+            <div class="chat-modal-footer">
+                <input type="file" id="chatFileInput" accept="image/*" style="display:none;">
+                <button type="button" class="chat-attach-btn" id="chatAttachBtn" title="Adjuntar imagen">
+                    <i class="fas fa-paperclip"></i>
+                </button>
+                <textarea id="chatInput" class="chat-textarea" placeholder="Escribe un mensaje..." rows="1"></textarea>
+                <button type="button" class="chat-send-btn" id="chatSendBtn" title="Enviar mensaje">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="src/config.js"></script>
+    <script src="src/api.js"></script>
+    <script src="src/form.js"></script>
+    <script src="src/tracking.js"></script>
+    <script src="src/app.js"></script>
+</body>
+
+</html>

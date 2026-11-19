@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --c-primary: #6366f1;
+      --c-accent:  #4f46e5;
+      --c-bg:      #f8fafc;
+      --c-surface: #ffffff;
+      --c-border:  #e2e8f0;
+      --c-text:    #1e293b;
+      --c-muted:   #64748b;
+      --c-sub:     #94a3b8;
+      --c-ok:      #22c55e;
+      --c-ok-dim:  #dcfce7;
+      --c-ok-dark: #166534;
+      --radius:    14px;
+      --shadow:    0 1px 4px rgba(0,0,0,.07), 0 4px 16px rgba(0,0,0,.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--c-bg);
+      color: var(--c-text);
+      min-height: 100dvh;
+      padding-top: calc(52px + env(safe-area-inset-top));
+      padding-bottom: 60px;
+    }
+
+    /* ── Header de Control / App Header ── */
+    .app-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 52px;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 1rem;
+      padding-top: env(safe-area-inset-top);
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--c-border);
+      box-shadow: 0 1px 3px rgba(0,0,0,.04);
+      z-index: 99999;
+      text-align: center;
+    }
+    .app-header-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 44px;
+      max-width: 100%;
+    }
+    .app-header-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -.2px;
+      color: var(--c-text);
+      line-height: 1.25;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-header {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .15s ease;
+      font-family: inherit;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+    .btn-header-back {
+      left: 1rem;
+      color: #64748b;
+    }
+    .btn-header-back:active { background: #e2e8f0; }
+    .btn-header-back svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .btn-header-send {
+      right: 1rem;
+      color: var(--c-primary);
+      font-size: 15px;
+    }
+    .btn-header-send:hover:not(:disabled) {
+      background: rgba(99,102,241,.1);
+      color: var(--c-accent);
+    }
+    .btn-header-send:active:not(:disabled) {
+      background: rgba(99,102,241,.2);
+    }
+    .btn-header-send:disabled {
+      opacity: .35;
+      cursor: not-allowed;
+    }
+    .btn-header-send.loading {
+      opacity: .75;
+      pointer-events: none;
+    }
+    .btn-header-send.success {
+      color: #166534;
+      background: var(--c-ok-dim);
+      pointer-events: none;
+    }
+
+    /* ── Wrapper ── */
+    .wrapper {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    #main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+
+    /* ── Toast ── */
+    #toast {
+      position: fixed;
+      top: 16px; left: 50%;
+      transform: translateX(-50%) translateY(-90px);
+      background: var(--c-text);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: .875rem; font-weight: 500;
+      z-index: 9999;
+      box-shadow: var(--shadow);
+      transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+    #toast.ok   { background: #166534; }
+    #toast.err  { background: #991b1b; }
+
+    /* ── States ── */
+    .state-box {
+      background: var(--c-surface);
+      border-radius: var(--radius);
+      padding: 56px 24px;
+      text-align: center;
+      border: 1px solid var(--c-border);
+    }
+    .state-box .st-icon { font-size: 2rem; color: var(--c-sub); margin-bottom: 14px; }
+    .state-box h2 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+    .state-box p  { font-size: .875rem; color: var(--c-muted); line-height: 1.55; }
+
+    .spinner {
+      width: 36px; height: 36px;
+      border: 3px solid var(--c-border);
+      border-top-color: var(--c-primary);
+      border-radius: 50%;
+      animation: spin .75s linear infinite;
+      margin: 0 auto 14px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ════════════════════════════════════
+       INFO DE LA CITA & CUENTA REGRESIVA
+    ════════════════════════════════════ */
+    .cita-info {
+      background: var(--c-surface);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .ci-header-row {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--c-border);
+      background: #fafbfc;
+    }
+    .ci-ref-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .ci-ref-badge {
+      font-size: .92rem;
+      font-weight: 700;
+      color: var(--c-text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ci-orden-sub {
+      font-size: .75rem;
+      color: var(--c-muted);
+      font-weight: 500;
+    }
+    .ci-disp-box {
+      text-align: right;
+    }
+    .ci-disp-num {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--c-primary);
+      line-height: 1.1;
+    }
+    .ci-disp-lbl {
+      font-size: .68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--c-sub);
+    }
+
+    .ci-meta-row {
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--c-surface);
+    }
+    .ci-date-compact {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--c-text);
+    }
+    .ci-date-compact i {
+      color: var(--c-primary);
+      font-size: .85rem;
+    }
+
+    .ci-countdown {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 500;
+      background: #f8fafc;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+    .ci-countdown.active {
+      background: #f8fafc;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+    .ci-countdown.active i {
+      color: var(--c-primary);
+    }
+    .ci-countdown.urgent {
+      background: #fef2f2;
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+    .ci-countdown.urgent i {
+      color: #dc2626;
+    }
+    .ci-countdown.expired {
+      background: #f8fafc;
+      color: #94a3b8;
+      border-color: #e2e8f0;
+    }
+    @keyframes pulse-countdown {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .72; }
+    }
+
+    /* Botones de fotos */
+    .foto-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--c-border);
+      background: #fafbfc;
+    }
+    .foto-btn {
+      background: var(--c-surface);
+      border: 1.5px solid var(--c-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: .84rem;
+      font-weight: 600;
+      color: var(--c-text);
+      transition: all .18s;
+      text-align: left;
+    }
+    .foto-btn:hover { border-color: var(--c-primary); background: #eef2ff; color: var(--c-primary); }
+    .foto-btn .foto-ico {
+      width: 32px; height: 32px;
+      background: #eef2ff;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--c-primary);
+      font-size: .9rem;
+      flex-shrink: 0;
+    }
+    .foto-btn .foto-txt span { display: block; font-size: .68rem; font-weight: 400; color: var(--c-muted); margin-top: 1px; }
+    .foto-btn.no-foto { opacity: .45; cursor: default; pointer-events: none; }
+
+    /* ════════════════════════════════════
+       LIGHTBOX
+    ════════════════════════════════════ */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 1000000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #lightbox.open { display: flex; }
+    .lightbox-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 92vw;
+      max-height: 86vh;
+    }
+    .lightbox-wrap img {
+      max-width: 92vw;
+      max-height: 86vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.6);
+      display: block;
+    }
+    #lightbox-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 36px;
+      height: 36px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(4px);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 50%;
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,.4);
+      z-index: 10;
+      transition: transform .15s, background .15s;
+    }
+    #lightbox-close:hover {
+      transform: scale(1.08);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    /* ════════════════════════════════════
+       PEDIDOS PREVIOS (MINIMALISTA)
+    ════════════════════════════════════ */
+    .pedidos-previos-card {
+      background: var(--c-surface);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .pp-card-header {
+      padding: 11px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--c-border);
+    }
+    .pp-card-title {
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--c-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pp-card-total {
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--c-primary);
+    }
+    .pp-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .pedido-previo-item {
+      padding: 12px 16px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .pedido-previo-item:last-child {
+      border-bottom: none;
+    }
+    .pp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .pp-cliente {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .pp-nombre {
+      font-size: .88rem;
+      font-weight: 500;
+      color: #334155;
+      line-height: 1.25;
+    }
+    .pp-cant {
+      font-size: .88rem;
+      color: var(--c-text);
+      white-space: nowrap;
+    }
+    .pp-cant strong {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--c-primary);
+    }
+    .pp-details {
+      margin-top: 8px;
+      font-size: .75rem;
+      color: var(--c-muted);
+    }
+    .pp-details summary {
+      cursor: pointer;
+      color: var(--c-primary);
+      font-weight: 600;
+      user-select: none;
+      outline: none;
+    }
+    .pp-det-content {
+      margin-top: 6px;
+      padding: 8px 12px;
+      background: #f8fafc;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: .75rem;
+      color: #475569;
+    }
+
+    /* ════════════════════════════════════
+       BLOQUES POR PASOS (WIZARD PROGRESSIVE)
+    ════════════════════════════════════ */
+    .step-card {
+      background: var(--c-surface);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: all .2s ease;
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .step-title {
+      font-size: .74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .step-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--c-primary);
+      color: #fff;
+      font-size: .64rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-tag-req {
+      font-size: .64rem;
+      font-weight: 500;
+      color: #e11d48;
+      background: #ffe4e6;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .step-tag-opt {
+      font-size: .64rem;
+      font-weight: 500;
+      color: var(--c-muted);
+      background: #f1f5f9;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* Select cliente */
+    .sel-cliente {
+      width: 100%;
+      padding: 12px 40px 12px 14px;
+      border: 1.5px solid var(--c-border);
+      border-radius: 10px;
+      font-size: .92rem;
+      font-weight: 400;
+      font-family: inherit;
+      color: #334155;
+      background: var(--c-surface);
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px;
+      cursor: pointer;
+      outline: none;
+      transition: border-color .18s;
+    }
+    .sel-cliente:focus,
+    .sel-cliente.selected { border-color: var(--c-primary); }
+    .sel-cliente.is-placeholder {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+    .sel-cliente option {
+      color: #334155 !important;
+      font-weight: 400;
+      background: #ffffff;
+    }
+    .sel-cliente option[value=""] {
+      color: #94a3b8 !important;
+      font-weight: 400;
+    }
+    .sel-cliente option:disabled {
+      color: #94a3b8 !important;
+      background: #f8fafc;
+      font-style: italic;
+    }
+
+    /* Chips cantidad */
+    .qty-chips {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      width: 100%;
+    }
+    .qty-chip {
+      height: 44px;
+      padding: 0;
+      border: 1.5px solid var(--c-border);
+      border-radius: 999px;
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--c-muted);
+      cursor: pointer;
+      user-select: none;
+      transition: all .15s;
+      background: var(--c-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qty-chip:hover { border-color: var(--c-primary); color: var(--c-primary); }
+    .qty-chip.active { border-color: var(--c-primary); background: var(--c-primary); color: #fff; }
+
+    .qty-input-wrap { position: relative; }
+    .qty-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--c-border);
+      border-radius: 10px;
+      font-size: 1.3rem; font-weight: 700;
+      font-family: inherit; color: var(--c-text);
+      outline: none;
+      transition: border-color .18s;
+      text-align: center;
+    }
+    .qty-input:focus { border-color: var(--c-primary); }
+    .qty-hint { font-size: .76rem; color: var(--c-muted); text-align: center; }
+
+    /* Exclusiones */
+    .subfield-title {
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--c-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .subfield-title span {
+      font-size: .68rem;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--c-sub);
+    }
+
+    .pills-wrap {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 4px 2px;
+      width: 100%;
+    }
+    .pills-wrap::-webkit-scrollbar {
+      display: none;
+    }
+    .pills-wrap::before,
+    .pills-wrap::after {
+      content: '';
+      margin: auto;
+    }
+    .pill {
+      flex-shrink: 0;
+      min-width: 48px;
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--c-border);
+      background: var(--c-surface);
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--c-text);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .15s ease;
+      white-space: nowrap;
+    }
+    .pill.excluded {
+      background: #fef2f2 !important;
+      border-color: #fca5a5 !important;
+      color: #b91c1c !important;
+      text-decoration: line-through;
+    }
+    .pill:not(.excluded) {
+      background: var(--c-surface);
+      border-color: var(--c-border);
+      color: var(--c-text);
+      text-decoration: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .pill:hover:not(.excluded) {
+        border-color: #cbd5e1;
+        background: #f8fafc;
+      }
+      .pill.excluded:hover {
+        border-color: #f87171 !important;
+        background: #fee2e2 !important;
+      }
+    }
+    .pills-empty   { font-size: .8rem; color: var(--c-sub); font-style: italic; }
+
+    .qty-chip.disabled {
+      opacity: .35;
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+
+    .qty-input.has-error {
+      border-color: #f87171 !important;
+      background: #fef2f2 !important;
+      color: #991b1b !important;
+    }
+
+    /* ════════════════════════════════════
+       CURVA PREVIEW — live, limpia (diseño original)
+     ════════════════════════════════════ */
+    .preview-card {
+      background: var(--c-surface);
+      border: 1.5px solid var(--c-primary);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 0 0 3px rgba(99,102,241,.08);
+      display: flex;
+      flex-direction: column;
+    }
+    .preview-head {
+      padding: 11px 16px;
+      display: flex; align-items: center; gap: 8px;
+      border-bottom: 1px solid #e0e7ff;
+      background: #fafbff;
+    }
+    .preview-head h3 {
+      font-size: .85rem; font-weight: 700;
+      color: var(--c-primary);
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .preview-badge {
+      padding: 3px 12px;
+      background: #eef2ff;
+      border-radius: 999px;
+      font-size: .8rem; font-weight: 700;
+      color: var(--c-primary);
+    }
+    #preview-body { padding: 0 0 4px; }
+    .preview-empty {
+      padding: 20px 16px;
+      font-size: .82rem; color: var(--c-sub);
+      text-align: center;
+    }
+
+    .prev-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .prev-tbl {
+      width: 100%; border-collapse: collapse;
+      font-size: .8rem; min-width: 200px;
+    }
+    .prev-tbl thead th {
+      background: #eef2ff;
+      color: #4338ca;
+      font-weight: 700;
+      padding: 7px 10px;
+      text-align: center;
+      font-size: .68rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+    .prev-tbl thead th:first-child { text-align: left; }
+    .prev-tbl thead th:last-child  { color: var(--c-primary); }
+    .prev-tbl tbody td {
+      padding: 7px 10px;
+      text-align: center;
+      border-bottom: 1px solid #f1f5f9;
+      color: #334155;
+      white-space: nowrap;
+    }
+    .prev-tbl tbody td:first-child {
+      text-align: left; font-weight: 600;
+      font-size: .76rem; text-transform: uppercase;
+      color: var(--c-text);
+    }
+    .prev-tbl tbody td:last-child { font-weight: 700; color: var(--c-primary); }
+    .prev-tbl tbody tr:nth-child(even) td { background: #f8fafc; }
+    .prev-tbl .td-zero { color: #cbd5e1; }
+    .prev-tbl .tr-total td {
+      background: #e0e7ff !important;
+      font-weight: 800; color: #4f46e5;
+      border-top: 2px solid #c7d2fe;
+    }
+
+    .preview-note {
+      margin: 8px 16px 12px;
+      padding: 8px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: .76rem;
+      color: #475569;
+      display: flex; gap: 7px; align-items: flex-start;
+    }
+    .preview-note i {
+      color: var(--c-primary);
+      margin-top: 2px;
+    }
+
+    /* ════════════════════════════════════
+       CONFIRMACIÓN LIMPIA Y CENTRADA
+    ════════════════════════════════════ */
+    .confirm-clean-view {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(75vh - 52px);
+      text-align: center;
+      padding: 30px 20px;
+      width: 100%;
+    }
+    .confirm-clean-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--c-ok-dim);
+      border: 2px solid #86efac;
+      color: var(--c-ok-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(34,197,94,.16);
+    }
+    .confirm-clean-view h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--c-text);
+      margin-bottom: 8px;
+    }
+    .confirm-clean-msg {
+      font-size: .95rem;
+      color: var(--c-muted);
+      margin-bottom: 28px;
+      line-height: 1.55;
+      max-width: 380px;
+    }
+    .confirm-clean-msg strong {
+      color: var(--c-text);
+      font-weight: 700;
+    }
+    .confirm-clean-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: 260px;
+    }
+    .btn-confirm-action {
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all .15s;
+      font-family: inherit;
+    }
+    .btn-action-primary {
+      background: var(--c-primary);
+      color: #fff;
+      border: 1.5px solid var(--c-primary);
+      box-shadow: 0 2px 6px rgba(99,102,241,.25);
+    }
+    .btn-action-primary:hover {
+      background: var(--c-accent);
+      border-color: var(--c-accent);
+    }
+    .btn-action-secondary {
+      background: var(--c-surface);
+      color: var(--c-muted);
+      border: 1.5px solid var(--c-border);
+    }
+    .btn-action-secondary:hover {
+      background: #f1f5f9;
+      color: var(--c-text);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header de Control / App Header -->
+  <header class="app-header">
+    <button class="btn-header btn-header-back" onclick="window.close()" aria-label="Cerrar ventana">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <div class="app-header-center">
+      <h1 class="app-header-title">Pedidos</h1>
+    </div>
+    <button class="btn-header btn-header-send" id="btn-header-submit" title="Enviar pedido" aria-label="Enviar pedido" disabled>
+      <i class="fa-solid fa-paper-plane"></i>
+    </button>
+  </header>
+
+  <div class="wrapper">
+    <div id="main-content">
+      <div class="state-box" id="state-loading">
+        <div class="spinner"></div>
+        <h2>Cargando...</h2>
+        <p>Por favor espera un momento.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-wrap">
+      <button id="lightbox-close" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ═══════════════════════════════════════
+       CONFIG
+    ═══════════════════════════════════════ */
+    const SUPABASE_URL  = 'https://efocfgjunowtkrgxepbn.supabase.co';
+    const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVmb2NmZ2p1bm93dGtyZ3hlcGJuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg0NDY4NTMsImV4cCI6MjEwNDAyMjg1M30.zNT_9F-tYTt9_auHFehszbSkq8enCBm0ICheExMuOeM';
+
+    const CLIENTES = [
+      { id: '901920844',  nombre: 'Ruben',   razon: 'INVERSIONES URBANA S.A.S',        tel: '3103944800' },
+      { id: '1007348825', nombre: 'Esteban', razon: 'ZULUAGA GOMEZ RUBEN ESTEBAN',      tel: '3205702698' },
+      { id: '14838951',   nombre: 'Alex',    razon: 'QUINTERO ORTIZ JOSE ALEXANDER',    tel: '3104624213' },
+      { id: '67006141',   nombre: 'Yamilet', razon: 'QUINTERO ORTIZ PATRICIA YAMILET',  tel: '3122441788' },
+    ];
+
+    const QTY_CHIPS = [6, 12, 18, 24, 30, 36];
+
+    /* ═══════════════════════════════════════
+       ESTADO
+    ═══════════════════════════════════════ */
+    let cita            = null;
+    let pedidosGlobal   = [];
+    let exclusionesT    = new Set();
+    let exclusionesC    = new Set();
+    let _countdownTimer = null;
+
+    /* ═══════════════════════════════════════
+       TOAST (solo para errores)
+    ═══════════════════════════════════════ */
+    let _tT = null;
+    function toast(msg, tipo = '') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'show ' + tipo;
+      clearTimeout(_tT);
+      _tT = setTimeout(() => { el.className = ''; }, 3600);
+    }
+
+    /* ═══════════════════════════════════════
+       HELPERS
+    ═══════════════════════════════════════ */
+    function formatFechaCorta(s) {
+      if (!s) return '';
+      const [y, m, d] = s.split('-').map(Number);
+      return new Date(y, m - 1, d).toLocaleDateString('es-CO', {
+        weekday: 'short', day: 'numeric', month: 'short'
+      });
+    }
+    function formatHora(s) {
+      if (!s) return '';
+      const [h, min] = s.split(':').map(Number);
+      return `${h % 12 || 12}:${String(min).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`;
+    }
+    function parseExt(raw) {
+      if (!raw) return [];
+      let arr = [];
+      if (Array.isArray(raw)) {
+        arr = raw;
+      } else {
+        try {
+          const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+          arr = Array.isArray(parsed) ? parsed : [];
+        } catch (_) { arr = []; }
+      }
+      return arr.map(e => ({
+        talla:    String(e?.talla ?? e?.TALLA ?? '').trim(),
+        color:    String(e?.color ?? e?.COLOR ?? 'ÚNICO').trim(),
+        cantidad: Number(e?.cantidad ?? e?.CANTIDAD ?? 0)
+      })).filter(e => e.talla);
+    }
+    function num(n) { return Number(n || 0); }
+
+    const SIZE_ORDER = {
+      '5XS': 1, 'XXXXXS': 1,
+      '4XS': 2, 'XXXXS': 2,
+      '3XS': 3, 'XXXS': 3,
+      '2XS': 4, 'XXS': 4,
+      'XS': 5,
+      'S': 6, 'CH': 6,
+      'M': 7, 'MED': 7,
+      'L': 8, 'G': 8,
+      'XL': 9, 'EG': 9, '1X': 9,
+      '2XL': 10, 'XXL': 10, '2X': 10, 'EEG': 10,
+      '3XL': 11, 'XXXL': 11, '3X': 11,
+      '4XL': 12, 'XXXXL': 12, '4X': 12,
+      '5XL': 13, 'XXXXXL': 13, '5X': 13,
+      '6XL': 14, 'XXXXXXL': 14, '6X': 14,
+      'U': 990, 'UNICA': 990, 'ÚNICA': 990, 'STD': 990
+    };
+
+    function sortTallas(tallas) {
+      return [...tallas].sort((a, b) => {
+        const rawA = String(a || '').trim().toUpperCase();
+        const rawB = String(b || '').trim().toUpperCase();
+
+        const normA = rawA.replace(/\s+/g, '');
+        const normB = rawB.replace(/\s+/g, '');
+
+        const orderA = SIZE_ORDER[normA];
+        const orderB = SIZE_ORDER[normB];
+
+        if (orderA !== undefined && orderB !== undefined) return orderA - orderB;
+        if (orderA !== undefined) return -1;
+        if (orderB !== undefined) return 1;
+
+        const numA = Number(normA);
+        const numB = Number(normB);
+        const isNumA = !isNaN(numA) && normA !== '';
+        const isNumB = !isNaN(numB) && normB !== '';
+
+        if (isNumA && isNumB) return numA - numB;
+        if (isNumA) return -1;
+        if (isNumB) return 1;
+
+        return normA.localeCompare(normB, undefined, { numeric: true, sensitivity: 'base' });
+      });
+    }
+
+    /* ═══════════════════════════════════════
+       CUENTA REGRESIVA
+    ═══════════════════════════════════════ */
+    function startCountdown(c) {
+      if (_countdownTimer) clearInterval(_countdownTimer);
+      const el = document.getElementById('ci-countdown');
+      if (!el) return;
+
+      if (!c.fecha_cita) {
+        el.className = 'ci-countdown expired';
+        el.innerHTML = `<i class="fa-regular fa-clock"></i> Sin fecha límite`;
+        return;
+      }
+
+      const horaStr = c.hora_cita ? c.hora_cita.slice(0, 5) : '23:59';
+      const [y, m, d] = c.fecha_cita.split('-').map(Number);
+      const [hh, mm] = horaStr.split(':').map(Number);
+      const targetDate = new Date(y, m - 1, d, hh, mm, 0);
+
+      function update() {
+        const now = new Date();
+        const diffMs = targetDate - now;
+
+        if (diffMs <= 0) {
+          el.className = 'ci-countdown expired';
+          el.innerHTML = `<i class="fa-solid fa-clock"></i> Plazo cumplido`;
+          if (_countdownTimer) clearInterval(_countdownTimer);
+          return;
+        }
+
+        const totalSeconds = Math.floor(diffMs / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        let timeText = '';
+        if (days > 0) {
+          timeText = `${days}d ${hours}h ${minutes}m`;
+        } else if (hours > 0) {
+          timeText = `${hours}h ${minutes}m ${seconds}s`;
+        } else {
+          timeText = `${minutes}m ${seconds}s`;
+        }
+
+        const isUrgent = diffMs < 3600 * 1000; // Menos de 1 hora
+        el.className = 'ci-countdown ' + (isUrgent ? 'urgent' : 'active');
+        el.innerHTML = `<i class="fa-solid fa-stopwatch"></i> ${timeText}`;
+      }
+
+      update();
+      _countdownTimer = setInterval(update, 1000);
+    }
+
+    /* ═══════════════════════════════════════
+       EF
+    ═══════════════════════════════════════ */
+    async function efPost(body) {
+      const r = await fetch(`${SUPABASE_URL}/functions/v1/citas`, {
+        method: 'POST',
+        headers: {
+          'Content-Type':  'application/json',
+          'Authorization': `Bearer ${SUPABASE_ANON}`,
+          'apikey':         SUPABASE_ANON,
+        },
+        body: JSON.stringify(body),
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || d.message || `Error ${r.status}`);
+      return d;
+    }
+    async function cargarCita(id)    { return await efPost({ action: 'get_por_id', id }); }
+    async function realizarPedido(p) { return efPost({ action: 'realizar_pedido', ...p }); }
+
+    /* ═══════════════════════════════════════
+       RENDER — CONFIRMACIÓN CENTRADA
+    ═══════════════════════════════════════ */
+    function renderConfirmacionCentrada(p) {
+      const clienteNombre = p?.razon_social || p?.nombre_cliente || 'Cliente';
+      const cant          = Number(p?.cantidad_pedida || 0);
+
+      const detalleTexto = cant > 0
+        ? `Hemos registrado con éxito tu pedido para <strong>${clienteNombre}</strong> por <strong>${cant.toLocaleString()}</strong> unidades.`
+        : `Hemos registrado con éxito tu pedido en el sistema.`;
+
+      return `
+        <div class="confirm-clean-view">
+          <div class="confirm-clean-icon">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <h2>Pedido confirmado</h2>
+          <p class="confirm-clean-msg">${detalleTexto}</p>
+          <div class="confirm-clean-actions">
+            <button type="button" class="btn-confirm-action btn-action-primary" id="btn-otro-pedido">
+              <i class="fa-solid fa-plus"></i>
+              Realizar otro pedido
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ═══════════════════════════════════════
+       RENDER — PEDIDOS PREVIOS (MINIMALISTA)
+    ═══════════════════════════════════════ */
+    function renderPedidosPrevios(pedidos) {
+      if (!pedidos || !pedidos.length) return '';
+
+      const totalSolicitado = pedidos.reduce((acc, p) => acc + Number(p.cantidad_pedida || 0), 0);
+
+      const items = pedidos.map(p => {
+        const tallas = Array.isArray(p.exclusiones_tallas) && p.exclusiones_tallas.length
+          ? p.exclusiones_tallas.join(', ') : '';
+        const colores = Array.isArray(p.exclusiones_colores) && p.exclusiones_colores.length
+          ? p.exclusiones_colores.join(', ') : '';
+        const hasDetalle = tallas || colores;
+
+        return `
+          <div class="pedido-previo-item">
+            <div class="pp-head">
+              <div class="pp-cliente">
+                <span class="pp-nombre">${p.razon_social || p.nombre_cliente}</span>
+              </div>
+              <div class="pp-cant">
+                <strong>${Number(p.cantidad_pedida).toLocaleString()}</strong> uds
+              </div>
+            </div>
+            ${hasDetalle ? `
+            <details class="pp-details">
+              <summary>Ver detalle de exclusiones</summary>
+              <div class="pp-det-content">
+                ${tallas ? `<div><strong>Tallas excluidas:</strong> ${tallas}</div>` : ''}
+                ${colores ? `<div><strong>Colores excluidos:</strong> ${colores}</div>` : ''}
+              </div>
+            </details>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="pedidos-previos-card">
+          <div class="pp-card-header">
+            <span class="pp-card-title"><i class="fa-solid fa-clock-rotate-left"></i> Pedidos previos (${pedidos.length})</span>
+            <span class="pp-card-total">${totalSolicitado.toLocaleString()} uds</span>
+          </div>
+          <div class="pp-list">
+            ${items}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ═══════════════════════════════════════
+       RENDER — INFO CITA & CUENTA REGRESIVA
+    ═══════════════════════════════════════ */
+    function renderInfoCita(c, pedidos = []) {
+      const fecha = formatFechaCorta(c.fecha_cita);
+      const hora  = formatHora(c.hora_cita);
+
+      const totalLote   = Number(c.cantidad_total || 0);
+      const totalPrevio = (pedidos || []).reduce((acc, p) => acc + Number(p.cantidad_pedida || 0), 0);
+      const disponible  = Math.max(0, totalLote - totalPrevio);
+
+      const hasPrenda   = !!c.foto_prenda_url;
+      const hasEtiqueta = !!c.foto_etiqueta_url;
+
+      const fotoBtns = `
+        <div class="foto-btns">
+          <button type="button" class="foto-btn${hasPrenda ? '' : ' no-foto'}"
+            ${hasPrenda ? `data-src="${c.foto_prenda_url}"` : ''}
+            id="btn-foto-prenda">
+            <div class="foto-ico"><i class="fa-solid fa-shirt"></i></div>
+            <div class="foto-txt">
+              Ver prenda
+              <span>${hasPrenda ? 'Toca para ampliar' : 'Sin foto'}</span>
+            </div>
+          </button>
+          <button type="button" class="foto-btn${hasEtiqueta ? '' : ' no-foto'}"
+            ${hasEtiqueta ? `data-src="${c.foto_etiqueta_url}"` : ''}
+            id="btn-foto-etiqueta">
+            <div class="foto-ico"><i class="fa-solid fa-tag"></i></div>
+            <div class="foto-txt">
+              Ver etiqueta
+              <span>${hasEtiqueta ? 'Toca para ampliar' : 'Sin foto'}</span>
+            </div>
+          </button>
+        </div>`;
+
+      return `
+        <div class="cita-info">
+          <div class="ci-header-row">
+            <div class="ci-ref-info">
+              <span class="ci-ref-badge">Ref. ${c.referencia || '—'}</span>
+              <span class="ci-orden-sub">Orden ${c.op || c.lote || '—'}</span>
+            </div>
+            <div class="ci-disp-box">
+              <span class="ci-disp-num">${disponible.toLocaleString()}</span>
+              <span class="ci-disp-lbl">${totalPrevio > 0 ? `disp. (${totalLote.toLocaleString()} lote)` : 'uds disponibles'}</span>
+            </div>
+          </div>
+          <div class="ci-meta-row">
+            <div class="ci-date-compact">
+              <i class="fa-regular fa-calendar"></i>
+              <span>${fecha}${hora ? ' · ' + hora : ''}</span>
+            </div>
+            <div class="ci-countdown" id="ci-countdown">
+              <i class="fa-solid fa-stopwatch"></i> Calculando...
+            </div>
+          </div>
+          ${fotoBtns}
+        </div>
+      `;
+    }
+
+    /* ═══════════════════════════════════════
+       RENDER — FORMULARIO POR PASOS
+    ═══════════════════════════════════════ */
+    function renderForm(c, pedidosPrevios = []) {
+      const ext     = parseExt(c.extensiones || c.curva_extensiones || c.curva);
+      const tallas  = sortTallas([...new Set(ext.map(e => e.talla).filter(Boolean))]);
+      const colores = [...new Set(ext.map(e => e.color).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+
+      const totalLote   = Number(c.cantidad_total || 0);
+      const totalPrevio = (pedidosPrevios || []).reduce((acc, p) => acc + Number(p.cantidad_pedida || 0), 0);
+      const disponible  = Math.max(0, totalLote - totalPrevio);
+
+      const pTallas  = tallas.length
+        ? tallas.map(t => `<button type="button" class="pill" data-tipo="talla" data-val="${t}">${t}</button>`).join('')
+        : '<span class="pills-empty">Sin tallas registradas</span>';
+
+      const pColores = colores.length
+        ? colores.map(cl => `<button type="button" class="pill" data-tipo="color" data-val="${cl}">${cl.toUpperCase()}</button>`).join('')
+        : '<span class="pills-empty">Sin colores registrados</span>';
+
+      const selOpts = CLIENTES.map(cl => {
+        const yaPidio = (pedidosPrevios || []).some(p => String(p.id_cliente) === String(cl.id));
+        return `<option value="${cl.id}" ${yaPidio ? 'disabled' : ''}>${cl.razon}</option>`;
+      }).join('');
+
+      return `
+        <!-- PASO 1: CLIENTE (Obligatorio) -->
+        <div class="step-card" id="step-1-card">
+          <div class="step-header">
+            <span class="step-title"><span class="step-num">1</span> Cliente</span>
+            <span class="step-tag-req">Obligatorio</span>
+          </div>
+          <div>
+            <select id="sel-cliente" class="sel-cliente is-placeholder">
+              <option value="" disabled selected>Selecciona cliente</option>
+              ${selOpts}
+            </select>
+          </div>
+        </div>
+
+        <!-- PASO 2: CANTIDAD (Obligatorio - Se desbloquea con Paso 1) -->
+        <div class="step-card" id="step-2-card" style="display: none;">
+          <div class="step-header">
+            <span class="step-title"><span class="step-num">2</span> Cantidad solicitada</span>
+            <span class="step-tag-req">Obligatorio</span>
+          </div>
+          <div class="qty-chips" id="qty-chips">
+            ${QTY_CHIPS.map(n => `<button type="button" class="qty-chip${n > disponible ? ' disabled' : ''}" data-q="${n}" ${n > disponible ? 'disabled' : ''}>${n}</button>`).join('')}
+          </div>
+          <div class="qty-input-wrap">
+            <input type="number" id="qty-input" class="qty-input" placeholder="0" min="1" max="${disponible}" inputmode="numeric" ${disponible === 0 ? 'disabled' : ''} />
+          </div>
+          <p class="qty-hint" id="qty-hint">
+            ${disponible > 0
+              ? `<i class="fa-solid fa-circle-info" style="color:var(--c-primary)"></i> Disponibles para pedir: <strong>${disponible.toLocaleString()}</strong> unidades ${totalPrevio > 0 ? `<span style="color:var(--c-sub)">(${totalPrevio.toLocaleString()} ya solicitadas)</span>` : ''}`
+              : `<span style="color:#e11d48"><i class="fa-solid fa-circle-exclamation"></i> Lote completado (${totalPrevio.toLocaleString()} uds solicitadas). No hay unidades disponibles.</span>`
+            }
+          </p>
+        </div>
+
+        <!-- PASO 3: EXCLUSIONES (Opcional - Se desbloquea con Paso 2) -->
+        <div class="step-card" id="step-3-card" style="display: none;">
+          <div class="step-header">
+            <span class="step-title"><span class="step-num">3</span> Exclusiones</span>
+            <span class="step-tag-opt">Opcional</span>
+          </div>
+
+          <div>
+            <div class="subfield-title">
+              <i class="fa-solid fa-ruler-horizontal"></i>
+              Excluir tallas
+              <span>— toca para quitar</span>
+            </div>
+            <div class="pills-wrap" id="pills-tallas">${pTallas}</div>
+          </div>
+
+          <div>
+            <div class="subfield-title">
+              <i class="fa-solid fa-palette"></i>
+              Excluir colores
+              <span>— toca para quitar</span>
+            </div>
+            <div class="pills-wrap" id="pills-colores">${pColores}</div>
+          </div>
+        </div>
+
+        <!-- RESUMEN / CURVA (Se muestra si cantidad > 0) -->
+        <div class="preview-card" id="preview-section" style="display: none;">
+          <div class="preview-head">
+            <h3><i class="fa-solid fa-table-cells"></i> Resumen de tu pedido</h3>
+            <span class="preview-badge" id="preview-badge">0 uds</span>
+          </div>
+          <div id="preview-body">
+            <p class="preview-empty">Ingresa la cantidad para ver la curva.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ═══════════════════════════════════════
+       CURVA PREVIEW — reconstruye la tabla
+       solo con tallas/colores activos
+    ═══════════════════════════════════════ */
+    function updatePreview() {
+      const ext       = parseExt(cita.extensiones || cita.curva_extensiones || cita.curva);
+      const qty       = parseInt(document.getElementById('qty-input')?.value || '0', 10);
+      const step2     = document.getElementById('step-2-card');
+      const step3     = document.getElementById('step-3-card');
+      const section   = document.getElementById('preview-section');
+      const body      = document.getElementById('preview-body');
+      const badge     = document.getElementById('preview-badge');
+      const btnHeader = document.getElementById('btn-header-submit');
+      const selCl     = document.getElementById('sel-cliente');
+      const inpQty    = document.getElementById('qty-input');
+      const hint      = document.getElementById('qty-hint');
+      const clienteOk = !!(selCl && selCl.value);
+
+      const totalLote   = Number(cita.cantidad_total || 0);
+      const totalPrevio = (pedidosGlobal || []).reduce((acc, p) => acc + Number(p.cantidad_pedida || 0), 0);
+      const disponible  = Math.max(0, totalLote - totalPrevio);
+
+      // Paso 2 solo visible si cliente está seleccionado
+      if (step2) step2.style.display = clienteOk ? '' : 'none';
+
+      // Paso 3 y Preview solo si cliente y cantidad > 0
+      if (step3) step3.style.display = (clienteOk && qty > 0) ? '' : 'none';
+      if (section) section.style.display = (clienteOk && qty > 0) ? '' : 'none';
+
+      const exceeds = (qty > disponible);
+      const isValid = (clienteOk && qty > 0 && !exceeds);
+
+      if (inpQty) {
+        inpQty.classList.toggle('has-error', exceeds);
+      }
+
+      if (btnHeader) btnHeader.disabled = !isValid;
+
+      if (exceeds) {
+        if (hint) {
+          hint.innerHTML = `<span style="color:#e11d48;font-weight:600"><i class="fa-solid fa-triangle-exclamation"></i> No puedes pedir más de lo disponible (${disponible.toLocaleString()} uds).</span>`;
+        }
+        if (badge) badge.textContent = `${qty.toLocaleString()} uds`;
+        if (body) {
+          body.innerHTML = `<p class="preview-empty" style="color:#e11d48"><i class="fa-solid fa-circle-exclamation"></i> La cantidad solicitada supera las <strong>${disponible.toLocaleString()}</strong> unidades disponibles restantes.</p>`;
+        }
+        return;
+      } else if (hint && disponible > 0) {
+        hint.innerHTML = `<i class="fa-solid fa-circle-info" style="color:var(--c-primary)"></i> Disponibles para pedir: <strong>${disponible.toLocaleString()}</strong> unidades ${totalPrevio > 0 ? `<span style="color:var(--c-sub)">(${totalPrevio.toLocaleString()} ya solicitadas)</span>` : ''}`;
+      }
+
+      if (!ext.length || qty <= 0 || !clienteOk) return;
+
+      // Filtrar tallas y colores activos (NO excluidos)
+      const tallasAll  = sortTallas([...new Set(ext.map(e => e.talla).filter(Boolean))]);
+      const coloresAll = [...new Set(ext.map(e => e.color).filter(Boolean))];
+      const tallasAct  = tallasAll.filter(t  => !exclusionesT.has(t));
+      const coloresAct = coloresAll.filter(c => !exclusionesC.has(c));
+
+      if (!tallasAct.length || !coloresAct.length) {
+        body.innerHTML = `<p class="preview-empty"><i class="fa-solid fa-triangle-exclamation" style="color:#f59e0b"></i>&nbsp; Sin unidades disponibles con las exclusiones seleccionadas.</p>`;
+        badge.textContent = `${qty.toLocaleString()} uds`;
+        return;
+      }
+
+      // Construir mapa base solo con activos
+      const cMap = new Map();
+      coloresAct.forEach(c => { cMap.set(c, {}); });
+      ext.forEach(({ talla, color, cantidad }) => {
+        if (!tallasAct.includes(talla) || !coloresAct.includes(color)) return;
+        cMap.get(color)[talla] = (cMap.get(color)[talla] || 0) + num(cantidad);
+      });
+
+      // Total disponible sin exclusiones
+      const totDisp = coloresAct.reduce((s, c) =>
+        s + tallasAct.reduce((ss, t) => ss + (cMap.get(c)[t] || 0), 0), 0);
+
+      if (totDisp === 0) {
+        body.innerHTML = `<p class="preview-empty">Sin unidades en la combinación seleccionada.</p>`;
+        return;
+      }
+
+      const ratio = qty / totDisp;
+
+      // Construir tabla
+      let h = '<div class="prev-scroll"><table class="prev-tbl"><thead><tr>';
+      h += '<th>Color</th>';
+      tallasAct.forEach(t => { h += `<th>${t}</th>`; });
+      h += '<th>Total</th></tr></thead><tbody>';
+
+      let granT  = 0;
+      const totT = {};
+      tallasAct.forEach(t => { totT[t] = 0; });
+
+      coloresAct.forEach(color => {
+        const cm     = cMap.get(color);
+        const rowRaw = tallasAct.reduce((s, t) => s + (cm[t] || 0), 0);
+        const rowSc  = Math.round(rowRaw * ratio);
+        granT += rowSc;
+
+        h += '<tr>';
+        h += `<td>${color.toUpperCase()}</td>`;
+        tallasAct.forEach(t => {
+          const v = Math.round((cm[t] || 0) * ratio);
+          if (v > 0) totT[t] += v;
+          h += v > 0 ? `<td>${v}</td>` : `<td class="td-zero">—</td>`;
+        });
+        h += `<td>${rowSc > 0 ? rowSc : '—'}</td></tr>`;
+      });
+
+      // Fila TOTAL
+      h += '<tr class="tr-total"><td>TOTAL</td>';
+      tallasAct.forEach(t => { h += `<td>${totT[t] || 0}</td>`; });
+      h += `<td>${granT}</td></tr>`;
+      h += '</tbody></table></div>';
+
+      badge.textContent = `${qty.toLocaleString()} uds`;
+
+      // Advertencia de redondeo
+      const diff = qty - granT;
+      if (Math.abs(diff) > 1) {
+        h += `<div class="preview-note">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span>La curva suma <strong>${granT}</strong> uds por redondeo proporcional. El equipo ajustará el detalle al despachar.</span>
+              </div>`;
+      }
+
+      body.innerHTML = h;
+    }
+
+    /* ═══════════════════════════════════════
+       LIGHTBOX
+    ═══════════════════════════════════════ */
+    function openLightbox(src, alt) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-img').alt = alt;
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.getElementById('lightbox-img').src = '';
+      document.body.style.overflow = '';
+    }
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeLightbox();
+    });
+
+    /* ═══════════════════════════════════════
+       BIND EVENTOS
+    ═══════════════════════════════════════ */
+    function bindEvents() {
+      const main = document.getElementById('main-content');
+
+      // Fotos
+      const bp = document.getElementById('btn-foto-prenda');
+      const be = document.getElementById('btn-foto-etiqueta');
+      if (bp && !bp.classList.contains('no-foto'))
+        bp.addEventListener('click', () => openLightbox(bp.dataset.src, 'Prenda'));
+      if (be && !be.classList.contains('no-foto'))
+        be.addEventListener('click', () => openLightbox(be.dataset.src, 'Etiqueta'));
+
+      // Select cliente
+      const selCl = document.getElementById('sel-cliente');
+      if (selCl) {
+        selCl.addEventListener('change', e => {
+          const val = e.target.value;
+          e.target.classList.toggle('selected', !!val);
+          e.target.classList.toggle('is-placeholder', !val);
+          updatePreview();
+        });
+      }
+
+      // Chips cantidad
+      document.getElementById('qty-chips')?.addEventListener('click', e => {
+        e.preventDefault();
+        const chip = e.target.closest('.qty-chip');
+        if (!chip) return;
+        const q = chip.dataset.q;
+        const inp = document.getElementById('qty-input');
+        const wasActive = chip.classList.contains('active');
+        document.querySelectorAll('.qty-chip').forEach(c => c.classList.remove('active'));
+        if (wasActive) {
+          if (inp) inp.value = '';
+        } else {
+          chip.classList.add('active');
+          if (inp) inp.value = q;
+        }
+        updatePreview();
+      });
+
+      // Input cantidad
+      document.getElementById('qty-input')?.addEventListener('input', e => {
+        const v = parseInt(e.target.value || '0', 10);
+        document.querySelectorAll('.qty-chip').forEach(c => {
+          c.classList.toggle('active', Number(c.dataset.q) === v);
+        });
+        updatePreview();
+      });
+
+      // Pills tallas
+      document.getElementById('pills-tallas')?.addEventListener('click', e => {
+        e.preventDefault();
+        const pill = e.target.closest('.pill');
+        if (!pill) return;
+        pill.blur();
+        const val = pill.dataset.val;
+        if (exclusionesT.has(val)) {
+          exclusionesT.delete(val);
+          pill.classList.remove('excluded');
+        } else {
+          exclusionesT.add(val);
+          pill.classList.add('excluded');
+        }
+        updatePreview();
+      });
+
+      // Pills colores
+      document.getElementById('pills-colores')?.addEventListener('click', e => {
+        e.preventDefault();
+        const pill = e.target.closest('.pill');
+        if (!pill) return;
+        pill.blur();
+        const val = pill.dataset.val;
+        if (exclusionesC.has(val)) {
+          exclusionesC.delete(val);
+          pill.classList.remove('excluded');
+        } else {
+          exclusionesC.add(val);
+          pill.classList.add('excluded');
+        }
+        updatePreview();
+      });
+
+      // Submit (botón en header)
+      async function ejecutarSubmit() {
+        const idCliente = document.getElementById('sel-cliente')?.value;
+        const cantidad  = parseInt(document.getElementById('qty-input')?.value || '0', 10);
+        const btnHeader = document.getElementById('btn-header-submit');
+        if (!idCliente || cantidad <= 0) return;
+
+        const totalLote   = Number(cita.cantidad_total || 0);
+        const totalPrevio = (pedidosGlobal || []).reduce((acc, p) => acc + Number(p.cantidad_pedida || 0), 0);
+        const disponible  = Math.max(0, totalLote - totalPrevio);
+
+        if (cantidad > disponible) {
+          toast(`No puedes pedir más de lo disponible (${disponible.toLocaleString()} uds).`, 'err');
+          return;
+        }
+
+        if (btnHeader) {
+          btnHeader.classList.add('loading');
+          btnHeader.innerHTML = `<span class="spinner" style="width:16px;height:16px;border-width:2px;border-color:rgba(99,102,241,.25);border-top-color:var(--c-primary);margin:0"></span>`;
+        }
+
+        try {
+          const resp = await realizarPedido({
+            id_cita:             cita.id_cita,
+            id_cliente:          idCliente,
+            cantidad_pedida:     cantidad,
+            exclusiones_tallas:  [...exclusionesT],
+            exclusiones_colores: [...exclusionesC],
+          });
+
+          if (btnHeader) {
+            btnHeader.style.display = 'none';
+          }
+
+          const clienteMatch = CLIENTES.find(c => c.id === idCliente);
+          const pDb = resp.pedido || {};
+
+          const pedidoObj = {
+            id:                 pDb.id,
+            id_cliente:         idCliente,
+            razon_social:       pDb.razon_social || clienteMatch?.razon || '',
+            nombre_cliente:     pDb.nombre_cliente || clienteMatch?.nombre || 'Cliente',
+            cantidad_pedida:    Number(pDb.cantidad_pedida || cantidad),
+            exclusiones_tallas: pDb.exclusiones_tallas || [...exclusionesT],
+            exclusiones_colores:pDb.exclusiones_colores || [...exclusionesC],
+            created_at:         pDb.created_at || new Date().toISOString(),
+            estado:             pDb.estado || 'CONFIRMADO'
+          };
+
+          // Limpiar vista y mostrar únicamente confirmación central
+          if (_countdownTimer) clearInterval(_countdownTimer);
+          main.innerHTML = renderConfirmacionCentrada(pedidoObj);
+
+          // Botón realizar otro pedido
+          document.getElementById('btn-otro-pedido')?.addEventListener('click', async () => {
+            await recargarVistaCompleta();
+          });
+
+        } catch (err) {
+          if (btnHeader) {
+            btnHeader.classList.remove('loading');
+            btnHeader.innerHTML = '<i class="fa-solid fa-paper-plane"></i>';
+          }
+          toast('Error: ' + err.message, 'err');
+        }
+      }
+
+      const btnHeader = document.getElementById('btn-header-submit');
+      if (btnHeader) {
+        btnHeader.onclick = ejecutarSubmit;
+      }
+    }
+
+    /* ═══════════════════════════════════════
+       RECARGAR VISTA TRAS OTRO PEDIDO
+    ═══════════════════════════════════════ */
+    async function recargarVistaCompleta() {
+      const params = new URLSearchParams(location.search);
+      const id     = params.get('cita') || params.get('id') || '';
+      const main   = document.getElementById('main-content');
+      const btnH   = document.getElementById('btn-header-submit');
+
+      exclusionesT.clear();
+      exclusionesC.clear();
+
+      if (btnH) {
+        btnH.style.display = '';
+        btnH.className = 'btn-header btn-header-send';
+        btnH.innerHTML = '<i class="fa-solid fa-paper-plane"></i>';
+        btnH.title = 'Enviar pedido';
+        btnH.disabled = true;
+      }
+
+      main.innerHTML = `
+        <div class="state-box">
+          <div class="spinner"></div>
+          <h2>Actualizando...</h2>
+        </div>`;
+
+      try {
+        const res = await cargarCita(id);
+        if (!res || !res.cita) throw new Error('Cita no encontrada');
+        cita = res.cita;
+        pedidosGlobal = res.pedidos || [];
+
+        main.innerHTML = renderInfoCita(cita, pedidosGlobal) + renderPedidosPrevios(pedidosGlobal) + renderForm(cita, pedidosGlobal);
+        startCountdown(cita);
+        bindEvents();
+      } catch (e) {
+        toast('Error al actualizar datos: ' + e.message, 'err');
+      }
+    }
+
+    /* ═══════════════════════════════════════
+       BOOTSTRAP
+    ═══════════════════════════════════════ */
+    (async () => {
+      const params = new URLSearchParams(location.search);
+      const id     = params.get('cita') || params.get('id') || '';
+      const main   = document.getElementById('main-content');
+
+      if (!id) {
+        main.innerHTML = `
+          <div class="state-box">
+            <div class="st-icon"><i class="fa-solid fa-link-slash"></i></div>
+            <h2>Link inválido</h2>
+            <p>El link no contiene un ID de cita.<br/>Solicita un nuevo link al auditor.</p>
+          </div>`;
+        return;
+      }
+
+      try {
+        const res = await cargarCita(id);
+        if (!res || !res.cita) throw new Error('Cita no encontrada');
+        cita = res.cita;
+        pedidosGlobal = res.pedidos || [];
+
+        document.title = `Pedidos — ${cita.referencia || cita.op || id}`;
+
+        // Renderizar componentes
+        main.innerHTML = renderInfoCita(cita, pedidosGlobal) + renderPedidosPrevios(pedidosGlobal) + renderForm(cita, pedidosGlobal);
+        startCountdown(cita);
+        bindEvents();
+
+      } catch (err) {
+        console.error('[pedido.html]', err);
+        main.innerHTML = `
+          <div class="state-box">
+            <div class="st-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+            <h2>Cita no encontrada</h2>
+            <p>El link puede haber expirado o no es válido.<br/>Solicita un nuevo link al auditor.</p>
+          </div>`;
+      }
+    })();
+  </script>
+</body>
+</html>

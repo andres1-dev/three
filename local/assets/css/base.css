@@ -1,0 +1,291 @@
+/* ==========================================================================
+   BASE.CSS — Estilos base, resets y estructura del cascarón SPA
+   ========================================================================== */
+
+/* ── Forzar tema claro · previene que el OS aplique dark mode al shell ── */
+:root {
+    color-scheme: light;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    font-family: var(--font-family);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* clip en vez de hidden: recorta visualmente igual pero no crea stacking context.
+       `hidden` queda como fallback para WebKit antiguo sin soporte de `clip`. */
+    overflow: hidden;
+    overflow: clip;
+    touch-action: manipulation;
+}
+
+/* ── Contenedor Raíz SPA ── */
+.app-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    max-width: var(--max-mobile-width);
+    margin: 0 auto;
+    background-color: var(--color-surface);
+    position: relative;
+    box-shadow: var(--shadow-xl);
+    /* overflow: clip en vez de hidden — recorta igual pero NO crea stacking context.
+       `hidden` queda como fallback para WebKit antiguo sin soporte de `clip`. */
+    overflow: hidden;
+    overflow: clip;
+}
+
+/* ── Viewport donde se montan los módulos ── */
+.app-viewport {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+    /* iOS PWA: SIN `scroll-behavior: smooth`.
+       Con smooth, `viewport.scrollTop = 0` (Router.js) no es instantáneo: arranca
+       una animación de scroll. El Router/modulos vacían e insertan contenido en
+       el mismo frame, el scrollHeight colapsa y la animación queda cancelada a
+       medio camino, con el scroller en un offset fraccionario. En ese instante
+       el header `position: sticky` queda rasterizado con una traslación
+       subpíxel y WebKit no vuelve a rasterizarlo porque la caja del header no
+       cambió: el texto se ve borroso hasta que el módulo se reconstruye.
+       Los scroll suaves explícitos (`scrollIntoView({behavior:'smooth'})`) no
+       se ven afectados: pasan su propio `behavior`. */
+    scroll-behavior: auto;
+    /* iOS PWA: NO usar -webkit-overflow-scrolling: touch.
+       Esa propiedad activa el scroller heredado (UIScrollView) de WebKit, y en
+       ese modo los hijos `position: sticky` + animados se rasterizan dentro de
+       los tiles del scroller y NO se vuelven a rasterizar al desplazarse: el
+       header queda "difuminado" (total o solo una banda superior).
+       Desde iOS 13 el scroll inercial es nativo y no hace falta la propiedad. */
+}
+
+/* Ocultar barra de scroll pero mantener funcionalidad */
+.app-viewport::-webkit-scrollbar {
+    width: 4px;
+}
+
+.app-viewport::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: var(--radius-full);
+}
+
+/* iOS PWA: congelar animaciones antes de vaciar el viewport (lo aplica el
+   Router con `_beginFreezeAnimations()`). Evita que layers animados queden
+   vivos en el compositor y se pinten sobre el header sticky. */
+.app-viewport.is-freezing-anim,
+.app-viewport.is-freezing-anim * {
+    animation: none !important;
+}
+
+/* Los módulos del bottom-nav se guardan en un contenedor oculto (ghost).
+   Animar dentro de un ghost invisible solo consume GPU y deja layers vivos. */
+.router-ghost,
+.router-ghost * {
+    animation-play-state: paused !important;
+}
+
+/* ── Header Estándar de la Plataforma ──
+   ÚNICA FUENTE DE VERDAD para encabezados de página.
+   Antes esta regla estaba triplicada (styles.css 52px/z50, perfil.css 56px/z50,
+   base.css 56px/z999) y el resultado dependía del orden de carga. Cualquier
+   módulo nuevo debe usar `.page-header` + `<h1 class="page-title">` y NO
+   redefinir posicionamiento, altura ni z-index por su cuenta. */
+.page-header,
+.feed-header,
+.profile-header {
+    height: var(--header-height);
+    min-height: var(--header-height);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 var(--spacing-4);
+    background: rgba(255, 255, 255, 1);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    transition: box-shadow 0.15s ease;
+    text-align: center;
+    /* iOS PWA: el header NO debe crear su propia capa GPU.
+       `translateZ(0)` (y `isolation: isolate`) promovían el header a un layer
+       que WebKit rasteriza una sola vez: al mover el nodo (caché sticky/ghost),
+       al alternarlo con el header del esqueleto o al forzar un repaint por JS,
+       el layer conservaba la textura vieja y el texto se veía borroso (a veces
+       sólo una banda superior). Sin layer propio, WebKit repinta el header con
+       el color de fondo opaco en cada frame y el texto queda nítido.
+       El `!important` también neutraliza cualquier `style.transform` inline. */
+    -webkit-transform: none !important;
+    transform: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    isolation: auto;
+}
+
+/* El header ocupa su espacio natural en el flujo (sin gap extra) */
+.page-header + *,
+.feed-header + *,
+.profile-header + * {
+    margin-top: 0;
+}
+
+.page-header.scrolled,
+.feed-header.scrolled,
+.profile-header.scrolled {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: var(--shadow-sm);
+}
+
+.page-title,
+.feed-title,
+.profile-title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--color-text);
+    letter-spacing: -0.02em;
+    text-align: center;
+    width: 100%;
+    margin: 0;
+    padding: 0 48px;
+    box-sizing: border-box;
+    pointer-events: none;
+    /* iOS PWA fix: forzar rendering nítido del texto */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+.page-header .back-btn,
+.page-header .icon-btn.back-btn,
+.page-header .btn-back-hub,
+.page-header #btn-back-apps,
+.page-header #btn-back,
+.page-header #btn-nube-back,
+.page-header > .icon-btn:first-child,
+.profile-header .back-btn,
+.profile-header .icon-btn.back-btn,
+.profile-header #btn-header-back,
+.profile-header > .icon-btn:first-child {
+    position: absolute;
+    left: var(--spacing-4, 16px);
+    z-index: 1000;
+    pointer-events: auto;
+}
+
+.page-header .header-actions,
+.page-header .feed-actions,
+.page-header .icon-btn:last-child:not(:first-child):not(.back-btn),
+.profile-header .header-actions,
+.profile-header .feed-actions,
+.profile-header .icon-btn:last-child:not(:first-child):not(.back-btn) {
+    position: absolute;
+    right: var(--spacing-4, 16px);
+    z-index: 1000;
+    pointer-events: auto;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+/* Los icon-btn dentro de header-actions / feed-actions fluyen en el flex, no se posicionan absolutamente */
+.header-actions .icon-btn,
+.feed-actions .icon-btn {
+    position: static !important;
+    right: auto !important;
+}
+
+.icon-btn svg {
+    display: block;
+}
+
+/* Botón deshabilitado en header: visible pero gris tenue, sin interacción */
+.header-actions .icon-btn:disabled,
+.page-header .icon-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ── Barra de Navegación Inferior (Bottom Nav) ── */
+.bottom-nav {
+    height: var(--nav-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: rgba(255, 255, 255, 0.98);
+    border-top: 1px solid var(--color-border);
+    position: relative;
+    z-index: 60;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    /* iOS PWA fix: eliminar backdrop-filter que causa blur */
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+.nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    gap: 4px;
+    transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.nav-item:active {
+    transform: scale(0.94);
+}
+
+.nav-item.active {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.nav-icon {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform var(--transition-fast);
+}
+
+.nav-item.active .nav-icon {
+    transform: translateY(-2px);
+}
+
+/* ── Utilidades Globales ── */
+.hidden { display: none !important; }
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}

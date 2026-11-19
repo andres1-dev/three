@@ -1,0 +1,3012 @@
+/* ============================================================
+   archivo.css — Módulo Archivo (Mis Reportes + Liquidación)
+   ============================================================ */
+
+/* ── Contenedores flex que propagan altura desde el viewport ── */
+.mod-archivo {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    background: var(--color-bg, #f8fafc);
+    min-height: 0;
+    position: relative;
+}
+
+.f-subform-viewport {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    position: relative;
+}
+
+/* ── Estado Vacío centrado (igual que notif-empty / chats-empty) ── */
+.ar-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+    color: #94a3b8;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.ar-empty-icon {
+    width: 60px;
+    height: 60px;
+    color: #94a3b8;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ar-empty-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #475569;
+    margin: 0 0 6px 0;
+}
+
+.ar-empty-sub {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin: 0;
+    max-width: 280px;
+    line-height: 1.45;
+}
+
+/* ── ar-content ocupa el espacio restante cuando hay lista ── */
+.ar-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.ar-filters {
+    padding: 12px 16px 4px;
+}
+
+/* ── Barra superior y selector de fecha estético ─────────── */
+.ar-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 20px;
+    background: #ffffff;
+    border-bottom: 1px solid #f1f5f9;
+    flex-wrap: wrap;
+}
+
+.ar-top-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ar-header-titles {
+    display: flex;
+    flex-direction: column;
+}
+
+.ar-page-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.ar-subtitulo-fecha {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* ── Card / Pill Selector de Fecha Ultra Estético ────────── */
+.ar-date-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8fafc;
+    padding: 6px 14px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.ar-date-card:hover {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+    transform: translateY(-1px);
+}
+
+.ar-date-card:focus-within {
+    background: #ffffff;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.ar-date-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #eef2ff;
+    color: #4f46e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+}
+
+.ar-date-card:hover .ar-date-icon {
+    transform: scale(1.08);
+}
+
+.ar-date-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ar-date-hint-text {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+    line-height: 1;
+}
+
+.ar-input-date-modern {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+    padding: 0;
+    margin: 0;
+    font-family: inherit;
+    cursor: pointer;
+    line-height: 1.2;
+}
+
+.ar-input-date-modern::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.55;
+    transition: opacity 0.15s;
+    filter: invert(0.2);
+}
+
+.ar-input-date-modern::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+/* ── Contenido principal ─────────────────────────────────── */
+.ar-content {
+    padding: 12px 16px 24px;
+}
+
+/* ── Loader (skeleton shimmer — sin spinner) ─────────────── */
+.ar-skel-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.ar-skel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    background: #fafbfc;
+    gap: 8px;
+}
+
+.ar-skel-body {
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ar-skel-footer {
+    padding: 9px 14px;
+    background: #fafbfc;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Clase base shimmer (compartida con resolucion.css y chats.css) */
+.skel {
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: skel-shimmer 1.4s ease-in-out infinite;
+    border-radius: 6px;
+    flex-shrink: 0;
+    /* content (no strict): aísla el shimmer sin size containment, que
+       colapsaba la altura de los esqueletos sin medida propia */
+    contain: content;
+}
+
+@keyframes skel-shimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ── Empty state — idéntico a notif-empty / chats-empty ──── */
+.ar-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+    color: #94a3b8;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.ar-empty-icon {
+    width: 60px;
+    height: 60px;
+    color: #94a3b8;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ar-empty-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #475569;
+    margin: 0 0 6px 0;
+}
+
+.ar-empty-sub {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin: 0;
+    max-width: 280px;
+    line-height: 1.45;
+}
+
+/* ── Lista de cards ──────────────────────────────────────── */
+.ar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ar-report-card {
+    background: #fff;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: 14px;
+    padding: 14px 16px;
+    transition: box-shadow 0.15s, transform 0.12s;
+}
+
+.ar-report-card:active {
+    transform: scale(0.99);
+}
+
+/* ── Card top (badge + fecha) ────────────────────────────── */
+.ar-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    gap: 8px;
+}
+
+.ar-tipo-badge {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 10px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.ar-card-fecha {
+    font-size: 11px;
+    color: var(--color-text-muted, #94a3b8);
+    white-space: nowrap;
+}
+
+/* ── Card body ───────────────────────────────────────────── */
+.ar-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.ar-card-lote,
+.ar-card-ref,
+.ar-card-planta,
+.ar-card-concl,
+.liq-correo-line {
+    font-size: 13px;
+    color: var(--color-text-main, #1e293b);
+    margin: 0;
+}
+
+.ar-card-ref,
+.ar-card-planta {
+    color: var(--color-text-muted, #64748b);
+}
+
+.ar-concl-label {
+    font-weight: 600;
+    margin-right: 4px;
+}
+
+.ar-concl-val {
+    color: var(--color-text-muted, #64748b);
+}
+
+.liq-correo-line {
+    font-size: 12px;
+    color: var(--color-text-muted, #94a3b8);
+}
+
+/* ── Valor liquidación ───────────────────────────────────── */
+.liq-valor {
+    font-weight: 700;
+    color: var(--color-primary, #6366f1);
+    margin-left: 6px;
+}
+
+/* ── KPI chips (Liquidación) ─────────────────────────────── */
+.liq-kpi-row {
+    display: flex;
+    gap: 10px;
+    padding: 0 16px 8px;
+    flex-wrap: wrap;
+}
+
+.liq-kpi-chip {
+    flex: 1 1 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: 12px;
+    padding: 10px 14px;
+    min-width: 100px;
+}
+
+.liq-kpi-num {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--color-text-main, #1e293b);
+    line-height: 1.1;
+}
+
+.liq-kpi-lab {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-text-muted, #94a3b8);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 2px;
+}
+
+/* ── Card clickable ─────────────────────────────────────── */
+.ar-card-clickable {
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.15s, transform 0.12s, border-color 0.15s;
+}
+
+.ar-card-clickable:hover {
+    border-color: var(--color-primary, #6366f1);
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.12);
+    transform: translateY(-1px);
+}
+
+.ar-card-clickable:active {
+    transform: scale(0.985);
+}
+
+/* ── Footer de la card (hint + acciones) ─────────────────── */
+.ar-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    margin-top: 8px;
+    border-top: 1px solid #f1f5f9;
+    gap: 8px;
+}
+
+.ar-card-hint {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    color: var(--color-text-muted, #94a3b8);
+    font-weight: 500;
+}
+
+.ar-card-btn-soporte,
+.ar-card-btn-email,
+.ar-card-btn-enviar,
+.ar-card-btn-basica,
+.ar-card-btn-cita,
+.ar-card-btn-editar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: transparent;
+    color: #334155;
+    border: none;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.ar-card-btn-soporte:hover,
+.ar-card-btn-email:hover,
+.ar-card-btn-enviar:hover,
+.ar-card-btn-basica:hover,
+.ar-card-btn-cita:hover,
+.ar-card-btn-editar:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+    transform: translateY(-1px);
+}
+
+.ar-card-actions-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ar-card-btn-soporte:active,
+.ar-card-btn-email:active,
+.ar-card-btn-enviar:active,
+.ar-card-btn-basica:active,
+.ar-card-btn-cita:active,
+.ar-card-btn-editar:active {
+    transform: scale(0.96);
+}
+
+/* ── Tarjeta resaltada: reporte recién creado ─────────────── */
+.ar-report-card.ar-card-highlight {
+    border: 1px solid #a78bfa;
+}
+
+/* ── Overlay de carga dentro de la card ─────────────────── */
+.ar-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    z-index: 10;
+    /* iOS PWA fix: eliminar backdrop-filter */
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+/* Spinner utilitario para overlays de card y botones de acción */
+.ar-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2.5px solid #e2e8f0;
+    border-top-color: #6366f1;
+    border-radius: 50%;
+    animation: ar-spin 0.7s linear infinite;
+    flex-shrink: 0;
+}
+
+@keyframes ar-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ── Modal de Envío de Correo de Reporte ────────────────── */
+.ar-email-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 100000;
+    padding: 0;
+    animation: ar-modal-fade-in 0.22s ease-out;
+    /* iOS PWA fix: eliminar backdrop-filter */
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+.ar-email-modal {
+    background: var(--color-surface, #ffffff);
+    width: 100%;
+    max-width: 600px;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -4px 32px rgba(15, 23, 42, 0.18);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    animation: ar-modal-slide-up 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    max-height: calc(100vh - 48px);
+}
+
+@keyframes ar-modal-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes ar-modal-slide-up {
+    from { transform: translateY(100%); opacity: 0.6; }
+    to   { transform: translateY(0);    opacity: 1;   }
+}
+
+.ar-email-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--color-border, #f1f5f9);
+    background: var(--color-surface, #f8fafc);
+    position: relative;
+}
+
+/* Drag handle visual arriba del modal (estilo bottom-sheet) */
+.ar-email-modal-header::before {
+    content: '';
+    display: block;
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 36px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(148, 163, 184, 0.55);
+}
+
+.ar-email-modal-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+}
+
+.ar-email-modal-title svg {
+    color: #2563eb;
+}
+
+.ar-email-modal-close {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+}
+
+.ar-email-modal-close:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.ar-email-modal-body {
+    padding: 18px 20px;
+    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.ar-email-info-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ar-email-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    color: #475569;
+}
+
+.ar-email-info-row strong {
+    color: #0f172a;
+}
+
+.ar-email-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ar-email-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.ar-email-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 13.5px;
+    color: #0f172a;
+    background: #ffffff;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.ar-email-input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Input de solo lectura: aspecto desactivado */
+.ar-email-input[readonly], .ar-email-input.ar-input-ro[readonly] {
+    background: #f8fafc;
+    color: #64748b;
+    cursor: default;
+    border-color: #e2e8f0;
+}
+
+/* Input en modo edición activo */
+.ar-email-input.ar-input-editing {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+/* Wrapper para icono prefijo dentro del input */
+.ar-input-icon-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.ar-input-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    color: #94a3b8;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.ar-email-input.ar-has-icon {
+    padding-left: 36px;
+    width: 100%;
+}
+
+/* Botón editar (lápiz) del header */
+.ar-soporte-edit-btn {
+    background: transparent;
+    border: 1.5px solid #e2e8f0;
+    color: #64748b;
+    cursor: pointer;
+    padding: 5px 9px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+}
+.ar-soporte-edit-btn:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+.ar-soporte-edit-btn--active {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #2563eb;
+}
+.ar-soporte-edit-btn--active:hover {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.ar-email-badge-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    padding: 11px 14px;
+    color: #1e40af;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.ar-email-badge-info svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: #2563eb;
+}
+
+.ar-email-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 22px;
+    background: #f8fafc;
+    border-top: 1px solid #f1f5f9;
+}
+
+.ar-email-btn-cancel {
+    padding: 9px 18px;
+    background: transparent;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.ar-email-btn-cancel:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+.ar-email-btn-send {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 22px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.3);
+    transition: all 0.15s;
+}
+
+.ar-email-btn-send:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(37, 99, 235, 0.4);
+}
+
+.ar-email-btn-send:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ── Modal de Soporte Extendido (WhatsApp + Correo + Supabase) ─ */
+.ar-soporte-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+@media (max-width: 540px) {
+    .ar-soporte-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Barra de acciones del modal de soporte ── */
+.ar-soporte-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 4px;
+}
+
+.ar-soporte-actions .ar-email-btn-cancel {
+    margin-right: auto;
+}
+
+@media (max-width: 480px) {
+    .ar-soporte-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .ar-soporte-actions .ar-email-btn-cancel {
+        margin-right: 0;
+        order: 99;
+    }
+    .ar-soporte-actions button {
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+.ar-soporte-section-title {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #475569;
+    margin: 4px 0 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ar-badge-planta {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    line-height: 1;
+}
+.ar-badge-planta.success {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+.ar-badge-planta.warning {
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fde68a;
+}
+
+.ar-btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 18px;
+    background: #25D366;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(37, 211, 102, 0.28);
+    transition: all 0.15s ease;
+}
+.ar-btn-whatsapp:hover {
+    background: #1eb857;
+    box-shadow: 0 5px 14px rgba(37, 211, 102, 0.38);
+    transform: translateY(-1px);
+}
+.ar-btn-whatsapp:active {
+    transform: scale(0.97);
+}
+
+.ar-btn-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 18px;
+    background: #0284c7;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(2, 132, 199, 0.28);
+    transition: all 0.15s ease;
+}
+.ar-btn-email:hover {
+    background: #0369a1;
+    box-shadow: 0 5px 14px rgba(2, 132, 199, 0.38);
+    transform: translateY(-1px);
+}
+.ar-btn-email:active {
+    transform: scale(0.97);
+}
+
+/* ── Input + botón en la misma fila ── */
+.ar-input-action-row {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.ar-input-action-row .ar-email-input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Botón compacto integrado al input */
+.ar-btn-inline {
+    flex-shrink: 0;
+    padding: 0 14px;
+    height: 40px;
+    font-size: 12.5px;
+    border-radius: 10px;
+    gap: 6px;
+    white-space: nowrap;
+    box-shadow: none;
+}
+.ar-btn-inline:hover {
+    transform: none;
+    filter: brightness(1.08);
+    box-shadow: none;
+}
+.ar-btn-inline:active {
+    transform: scale(0.97);
+    filter: brightness(0.95);
+}
+
+.ar-btn-save-planta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: #f8fafc;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.ar-btn-save-planta:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #94a3b8;
+}
+
+/* ── Responsive Top Bar & Selector de Fecha ─────────────────── */
+@media (max-width: 600px) {
+    .ar-top-bar {
+        padding: 12px 14px;
+        gap: 12px;
+    }
+    .ar-date-card {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+/* ── Botón WhatsApp para bottom sheet (estilo Personas) ── */
+.p-btn-wa {
+    flex: 1;
+    padding: 12px;
+    background: #16a34a;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: .84rem;
+    font-weight: 750;
+    font-family: inherit;
+    cursor: pointer;
+    transition: opacity .15s, transform .15s, background .15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 3px 10px rgba(22, 163, 74, .25);
+}
+.p-btn-wa:hover { background: #15803d; }
+/* ── Filas de contacto y botones de acción neutrales (sin color) ── */
+.ar-contact-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border-top: 1px solid #f1f5f9;
+    gap: 12px;
+}
+.ar-contact-row:first-of-type {
+    border-top: none;
+}
+
+.ar-contact-text {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+}
+
+.ar-contact-lbl {
+    font-size: 0.65rem;
+    font-weight: 750;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.ar-contact-val {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #0f172a;
+    word-break: break-word;
+    white-space: normal;
+    line-height: 1.35;
+}
+
+.ar-contact-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    border-radius: 8px;
+    background: transparent;
+    border: none;
+    color: #475569;
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease;
+    flex-shrink: 0;
+    padding: 0;
+}
+.ar-contact-btn:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+.ar-contact-btn:active {
+    transform: scale(0.93);
+}
+.ar-contact-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+.ar-contact-btn svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
+.ar-contact-btn-placeholder {
+    display: inline-block;
+    width: 32px;
+    min-width: 32px;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   Liquidación de Rodamiento (Archivo → Liquidación)
+   Flujo guiado DÍA A DÍA 100% adaptado a móvil.
+   Regla de negocio: 1 visita por planta en el periodo.
+   ============================================================ */
+
+/* ── Pantalla de Configuración Inicial ──────────────────── */
+.liq-config-card {
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: 16px;
+    padding: 20px 16px;
+    margin: 12px 16px 20px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.liq-config-header {
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.liq-config-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--color-text-main, #1e293b);
+    margin: 0 0 4px;
+}
+
+.liq-config-desc {
+    font-size: 12.5px;
+    color: var(--color-text-muted, #64748b);
+    margin: 0;
+}
+
+.liq-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.liq-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.liq-field-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted, #64748b);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.liq-field-hint {
+    font-size: 11px;
+    color: #94a3b8;
+    font-weight: normal;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* Envoltorio para meter iconos dentro de inputs/selects */
+.liq-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.liq-input-icon {
+    position: absolute;
+    left: 14px;
+    color: #94a3b8;
+    pointer-events: none;
+    z-index: 2;
+    transition: color 0.15s ease;
+}
+
+.liq-input-wrap:focus-within .liq-input-icon {
+    color: #2563eb;
+}
+
+.liq-select-chevron {
+    position: absolute;
+    right: 14px;
+    color: #94a3b8;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Selects / inputs */
+.ar-select {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--color-border, #e2e8f0);
+    border-radius: 12px;
+    background: #f8fafc;
+    color: var(--color-text-main, #1e293b);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    box-sizing: border-box;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: all 0.2s ease;
+}
+
+.ar-select:focus {
+    background: #ffffff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.liq-input-with-icon,
+.liq-select-with-icon {
+    padding-left: 42px !important;
+}
+
+.liq-select-with-icon {
+    padding-right: 38px !important;
+}
+
+/* Placeholder gris para select (cuando está en opción vacía) e inputs */
+.ar-select:has(option[value=""]:checked),
+.ar-select.is-placeholder {
+    color: #94a3b8 !important;
+    font-weight: 500 !important;
+}
+
+.ar-select option {
+    color: var(--color-text-main, #1e293b);
+    font-weight: 600;
+}
+
+.ar-select option[value=""] {
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.ar-select::placeholder,
+.liq-input::placeholder,
+#liq-sheet-planta::placeholder {
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.liq-input {
+    cursor: pointer;
+}
+
+/* Dropdown de sugerencias de plantas en el Sheet */
+.liq-planta-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.liq-planta-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.liq-planta-item {
+    padding: 10px 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #f1f5f9;
+    transition: background-color 0.12s ease;
+}
+
+.liq-planta-item:last-child {
+    border-bottom: none;
+}
+
+.liq-planta-item:hover,
+.liq-planta-item:active {
+    background-color: #eff6ff;
+    color: #2563eb;
+}
+
+.liq-planta-item svg {
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.liq-planta-item:hover svg {
+    color: #2563eb;
+}
+
+.liq-planta-item.is-new {
+    color: #2563eb;
+    background-color: #f8fafc;
+    font-size: 13px;
+}
+
+.liq-btn-start {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    transition: all 0.2s ease;
+    margin-top: 8px;
+}
+
+.liq-btn-start:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+}
+
+.liq-btn-start:active {
+    transform: scale(0.98);
+}
+
+/* ── Asistente Día a Día (Wizard) ───────────────────────── */
+.liq-wizard {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 90px; /* Espacio para barra flotante inferior */
+}
+
+/* Header del asistente (Día actual + Stepper) */
+.liq-stepper-card {
+    background: #ffffff;
+    border-bottom: 1px solid var(--color-border, #e2e8f0);
+    padding: 14px 16px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.liq-step-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.liq-badge-descontado {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.liq-step-quick-summary {
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Alineado al extremo derecho del page-header (espejo de .back-btn) */
+.page-header .liq-step-quick-summary {
+    color: #64748b;
+}
+
+.page-header .liq-step-quick-summary:hover {
+    color: #2563eb;
+}
+
+.page-header .liq-step-quick-summary[hidden] {
+    display: none !important;
+}
+
+.liq-step-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--color-text-main, #0f172a);
+    margin: 0 0 2px;
+    line-height: 1.25;
+}
+
+.liq-step-sub {
+    font-size: 12px;
+    color: var(--color-text-muted, #64748b);
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.liq-step-sub strong {
+    color: var(--color-text-muted, #64748b);
+}
+
+/* Barra de progreso interactiva */
+.liq-progress-track {
+    width: 100%;
+    height: 5px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.liq-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #10b981);
+    border-radius: 999px;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Carrusel horizontal de días */
+.liq-days-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    /* Aire vertical y lateral: evita que el scroller recorte el fondo/sombra del día activo */
+    padding: 6px 2px 12px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x;
+}
+
+.liq-days-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* Pastilla de día: cuadrada perfecta (56×56) con esquinas redondeadas.
+   Solo contiene el número del día (centrado) y, si aplica, un superíndice
+   en la esquina superior derecha con el nº de visitas o la marca DES. */
+.liq-day-pill {
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+    box-sizing: border-box;
+    border-radius: 18px;
+    border: 1.5px solid #e2e8f0;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease,
+                box-shadow 0.15s ease, color 0.15s ease;
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+    touch-action: pan-x;
+    will-change: background-color, border-color;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.liq-day-pill:hover {
+    border-color: #cbd5e1;
+    background: #ffffff;
+}
+
+/* Día activo: fondo plano y sombra suave (sin scale: la escala deformaba el fondo) */
+.liq-day-pill.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+}
+
+/* Día con visitas / día descontado */
+.liq-day-pill.has-visits:not(.active) {
+    background: #f0fdf4;
+    border-color: #86efac;
+    color: #047857;
+}
+
+.liq-day-pill.is-discounted:not(.active) {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #b91c1c;
+}
+
+.liq-day-pill.is-discounted:not(.active) .liq-day-pill-num {
+    color: #b91c1c;
+}
+
+.liq-day-pill.active.is-discounted {
+    background: #dc2626;
+    border-color: #dc2626;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.35);
+}
+
+/* Número del día: grande, centrado y heredando el tono oscuro de la pastilla */
+.liq-day-pill-num {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1;
+    color: #334155;
+}
+
+.liq-day-pill.has-visits:not(.active) .liq-day-pill-num {
+    color: #047857;
+}
+
+.liq-day-pill.active .liq-day-pill-num {
+    color: #ffffff;
+}
+
+/* Superíndice: nº de visitas más cercano al número principal,
+   sin fondo, heredando el color del texto (o blanco cuando la pastilla está activa). */
+.liq-day-pill-badge {
+    position: absolute;
+    top: 6px;
+    right: 7px;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.2px;
+    color: inherit;
+    background: transparent;
+    pointer-events: none;
+}
+
+.liq-day-pill.active .liq-day-pill-badge {
+    color: #ffffff;
+    background: transparent;
+}
+
+.liq-day-pill.active.is-discounted .liq-day-pill-badge {
+    color: #ffffff;
+    background: transparent;
+}
+
+/* Banner explicativo de Día Descontado */
+.liq-discount-banner {
+    background: #fef2f2;
+    border: 1.5px solid #fecaca;
+    border-radius: 16px;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    margin-top: 6px;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.05);
+}
+
+.liq-discount-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #dc2626;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.liq-discount-info h4 {
+    font-size: 15px;
+    font-weight: 800;
+    color: #991b1b;
+    margin: 0 0 6px;
+}
+
+.liq-discount-info p {
+    font-size: 12.5px;
+    color: #7f1d1d;
+    margin: 0;
+    line-height: 1.4;
+    max-width: 320px;
+}
+
+/* Contenedor de registros del día */
+.liq-day-content {
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.liq-day-action-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.liq-day-action-header span {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+}
+
+.liq-btn-add-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.liq-btn-add-inline:hover {
+    background: #dbeafe;
+}
+
+.liq-btn-add-inline:active {
+    transform: scale(0.97);
+}
+
+/* Tarjetas de registros agrupadas o individuales */
+.liq-group-card {
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.liq-group-card-header {
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.liq-group-card-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #1e293b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.liq-group-card-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: #2563eb;
+    background: #dbeafe;
+    border-radius: 999px;
+    padding: 2px 8px;
+}
+
+/* Item de Planta en el día */
+.liq-item-planta {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #f1f5f9;
+    transition: background 0.15s ease;
+}
+
+.liq-item-planta:last-child {
+    border-bottom: none;
+}
+
+.liq-item-planta:hover {
+    background: #fbfcfe;
+}
+
+.liq-item-main {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.liq-item-nombre {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+    word-break: break-word;
+}
+
+.liq-item-tags {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.liq-chip-linea {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #4338ca;
+    background: #e0e7ff;
+    padding: 2px 7px;
+    border-radius: 6px;
+    text-transform: uppercase;
+}
+
+.liq-badge-manual {
+    font-size: 10px;
+    font-weight: 800;
+    color: #92400e;
+    background: #fef3c7;
+    padding: 2px 6px;
+    border-radius: 6px;
+    text-transform: uppercase;
+}
+
+.liq-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.liq-btn-icon-action {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #475569;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.liq-btn-icon-action:hover {
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+.liq-btn-icon-action.delete:hover {
+    background: #fef2f2;
+    color: #ef4444;
+    border-color: #fca5a5;
+}
+
+/* Estado sin registros para el día */
+.liq-empty-day {
+    background: #ffffff;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 14px;
+    padding: 28px 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.liq-empty-day-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2px;
+}
+
+.liq-empty-day-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #334155;
+    margin: 0;
+}
+
+.liq-empty-day-desc {
+    font-size: 12px;
+    color: #64748b;
+    margin: 0 0 8px;
+    max-width: 260px;
+}
+
+.liq-wizard {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: calc(var(--nav-height, 64px) + 24px + env(safe-area-inset-bottom, 0px));
+}
+
+.liq-resumen-screen {
+    padding: 12px 16px calc(var(--nav-height, 64px) + 24px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* ── CTA explícito al final del contenido de cada día ──────────────────── */
+.liq-day-cta {
+    margin-top: 6px;
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.liq-day-cta.is-last {
+    border-color: #a7f3d0;
+    background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 65%);
+}
+
+.liq-day-cta-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.liq-day-cta-step {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #2563eb;
+}
+
+.liq-day-cta.is-last .liq-day-cta-step {
+    color: #059669;
+}
+
+.liq-day-cta-text {
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: #64748b;
+}
+
+.liq-day-cta-btn {
+    min-height: 50px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+    transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.liq-day-cta-btn:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+.liq-day-cta-btn:active {
+    transform: scale(0.985);
+}
+
+.liq-day-cta-btn.is-finish {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+}
+
+.liq-day-cta-btn.is-finish:hover {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+/* ── Pantalla de Resumen Final ──────────────────────────── */
+/* ── Pantalla de Resumen Final ──────────────────────────── */
+.liq-resumen-screen {
+    padding: 12px 16px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 680px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.liq-resumen-card {
+    background: #ffffff;
+    border: 1.5px solid #e9eef5;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.liq-resumen-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+/* Meta row: periodo · auditora */
+.liq-resumen-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.liq-resumen-meta-item {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.liq-resumen-meta-sep {
+    font-size: 12px;
+    color: #cbd5e1;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.liq-resumen-prod {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+/* Total Hero */
+.liq-resumen-total-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    gap: 2px;
+}
+
+.liq-resumen-total-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+}
+
+.liq-resumen-total-val {
+    font-size: 26px;
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+/* 3 KPI strip: Plantas, Visitas, OP's */
+.liq-resumen-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.liq-resumen-kpi-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    padding: 12px 6px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    gap: 3px;
+}
+
+.liq-resumen-kpi-val {
+    font-size: 17px;
+    font-weight: 800;
+    color: #1e293b;
+    line-height: 1;
+}
+
+.liq-resumen-kpi-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* Alerta de días descontados */
+.liq-resumen-descuento-alert {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #fffbeb;
+    border: 1px solid #fef3c7;
+    border-radius: 10px;
+    font-size: 12px;
+    color: #92400e;
+    line-height: 1.4;
+}
+
+/* Sección Desglose por Línea */
+.liq-resumen-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.liq-resumen-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.liq-resumen-section-title {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+}
+
+.liq-breakdown-wrapper {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.liq-breakdown-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.liq-breakdown-table th {
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    padding: 9px 12px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.liq-breakdown-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+}
+
+.liq-breakdown-table td.num {
+    font-weight: 700;
+}
+
+.liq-breakdown-table tr.total td {
+    font-weight: 800;
+    color: #0f172a;
+    background: #f8fafc;
+    border-top: 1.5px solid #e2e8f0;
+    border-bottom: none;
+}
+
+/* Acciones Finales */
+.liq-final-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.liq-btn-save {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 48px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+    transition: all 0.2s ease;
+}
+
+.liq-btn-save:hover {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    transform: translateY(-1px);
+}
+
+.liq-btn-print-view {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 48px;
+    border: 1.5px solid #3b82f6;
+    border-radius: 12px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.liq-btn-print-view:hover {
+    background: #dbeafe;
+}
+
+.liq-btn-review-days {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px;
+    cursor: pointer;
+    margin-top: 4px;
+}
+
+.liq-btn-review-days:hover {
+    color: #2563eb;
+    text-decoration: underline;
+}
+
+/* ── Estilos de Sheets Móviles (Bottom-sheet) Idéntico a Personas ───────────── */
+.p-backdrop {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 23, 42, .55);
+    z-index: 1000;
+    opacity: 0; visibility: hidden;
+    transition: opacity .25s ease, visibility .25s ease;
+    /* iOS PWA fix: eliminar backdrop-filter */
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+.p-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.p-sheet {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    max-width: var(--max-mobile-width, 480px);
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 20px 20px 0 0;
+    z-index: 1001;
+    max-height: calc(100vh - var(--nav-height, 64px) - env(safe-area-inset-bottom, 0px));
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    transform: translateY(100%);
+    transition: transform .3s cubic-bezier(.4, 0, .2, 1);
+    box-shadow: 0 -4px 24px rgba(0, 0, 0, .2);
+    padding: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.p-sheet.open {
+    transform: translateY(0);
+}
+
+.p-sheet-handle {
+    width: 38px;
+    height: 4px;
+    background: #cbd5e1;
+    border-radius: 2px;
+    margin: 10px auto 0;
+    flex-shrink: 0;
+}
+
+.p-sheet-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px 14px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.p-sheet-avatar {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    min-height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #ffffff;
+    flex-shrink: 0;
+    aspect-ratio: 1 / 1;
+    position: relative;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: none;
+    outline: none;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .12);
+}
+
+.p-sheet-avatar svg {
+    color: #ffffff;
+}
+
+.p-sheet-name {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--color-text-main, #0f172a);
+    margin: 0 0 3px;
+}
+
+.p-sheet-email {
+    font-size: .75rem;
+    color: var(--color-text-muted, #64748b);
+    margin: 0;
+}
+
+.p-sheet-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--color-text-main, #0f172a);
+    margin: 0 0 3px;
+}
+
+.p-sheet-sub {
+    font-size: .75rem;
+    color: var(--color-text-muted, #64748b);
+    margin: 0;
+}
+
+.p-sheet-form {
+    padding: 16px 20px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Autocomplete de Plantas en Bottom Sheet */
+.liq-planta-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.liq-planta-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    max-height: 200px;
+    background: #ffffff;
+    border: 1px solid var(--color-border, #cbd5e1);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    overflow-y: auto;
+    z-index: 1050;
+    -webkit-overflow-scrolling: touch;
+}
+
+.liq-planta-item {
+    padding: 10px 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    border-bottom: 1px solid #f1f5f9;
+    transition: background 0.12s ease;
+}
+
+.liq-planta-item:last-child {
+    border-bottom: none;
+}
+
+.liq-planta-item:hover,
+.liq-planta-item:active {
+    background: #f1f5f9;
+    color: #2563eb;
+}
+
+.liq-planta-item.is-new {
+    background: #f0fdf4;
+    color: #166534;
+    font-weight: 700;
+}
+
+.liq-planta-item.is-new:hover {
+    background: #dcfce7;
+}
+
+.liq-planta-item svg {
+    flex-shrink: 0;
+    color: #94a3b8;
+}
+
+.liq-planta-item.is-new svg {
+    color: #16a34a;
+}
+
+.p-field {
+    margin: 0 0 4px;
+    display: flex;
+    flex-direction: column;
+}
+
+.p-field-label {
+    font-size: .65rem;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--color-text-muted, #475569);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.p-field-input,
+.p-field-select {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 12px;
+    border: 1px solid var(--color-border, #cbd5e1);
+    border-radius: 9px;
+    background: #ffffff;
+    font-size: .875rem;
+    color: var(--color-text-main, #0f172a);
+    font-family: inherit;
+    outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+    box-sizing: border-box;
+}
+
+.p-field-input:focus,
+.p-field-select:focus {
+    border-color: var(--color-primary, #2563eb);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
+}
+
+.p-sheet-actions {
+    display: flex;
+    gap: 8px;
+    padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+    margin-top: auto;
+    background: #ffffff;
+    position: sticky;
+    bottom: 0;
+    border-top: 1px solid #f1f5f9;
+    z-index: 10;
+}
+
+.p-btn-primary {
+    flex: 1;
+    min-height: 44px;
+    padding: 12px;
+    background: var(--color-primary, #2563eb);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: .84rem;
+    font-weight: 750;
+    font-family: inherit;
+    cursor: pointer;
+    transition: opacity .15s ease, transform .15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, .25);
+}
+.p-btn-primary:active { transform: scale(.98); }
+.p-btn-primary:disabled { opacity: .5; cursor: not-allowed; }
+.p-btn-primary svg {
+    width: 15px; height: 15px;
+    stroke: currentColor; fill: none;
+    stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.p-btn-secondary {
+    min-height: 44px;
+    padding: 12px 18px;
+    background: #f1f5f9;
+    color: var(--color-text-muted, #475569);
+    border: none;
+    border-radius: 10px;
+    font-size: .84rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.p-btn-secondary:hover { background: #e2e8f0; }
+
+.p-btn-danger {
+    min-height: 44px;
+    padding: 12px 18px;
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    font-size: .84rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.p-btn-danger:hover { background: #fee2e2; }
+
+/* Toolbar en pantallas anchas */
+@media (min-width: 720px) {
+    .liq-config-card {
+        max-width: 600px;
+        margin: 20px auto;
+    }
+    .liq-wizard,
+    .liq-resumen-screen {
+        max-width: 720px;
+        margin: 0 auto;
+    }
+}
+
+/* ── Historia de Legalizaciones ────────────────────────── */
+.liq-view-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+}
+
+.liq-hist-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    width: 100%;
+}
+
+.liq-hist-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px 80px;
+}
+
+/* Card principal */
+.liq-hist-card {
+    background: #ffffff;
+    border: 1.5px solid #e9eef5;
+    border-radius: 16px;
+    padding: 16px;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+.liq-hist-card:hover,
+.liq-hist-card:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
+    border-color: #c7d4e8;
+}
+.liq-hist-card:active {
+    transform: scale(0.98);
+}
+
+/* Fila superior: avatar + info + badge */
+.liq-hist-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.liq-hist-avatar {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 8px rgba(99,102,241,.25);
+}
+
+.liq-hist-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.liq-hist-prod {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.liq-hist-periodo {
+    font-size: 12px;
+    color: #64748b;
+    margin: 0;
+    font-weight: 500;
+}
+
+.liq-hist-badge {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: capitalize;
+    letter-spacing: 0.2px;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+.liq-hist-badge:hover {
+    transform: translateY(-1px);
+    filter: brightness(0.95);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.liq-hist-badge:active {
+    transform: scale(0.95);
+}
+
+/* KPIs en la tarjeta (3 columnas con valor y etiqueta centrados entre sí) */
+.liq-hist-card-body {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    justify-items: center;
+    padding-top: 10px;
+    margin-top: 8px;
+    border-top: 1px solid #f1f5f9;
+    gap: 8px;
+    background: transparent;
+}
+
+.liq-hist-kpi {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    width: 100%;
+    gap: 2px;
+}
+
+.liq-hist-kpi-val {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--color-text-main, #1e293b);
+    line-height: 1.2;
+    text-align: center;
+}
+
+.liq-hist-kpi-lbl {
+    font-size: 10.5px;
+    color: var(--color-text-muted, #94a3b8);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    text-align: center;
+}
+
+/* Empty state — usa clases estándar ar-empty-* */
+.liq-hist-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+    color: #94a3b8;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Botón + nueva liquidación en header */
+.liq-btn-nueva {
+    /* Hereda los estilos de .icon-btn */
+    color: #3b82f6;
+}
+.liq-btn-nueva:hover,
+.liq-btn-nueva:focus-visible {
+    background: #eff6ff;
+}
+
+/* Responsive wide */
+@media (min-width: 720px) {
+    .liq-hist-screen {
+        max-width: 720px;
+        margin: 0 auto;
+    }
+    .liq-hist-list {
+        gap: 12px;
+    }
+}
+
+/* ── FAB: Consolidado WhatsApp ─────────────────────────────── */
+.ar-fab-wa {
+    position: fixed;
+    bottom: calc(var(--nav-height, 64px) + env(safe-area-inset-bottom, 0px) + 16px);
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #25d366;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease;
+    animation: arFabWaIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.ar-fab-wa:active {
+    transform: scale(0.92);
+    background: #1db954;
+}
+
+@keyframes arFabWaIn {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ============================================================
+   Subvista Cuentas de Cobro
+   ============================================================ */
+.cc-form-body {
+    padding: 16px 20px 40px;
+    max-width: 680px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Select de productora */
+.cc-select-prod {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+    cursor: pointer;
+}
+
+.cc-link-btn {
+    font-size: 11px;
+    font-weight: 600;
+    color: #2563eb;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.cc-link-btn:hover {
+    color: #1d4ed8;
+}
+
+/* Botón de icono dentro de un input (volver al select) */
+.cc-input-icon-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.cc-input-icon-wrap .f-input {
+    padding-right: 42px;
+}
+
+.cc-input-icon-btn {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 7px;
+    background: #f1f5f9;
+    color: #475569;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.cc-input-icon-btn:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.cc-input-icon-btn:active {
+    background: #cbd5e1;
+}
+
+/* Grupos visuales del formulario */
+.cc-group {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.cc-group-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 12px;
+}
+
+.cc-group-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.cc-input-highlight {
+    font-size: 16px;
+    font-weight: 500;
+    color: #0f172a;
+}
+
+/* Valor en letras como campo readonly */
+.cc-valor-letras-input {
+    font-size: 12px;
+    font-weight: 500;
+    color: #2563eb;
+    background: #eff6ff;
+    border: 1.5px solid #bfdbfe;
+    cursor: default;
+    letter-spacing: 0.01em;
+}
+
+.cc-valor-letras-input:focus {
+    outline: none;
+    border-color: #93c5fd;
+    box-shadow: none;
+}
+
+.cc-req-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 0;
+}
+
+.cc-req-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    gap: 12px;
+}
+
+.cc-req-desc {
+    font-size: 0.88rem;
+    color: #334155;
+    font-weight: 500;
+    flex: 1;
+}
+
+.cc-req-options {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cc-radio-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #475569;
+    cursor: pointer;
+}
+
+.cc-radio-label input {
+    cursor: pointer;
+}
+
+/* Toggle de firma */
+.cc-firma-toggle {
+    margin-bottom: 0;
+}
+
+.cc-toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.cc-toggle-label input[type="checkbox"] {
+    display: none;
+}
+
+.cc-toggle-track {
+    width: 40px;
+    height: 22px;
+    background: #cbd5e1;
+    border-radius: 11px;
+    position: relative;
+    transition: background 0.2s ease;
+    flex-shrink: 0;
+}
+
+.cc-toggle-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.cc-toggle-label input:checked + .cc-toggle-track {
+    background: #0f172a;
+}
+
+.cc-toggle-label input:checked + .cc-toggle-track .cc-toggle-thumb {
+    transform: translateX(18px);
+}
+
+/* Switch dentro del título del grupo (alineado a la derecha) */
+.cc-group-title .cc-toggle-label {
+    margin-left: auto;
+}
+
+.cc-firma-preview {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    min-height: 56px;
+}
+
+.cc-firma-svg-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.f-form-group--full {
+    grid-column: 1 / -1;
+}

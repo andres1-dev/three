@@ -1,0 +1,1881 @@
+/* ==========================================================================
+   INICIO.CSS — Feed / Muro estilo Facebook para CALIDAD
+   Fondo 100% blanco, bottom-sheet nativo, toolbar fluido, sin FAB redundante
+   ========================================================================== */
+
+:root {
+    --fb-bg: #ffffff;
+    --fb-surface: #ffffff;
+    --fb-card-bg: #ffffff;
+    --fb-text-main: #0f172a;
+    --fb-text-sub: #64748b;
+    --fb-border: #e2e8f0;
+    --fb-divider: #f1f5f9;
+    --fb-hover: #f8fafc;
+    --fb-hover-active: #f1f5f9;
+    --fb-blue: #1877f2;
+    --fb-blue-hover: #166fe5;
+    --fb-blue-light: #e7f3ff;
+    --fb-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+    --fb-shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="dark"] {
+    --fb-bg: #18191a;
+    --fb-surface: #242526;
+    --fb-card-bg: #242526;
+    --fb-text-main: #e4e6eb;
+    --fb-text-sub: #b0b3b8;
+    --fb-border: #393a3b;
+    --fb-divider: #393a3b;
+    --fb-hover: #3a3b3c;
+    --fb-hover-active: #4e4f50;
+    --fb-blue: #2d88ff;
+    --fb-blue-hover: #3a93ff;
+    --fb-blue-light: rgba(45, 136, 255, 0.15);
+    --fb-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --fb-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Módulo Inicio Layout (Fondo Blanco) ─────────────────────── */
+.module-inicio {
+    background-color: #ffffff;
+    min-height: calc(100vh - var(--header-height));
+    padding-bottom: calc(var(--nav-height) + 24px);
+    color: var(--fb-text-main, #0f172a);
+}
+
+/* ── Tabs estilo Facebook (Flat Underline) ────────────────────── */
+.module-inicio .tabs-header {
+    display: flex;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--fb-border, #e2e8f0);
+    background-color: #ffffff;
+    position: sticky;
+    top: var(--header-height);
+    z-index: 30;
+}
+.module-inicio .tab-btn {
+    flex: 1;
+    border: none;
+    background-color: transparent;
+    color: var(--fb-text-sub, #64748b);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 6px;
+    cursor: pointer;
+    position: relative;
+    transition: color var(--transition-fast), background var(--transition-fast);
+}
+.module-inicio .tab-btn:hover {
+    background-color: var(--fb-hover, #f8fafc);
+    border-radius: var(--radius-sm);
+}
+.module-inicio .tab-btn.active {
+    color: var(--fb-blue, #1877f2);
+}
+.module-inicio .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 8px;
+    right: 8px;
+    height: 3px;
+    background-color: var(--fb-blue, #1877f2);
+    border-radius: 3px 3px 0 0;
+}
+.module-inicio .tab-btn .tab-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-left: 5px;
+    border-radius: 50%;
+    background-color: #ef4444;
+    vertical-align: top;
+    transform: translateY(1px);
+}
+
+/* ── Feed Container ──────────────────────────────────────────── */
+.module-inicio #feed-content {
+    padding: 14px 12px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: var(--max-mobile-width, 480px);
+    margin: 0 auto;
+    min-height: calc(100vh - 180px);
+    box-sizing: border-box;
+    contain: layout style;
+}
+
+/* ── Tarjeta de Crear Publicación (Composer Box) ─────────────── */
+.fb-create-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid var(--fb-border, #e2e8f0);
+    box-shadow: var(--fb-shadow);
+    padding: 12px 14px 10px;
+}
+.fb-create-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.fb-create-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid var(--fb-border, #e2e8f0);
+}
+.fb-create-prompt-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border: none;
+    background-color: #f1f5f9;
+    color: var(--fb-text-sub, #64748b);
+    border-radius: 20px;
+    padding: 9px 10px 9px 14px;
+    font-family: inherit;
+    font-size: 13.5px;
+    text-align: left;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+    max-width: 100%;
+}
+.fb-create-prompt-btn:hover {
+    background-color: #e2e8f0;
+}
+.fb-create-photo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: var(--fb-text-sub, #94a3b8);
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+.fb-create-photo-btn:hover {
+    background-color: rgba(0,0,0,0.06);
+    color: var(--fb-text-main, #0f172a);
+}
+/* eliminados: fb-create-divider, fb-create-actions, fb-create-action-btn */
+
+/* ── Tarjeta de Publicación (Post) ───────────────────────────── */
+.ini-post {
+    background-color: #ffffff;
+    border: 1px solid var(--fb-border, #e2e8f0);
+    border-radius: 12px;
+    box-shadow: var(--fb-shadow);
+    overflow: visible;
+    position: relative;
+    contain: layout style;
+}
+
+/* Header del post */
+.ini-post-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px 8px;
+    background-color: transparent;
+}
+.ini-post-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+.ini-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+.ini-avatar-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    display: block;
+    border: 1px solid var(--fb-border, #e2e8f0);
+}
+/* Wrapper que apila img y div-fallback en el mismo espacio */
+.ini-avatar-wrap {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
+.ini-avatar-wrap .ini-avatar,
+.ini-avatar-wrap .ini-avatar-img {
+    position: absolute;
+    inset: 0;
+    width: 40px;
+    height: 40px;
+}
+/* Ocultar sin afectar el layout */
+.ini-avatar-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+.ini-author-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.ini-author-name {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--fb-text-main, #0f172a);
+    line-height: 1.25;
+    cursor: pointer;
+}
+.ini-author-name:hover {
+    text-decoration: underline;
+}
+.ini-author-sub {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 2px;
+    font-size: 11.5px;
+    color: var(--fb-text-sub, #64748b);
+    flex-wrap: wrap;
+}
+.ini-author-sub .badge {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+.ini-author-dot {
+    color: var(--fb-text-sub, #64748b);
+    font-weight: 700;
+}
+.ini-author-time {
+    font-size: 11.5px;
+    color: var(--fb-text-sub, #64748b);
+}
+.fb-globe-icon {
+    display: inline-block;
+    color: var(--fb-text-sub, #64748b);
+    vertical-align: middle;
+}
+
+/* Botón 3 puntos (Opciones) */
+.ini-post-options {
+    border: none;
+    background-color: transparent;
+    color: var(--fb-text-sub, #64748b);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background var(--transition-fast);
+}
+.ini-post-options:hover {
+    background-color: var(--fb-hover, #f8fafc);
+}
+
+/* Cuerpo / Texto */
+.ini-post-body {
+    padding: 4px 14px 12px;
+    background-color: transparent;
+}
+.ini-post-text {
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--fb-text-main, #0f172a);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+.ini-post-text.is-large {
+    font-size: 15.5px;
+    line-height: 1.5;
+}
+.ini-post-text a {
+    color: var(--fb-blue, #1877f2);
+    text-decoration: none;
+}
+.ini-post-text a:hover {
+    text-decoration: underline;
+}
+
+/* Imagen / Multimedia (borde a borde) */
+.ini-post-media {
+    width: 100%;
+    background-color: #000000;
+    display: block;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+}
+.ini-post-img {
+    width: 100%;
+    max-height: 520px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    background-color: #000000;
+    transition: opacity 0.2s ease;
+}
+.ini-post-media:hover .ini-post-img {
+    opacity: 0.96;
+}
+
+/* .ini-react-summary — eliminado del HTML, no se usa */
+.fb-badge.badge-like  { background-color: #1877f2; }
+.fb-badge.badge-love  { background-color: #f33e5b; }
+.fb-badge.badge-haha  { background-color: #f7b125; }
+.fb-badge.badge-wow   { background-color: #f7b125; }
+.fb-badge.badge-sad   { background-color: #5b9cf6; }
+.fb-badge.badge-angry { background-color: #e41e3f; }
+
+/* ── Barra de Acciones — 4 slots perfectamente simétricos ────── */
+.ini-actions {
+    display: flex;
+    align-items: stretch;
+    border-top: 1px solid var(--fb-divider, #f1f5f9);
+    margin: 0;
+    padding: 0;
+    position: relative;
+    background-color: transparent;
+}
+.ini-action-btn {
+    flex: 1;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: none;
+    background-color: transparent;
+    color: var(--fb-text-sub, #64748b);
+    font-family: inherit;
+    padding: 9px 4px;
+    cursor: pointer;
+    min-width: 0;
+    transition: background var(--transition-fast), color var(--transition-fast), transform 0.08s;
+}
+.ini-action-btn svg {
+    flex-shrink: 0;
+}
+/* Contador gris a la derecha del ícono */
+.ini-act-count {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--fb-text-sub, #64748b);
+    line-height: 1;
+    flex-shrink: 0;
+}
+.ini-action-btn:hover {
+    background-color: var(--fb-hover, #f8fafc);
+}
+.ini-action-btn:active {
+    transform: scale(0.94);
+}
+
+/* Colores de reacciones activas en el botón Me gusta */
+.ini-action-btn.is-like  { color: var(--fb-text-sub, #64748b); }
+.ini-action-btn.is-love  { color: var(--fb-text-sub, #64748b); }
+.ini-action-btn.is-haha  { color: var(--fb-text-sub, #64748b); }
+.ini-action-btn.is-wow   { color: var(--fb-text-sub, #64748b); }
+.ini-action-btn.is-sad   { color: var(--fb-text-sub, #64748b); }
+.ini-action-btn.is-angry { color: var(--fb-text-sub, #64748b); }
+/* El contador toma el color de la reacción activa */
+.ini-action-btn.is-like  .ini-act-count { color: #1877f2; }
+.ini-action-btn.is-love  .ini-act-count { color: #f33e5b; }
+.ini-action-btn.is-haha  .ini-act-count { color: #f7b125; }
+.ini-action-btn.is-wow   .ini-act-count { color: #f7b125; }
+.ini-action-btn.is-sad   .ini-act-count { color: #5b9cf6; }
+.ini-action-btn.is-angry .ini-act-count { color: #e41e3f; }
+.ini-action-btn .ini-react-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* 4º slot: reactions — mismo flex:1 que los demás, sin separador */
+.ini-action-reactions {
+    flex: 1;
+    gap: 0;
+    padding: 9px 4px;
+}
+.ini-action-reactions .fb-badge-stack {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ── Badges de reacción ────────────────────────────────────────── */
+.fb-badge-stack {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+/* Círculo de color: solo like y love */
+.fb-badge-stack .fb-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    margin-left: -6px;
+    padding: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+.fb-badge-stack .fb-badge:first-child {
+    margin-left: 0;
+}
+.fb-badge-stack .fb-badge svg {
+    display: block;
+    flex-shrink: 0;
+}
+/* Emoji sin círculo: solo apilado con margin */
+.fb-badge-stack .fb-badge.badge-emoji {
+    background: none;
+    border: none;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    font-size: 16px;
+    line-height: 1;
+    margin-left: -3px;
+    padding: 0;
+}
+.fb-badge-stack .fb-badge.badge-emoji:first-child {
+    margin-left: 0;
+}
+
+/* ── Ícono activo del botón Me gusta (sin círculo, ícono directo coloreado) ─ */
+.ini-react-active-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+.ini-react-active-icon svg {
+    display: block;
+}
+.ini-react-active-icon .ini-react-icon {
+    font-size: 20px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ── Sheet de detalle de reacciones ─────────────────────────── */
+.ini-react-detail-tabs {
+    display: flex;
+    gap: 0;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--fb-border, #e2e8f0);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+.ini-react-detail-tabs::-webkit-scrollbar { display: none; }
+.ini-react-tab {
+    flex-shrink: 0;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--fb-text-sub, #64748b);
+    padding: 10px 14px 9px;
+    cursor: pointer;
+    position: relative;
+    white-space: nowrap;
+}
+.ini-react-tab.active {
+    color: var(--fb-blue, #1877f2);
+}
+.ini-react-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 8px; right: 8px;
+    height: 2px;
+    background: var(--fb-blue, #1877f2);
+    border-radius: 2px 2px 0 0;
+}
+.ini-react-tab .ini-react-tab-emoji {
+    margin-right: 4px;
+}
+.ini-react-user-list {
+    padding: 8px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 80px;
+}
+.ini-react-user-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--fb-divider, #f1f5f9);
+}
+.ini-react-user-item:last-child {
+    border-bottom: none;
+}
+.ini-react-user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    position: relative;
+}
+.ini-react-user-name {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--fb-text-main, #0f172a);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.ini-react-user-emoji {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+/* ── Facebook Reaction Dock (Floating Popover) ──────────────── */
+.ini-react-picker {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background-color: #ffffff !important;
+    border: 1px solid var(--fb-border, #e2e8f0);
+    border-radius: 50px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12);
+    padding: 4px 8px;
+    z-index: 70;
+    animation: fb-dock-in 0.18s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes fb-dock-in {
+    from { transform: translateY(8px) scale(0.85); opacity: 0; }
+    to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.fb-dock-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.fb-dock-tooltip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    background-color: rgba(15, 23, 42, 0.9);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(4px) scale(0.8);
+    transition: opacity 0.15s, transform 0.15s;
+}
+.fb-dock-item:hover .fb-dock-tooltip {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+.fb-dock-btn {
+    border: none;
+    background-color: transparent;
+    font-size: 26px;
+    line-height: 1;
+    padding: 3px 4px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.fb-dock-btn:hover {
+    transform: scale(1.35) translateY(-5px);
+}
+.fb-dock-btn.picked {
+    background-color: var(--fb-blue-light, #e7f3ff);
+}
+
+/* ── Menú de Opciones (Editar / Eliminar) ─────────────────────── */
+.ini-options-menu {
+    position: absolute;
+    background-color: #ffffff !important;
+    border: 1px solid var(--fb-border, #e2e8f0);
+    border-radius: 8px;
+    box-shadow: var(--fb-shadow-lg);
+    z-index: 70;
+    overflow: hidden;
+    min-width: 170px;
+    animation: fb-fade-fast 0.12s ease-out;
+}
+@keyframes fb-fade-fast {
+    from { opacity: 0; transform: translateY(-3px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.ini-options-menu button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border: none;
+    background-color: transparent;
+    text-align: left;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--fb-text-main, #0f172a);
+    cursor: pointer;
+    gap: 8px;
+    transition: background var(--transition-fast);
+}
+.ini-options-menu button:hover {
+    background-color: var(--fb-hover, #f8fafc);
+}
+.ini-options-menu button.danger {
+    color: #ef4444;
+}
+.ini-options-menu button.danger:hover {
+    background-color: rgba(239, 68, 68, 0.08);
+}
+
+/* ── Sección de Comentarios ──────────────────────────────────── */
+.ini-comments {
+    padding: 10px 14px 14px;
+    background-color: #ffffff;
+    border-radius: 0 0 12px 12px;
+    border-top: 1px solid var(--fb-divider, #f1f5f9);
+}
+.ini-comments-header {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--fb-text-sub, #64748b);
+    margin-bottom: 8px;
+}
+.ini-comment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+    max-height: 260px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+.ini-comment {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+}
+.ini-comment-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 10.5px;
+    border: 1px solid var(--fb-border, #e2e8f0);
+}
+.ini-comment-content {
+    flex: 1;
+    min-width: 0;
+}
+.ini-comment-bubble {
+    background-color: #f1f5f9;
+    border-radius: 16px;
+    padding: 7px 12px;
+    display: inline-block;
+    max-width: 100%;
+}
+.ini-comment-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 2px;
+}
+.ini-comment-author {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--fb-text-main, #0f172a);
+    cursor: pointer;
+}
+.ini-comment-author:hover {
+    text-decoration: underline;
+}
+.ini-comment-text {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--fb-text-main, #0f172a);
+    word-break: break-word;
+}
+.ini-comment-subactions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--fb-text-sub, #64748b);
+    margin-top: 3px;
+    padding-left: 10px;
+}
+.ini-comment-subaction {
+    font-weight: 700;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--fb-text-sub, #64748b);
+}
+.ini-comment-subaction:hover {
+    text-decoration: underline;
+}
+.ini-comment-del {
+    color: #ef4444;
+}
+
+/* Input de comentario */
+.ini-comment-input-wrap {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.ini-comment-input-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid var(--fb-border, #e2e8f0);
+}
+.ini-comment-capsule {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background-color: #f1f5f9;
+    border-radius: 20px;
+    padding: 3px 6px 3px 12px;
+    border: 1px solid transparent;
+    transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+.ini-comment-capsule:focus-within {
+    background-color: #ffffff;
+    border-color: var(--fb-border, #e2e8f0);
+}
+.ini-comment-input {
+    flex: 1;
+    border: none;
+    background-color: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--fb-text-main, #0f172a);
+    outline: none;
+    padding: 5px 0;
+}
+.ini-comment-send {
+    border: none;
+    background-color: var(--fb-blue, #1877f2);
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background var(--transition-fast), transform 0.1s;
+}
+.ini-comment-send:disabled {
+    background-color: transparent;
+    color: var(--fb-text-sub, #64748b);
+    cursor: not-allowed;
+}
+.ini-comment-send:not(:disabled):hover {
+    background-color: var(--fb-blue-hover, #166fe5);
+}
+
+/* ── MODAL BOTTOM SHEET (ESTÁNDAR CALIDAD — DESDE ABAJO, ULTRA FLUIDO) ── */
+.ini-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.55);
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.18s ease, visibility 0.18s ease;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+.ini-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.ini-sheet {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-width: var(--max-mobile-width, 480px);
+    margin: 0 auto;
+    background-color: #ffffff !important;
+    color: var(--fb-text-main, #0f172a) !important;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.18);
+    z-index: 2001;
+    max-height: calc(100vh - var(--nav-height) - env(safe-area-inset-bottom, 0px) - 16px);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    transform: translate3d(0, 100%, 0);
+    transition: transform 0.22s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: transform;
+    border: 1px solid var(--fb-border, #e2e8f0);
+    border-bottom: none;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.ini-sheet.open {
+    transform: translate3d(0, 0, 0);
+}
+
+.ini-sheet-handle {
+    width: 38px;
+    height: 4px;
+    border-radius: 2px;
+    background-color: #cbd5e1;
+    margin: 10px auto 4px;
+    flex-shrink: 0;
+}
+.ini-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--fb-divider, #f1f5f9);
+    position: relative;
+    flex-shrink: 0;
+}
+.ini-sheet-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--fb-text-main, #0f172a);
+}
+.ini-sheet-close {
+    position: absolute;
+    right: 14px;
+    border: none;
+    background-color: #f1f5f9;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fb-text-sub, #64748b);
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+.ini-sheet-close:hover {
+    background-color: #e2e8f0;
+}
+
+.ini-sheet-body {
+    padding: 14px 16px;
+    overflow-y: auto;
+    flex: 1;
+    background-color: #ffffff;
+}
+
+/* User meta row inside composer */
+.fb-composer-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.fb-composer-user-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.fb-composer-name {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--fb-text-main, #0f172a);
+}
+.fb-composer-audience {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    padding: 3px 6px 3px 4px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--fb-text-sub, #64748b);
+    border: none;
+}
+
+/* Textarea estilo FB */
+.ini-composer-textarea {
+    width: 100%;
+    min-height: 120px;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--fb-text-main, #0f172a) !important;
+    resize: none;
+    background-color: transparent;
+    padding: 4px 0;
+}
+.ini-composer-textarea::placeholder {
+    color: var(--fb-text-sub, #64748b);
+}
+.ini-composer-counter {
+    text-align: right;
+    font-size: 11px;
+    color: var(--fb-text-sub, #64748b);
+    margin-top: 4px;
+}
+
+/* Preview de imagen en composer */
+.ini-composer-img-preview {
+    position: relative;
+    margin-top: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--fb-border, #e2e8f0);
+    background-color: #000000;
+}
+.ini-composer-img-preview img {
+    width: 100%;
+    max-height: 240px;
+    object-fit: contain;
+    display: block;
+}
+.ini-composer-img-remove {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    border: none;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: #ffffff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+.ini-composer-img-remove:hover {
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+/* ── Barra de herramientas fluida y orgánica (sin aspecto cuadriculado) ── */
+.fb-composer-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 12px;
+    background-color: #f8fafc;
+    border-radius: 9999px;
+    border: 1px solid var(--fb-border, #e2e8f0);
+    margin-top: 12px;
+    gap: 8px;
+}
+.fb-toolbar-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--fb-text-sub, #64748b);
+    padding-left: 4px;
+}
+.fb-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.fb-toolbar-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: none;
+    background-color: #ffffff;
+    color: #334155;
+    padding: 5px 11px;
+    border-radius: 9999px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--fb-border, #e2e8f0);
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.fb-toolbar-btn:hover {
+    background-color: #f1f5f9;
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+}
+
+/* Botones de acción del sheet (fijos en la base) */
+.ini-sheet-actions {
+    position: sticky;
+    bottom: 0;
+    padding: 12px 16px calc(env(safe-area-inset-bottom, 0px) + 14px);
+    background-color: #ffffff !important;
+    border-top: 1px solid var(--fb-divider, #f1f5f9);
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+    z-index: 10;
+}
+.ini-btn-primary {
+    flex: 1;
+    border: none;
+    background-color: var(--fb-blue, #1877f2);
+    color: #ffffff !important;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+    text-align: center;
+}
+.ini-btn-primary:hover:not(:disabled) {
+    background-color: var(--fb-blue-hover, #166fe5);
+}
+.ini-btn-primary:disabled {
+    background-color: #e2e8f0 !important;
+    color: #94a3b8 !important;
+    cursor: not-allowed;
+    opacity: 1 !important;
+}
+.ini-btn-ghost {
+    border: 1px solid var(--fb-border, #e2e8f0);
+    background-color: #ffffff;
+    color: var(--fb-text-main, #0f172a);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+.ini-btn-ghost:hover {
+    background-color: var(--fb-hover, #f8fafc);
+}
+
+/* ── Facebook Lightbox Viewer (Full-Screen Image) ────────────── */
+.fb-lightbox {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.94);
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.18s ease, visibility 0.18s ease;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+.fb-lightbox.open {
+    opacity: 1;
+    visibility: visible;
+}
+.fb-lightbox-img {
+    max-width: 95vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6);
+}
+.fb-lightbox-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+.fb-lightbox-close:hover {
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+/* ── Estado Vacío Minimalista Centrado (Estándar Notificaciones & Chats) ── */
+.ini-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+    color: #94a3b8;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    min-height: 50vh;
+}
+
+.ini-empty-icon {
+    width: 60px;
+    height: 60px;
+    color: #94a3b8;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ini-empty-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #475569;
+    margin: 0 0 6px 0;
+}
+
+.ini-empty-sub {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin: 0;
+    max-width: 280px;
+    line-height: 1.45;
+}
+
+.ini-error {
+    text-align: center;
+    padding: 30px 20px;
+    color: #ef4444;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    font-size: 14px;
+}
+
+.ini-skeleton {
+    background: linear-gradient(90deg, #f1f5f9 25%, #f8fafc 50%, #f1f5f9 75%);
+    background-size: 800px 100%;
+    animation: sk-shimmer 1.6s infinite linear;
+    border-radius: 12px;
+    height: 170px;
+    border: 1px solid var(--fb-border, #e2e8f0);
+}
+@keyframes sk-shimmer {
+    0% { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+}
+
+/* ── Calendario de Cumpleaños ──────────────────────────────────── */
+.ini-cumple-wrap {
+    padding: 0 0 28px;
+}
+
+.ini-cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 16px 14px;
+    background: #fff;
+    border-radius: 16px 16px 0 0;
+    border-bottom: 1px solid var(--fb-border, #e2e8f0);
+    margin-bottom: 2px;
+}
+
+.ini-cal-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: 0.01em;
+}
+
+.ini-cal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+    cursor: pointer;
+    transition: background 0.15s;
+    -webkit-tap-highlight-color: transparent;
+}
+.ini-cal-nav:active {
+    background: #e2e8f0;
+}
+
+/* Leyenda oculta — reemplazada por tooltips contextuales al tocar */
+.ini-cal-leyenda { display: none; }
+.ini-cal-ley-item { display: none; }
+.ini-cal-ley-dot  { display: none; }
+
+/* ── Celda seleccionada ──────────────────────────────────────────────── */
+
+/* Días pasados seleccionados: solo restaurar opacidad, SIN cambiar colores */
+.ini-cal-cell.ini-cal-selected.ini-cal-pasado,
+.ini-cal-cell.ini-cal-selected.ini-cal-finde {
+    opacity: 1 !important;
+}
+/* El .ini-cal-num de pasados no se toca — queda exactamente igual que sin selección */
+
+/* Días futuros/actuales normales (sin badge): círculo gris */
+.ini-cal-cell.ini-cal-selected:not(.ini-cal-pasado):not(.ini-cal-finde):not(.ini-cal-festivo):not(.ini-cal-has-cumple):not(.ini-cal-today) .ini-cal-num {
+    background: #cbd5e1;
+    color: #1e293b !important;
+}
+
+/* Días futuros con badge festivo: conservar amarillo */
+.ini-cal-cell.ini-cal-selected.ini-cal-festivo:not(.ini-cal-pasado):not(.ini-cal-has-cumple):not(.ini-cal-today) .ini-cal-num {
+    background: #f59e0b;
+    color: #ffffff !important;
+}
+
+/* Días futuros con badge cumpleaños: conservar rojo */
+.ini-cal-cell.ini-cal-selected.ini-cal-has-cumple:not(.ini-cal-pasado):not(.ini-cal-today) .ini-cal-num {
+    background: #f43f5e;
+    color: #ffffff !important;
+}
+
+/* Hoy seleccionado: conservar azul */
+.ini-cal-cell.ini-cal-selected.ini-cal-today .ini-cal-num {
+    background: #1877f2;
+    color: #ffffff !important;
+    box-shadow: 0 2px 5px rgba(24, 119, 242, 0.4);
+}
+
+/* ── Cursor pointer en todas las celdas activas ── */
+.ini-cal-cell:not(.ini-cal-empty) {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Tooltip contextual del día ── */
+.ini-cal-tooltip {
+    position: fixed;
+    background: #1e293b;
+    color: #f1f5f9;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    pointer-events: none;
+    animation: tooltipFadeIn 0.12s ease forwards;
+}
+
+.ini-cal-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: var(--arrow-left, 50%);
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #1e293b;
+}
+
+.ini-cal-tooltip.ini-cal-tooltip--below::after {
+    top: auto;
+    bottom: 100%;
+    left: var(--arrow-left, 50%);
+    border-top-color: transparent;
+    border-bottom-color: #1e293b;
+}
+
+.ini-cal-tip-row {
+    display: flex;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #f1f5f9;
+    line-height: 1.4;
+}
+
+.ini-cal-tip-festivo { color: #f1f5f9; }
+.ini-cal-tip-cumple  { color: #f1f5f9; }
+
+.ini-cal-tip-dot { display: none; }
+
+@keyframes tooltipFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes tooltipFadeOut {
+    from { opacity: 1; transform: translateY(0); }
+    to   { opacity: 0; transform: translateY(4px); }
+}
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 8px 12px 10px;
+    background: #ffffff;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.ini-cal-ley-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.ini-cal-ley-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.ini-cal-ley-habil   { background: #94a3b8; }
+.ini-cal-ley-festivo { background: #f59e0b; }
+.ini-cal-ley-cumple  { background: #f43f5e; }
+
+.ini-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    background: #ffffff;
+    border-radius: 0 0 12px 12px;
+    padding: 0 4px 8px;
+}
+
+.ini-cal-dow {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: #94a3b8;
+    padding: 10px 0 6px;
+    letter-spacing: 0.03em;
+}
+
+.ini-cal-dow.ini-cal-dow-finde {
+    color: #cbd5e1;
+}
+
+.ini-cal-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 8px;
+    cursor: default;
+    transition: background 0.15s, opacity 0.15s;
+    position: relative;
+    background: transparent;
+}
+
+/* Días cumplidos / pasados y fines de semana: gris atenuado como cumplido, sin badge */
+.ini-cal-cell.ini-cal-pasado,
+.ini-cal-cell.ini-cal-finde {
+    background: transparent;
+    opacity: 0.45;
+}
+.ini-cal-cell.ini-cal-pasado .ini-cal-num,
+.ini-cal-cell.ini-cal-finde .ini-cal-num {
+    color: #94a3b8 !important;
+}
+
+/* Si es festivo o cumpleaños futuro/hoy, restaurar visibilidad completa */
+.ini-cal-cell.ini-cal-festivo,
+.ini-cal-cell.ini-cal-has-cumple {
+    opacity: 1 !important;
+}
+
+/* Número base: centrado en círculo de 32px */
+.ini-cal-num {
+    font-size: 13px;
+    font-weight: 500;
+    color: #334155;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    user-select: none;
+    transition: all 0.15s ease;
+}
+
+/* Badge redondo de Festivos (sólido para hoy / futuros) */
+.ini-cal-festivo:not(.ini-cal-pasado) .ini-cal-num {
+    background: #f59e0b;
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+/* Badge redondo de Cumpleaños (sólido para hoy / futuros) */
+.ini-cal-has-cumple:not(.ini-cal-pasado) .ini-cal-num {
+    background: #f43f5e;
+    color: #ffffff !important;
+    font-weight: 700;
+}
+.ini-cal-cell.ini-cal-has-cumple {
+    cursor: pointer;
+}
+
+/* Si coincide Cumpleaños y Festivo (futuros) */
+.ini-cal-festivo.ini-cal-has-cumple:not(.ini-cal-pasado) .ini-cal-num {
+    background: #f43f5e;
+    color: #ffffff !important;
+    font-weight: 700;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #f59e0b;
+}
+
+/* Vencidos / Pasados: badge translúcido con alfa (no sólido) cuando ya pasó */
+.ini-cal-cell.ini-cal-pasado.ini-cal-festivo .ini-cal-num {
+    background: rgba(245, 158, 11, 0.18) !important;
+    color: #d97706 !important;
+    font-weight: 700;
+    box-shadow: none !important;
+}
+
+.ini-cal-cell.ini-cal-pasado.ini-cal-has-cumple .ini-cal-num {
+    background: rgba(244, 63, 94, 0.16) !important;
+    color: #e11d48 !important;
+    font-weight: 700;
+    box-shadow: none !important;
+}
+
+.ini-cal-cell.ini-cal-pasado.ini-cal-festivo.ini-cal-has-cumple .ini-cal-num {
+    background: rgba(244, 63, 94, 0.18) !important;
+    color: #e11d48 !important;
+    font-weight: 700;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45) !important;
+}
+
+/* Hoy: badge redondo azul */
+.ini-cal-cell.ini-cal-today .ini-cal-num {
+    background: #1877f2;
+    color: #ffffff !important;
+    font-weight: 700;
+    box-shadow: 0 2px 5px rgba(24, 119, 242, 0.4);
+}
+.ini-cal-cell.ini-cal-today.ini-cal-has-cumple .ini-cal-num {
+    background: #1877f2;
+    color: #ffffff !important;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3px #f43f5e;
+}
+.ini-cal-cell.ini-cal-today.ini-cal-festivo:not(.ini-cal-has-cumple) .ini-cal-num {
+    background: #1877f2;
+    color: #ffffff !important;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3px #f59e0b;
+}
+
+.ini-cal-empty {
+    background: transparent !important;
+}
+
+/* Lista de cumpleaños */
+.ini-cumple-list-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    margin: 18px 0 10px;
+    padding: 0 2px;
+}
+
+.ini-cumple-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ini-cumple-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 11px 14px;
+    border: 1px solid var(--fb-border, #e2e8f0);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    transition: transform 0.12s;
+}
+.ini-cumple-item.ini-cumple-hoy {
+    border-color: #fecdd3;
+    background: linear-gradient(135deg, #fff1f2 0%, #fff 100%);
+}
+
+/* ── Audiencia / Privacidad (Muro + Noticias) ──────────────────── */
+.fb-composer-audience {
+    cursor: pointer;
+    font-family: inherit;
+    max-width: 100%;
+    text-align: left;
+    transition: color 0.15s;
+}
+.fb-composer-audience:hover {
+    color: var(--fb-text-main, #0f172a);
+}
+.fb-composer-audience span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.fb-composer-audience.is-private {
+    color: #b91c1c;
+}
+.fb-composer-audience.is-directed {
+    color: #1d4ed8;
+}
+
+.ini-audience-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    max-width: 170px;
+    overflow: hidden;
+}
+.ini-audience-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11.5px;
+}
+
+.ini-unread-badge {
+    display: inline-flex;
+    align-items: center;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 3px 6px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.ini-post.is-unread .ini-post-head {
+    background: linear-gradient(90deg, #eff6ff 0%, #ffffff 55%);
+}
+.ini-post.is-highlight {
+    box-shadow: 0 0 0 2px #2563eb, 0 4px 18px rgba(37, 99, 235, 0.22);
+    animation: ini-highlight-pulse 1.2s ease-in-out 2;
+}
+@keyframes ini-highlight-pulse {
+    0%, 100% { box-shadow: 0 0 0 2px #2563eb, 0 4px 18px rgba(37, 99, 235, 0.22); }
+    50% { box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25), 0 4px 18px rgba(37, 99, 235, 0.3); }
+}
+
+/* .ini-noticias-hint eliminado — no se usa */
+
+.ini-sheet-compact {
+    max-height: calc(100vh - var(--nav-height) - env(safe-area-inset-bottom, 0px) - 40px);
+}
+
+.ini-audience-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ini-audience-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 11px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+    transition: border-color 0.15s, background 0.15s;
+}
+.ini-audience-option:hover {
+    background: #f8fafc;
+}
+.ini-audience-option.selected {
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+.ini-audience-option-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.ini-audience-option.selected .ini-audience-option-icon {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+.ini-audience-option-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+.ini-audience-option-text strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+}
+.ini-audience-option-text small {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.3;
+}
+.ini-audience-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.ini-audience-option.selected .ini-audience-check {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+.ini-audience-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0 10px;
+    color: #64748b;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+.ini-audience-divider::before,
+.ini-audience-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e2e8f0;
+}
+.ini-audience-divider span {
+    text-align: center;
+}
+
+.ini-audience-roles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+.ini-audience-role {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 9px 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    background: #ffffff;
+    transition: border-color 0.15s, background 0.15s;
+}
+.ini-audience-role.selected {
+    border-color: #2563eb;
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+.ini-audience-role input {
+    accent-color: #2563eb;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+.ini-audience-role-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ini-audience-note {
+    margin: 12px 0 0;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #94a3b8;
+}
+
+.ini-sheet-actions .ini-btn-secondary {
+    flex: 0 0 auto;
+    background: #f1f5f9;
+    color: #334155;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.ini-sheet-actions .ini-btn-secondary:hover {
+    background: #e2e8f0;
+}
+
+.ini-cumple-ava-wrap {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+}
+
+.ini-cumple-ava {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fecdd3;
+}
+
+.ini-cumple-ini {
+    background: linear-gradient(135deg, #f43f5e, #fb7185);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ini-cumple-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.ini-cumple-nombre {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ini-cumple-fecha {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.ini-cumple-item.ini-cumple-hoy .ini-cumple-fecha {
+    color: #f43f5e;
+    font-weight: 600;
+}
+
+.ini-cumple-no {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 32px 20px;
+    color: #94a3b8;
+    font-size: 13px;
+    text-align: center;
+}
+
+.ini-cumple-cake {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    flex-shrink: 0;
+    color: #f43f5e;
+    opacity: 0.85;
+}

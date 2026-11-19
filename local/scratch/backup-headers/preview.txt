@@ -1,0 +1,386 @@
+
+===== src/presentation/modules/accesos/AccesosModule.js:73 =====
+${PageHeader.html({
+                title: 'Accesos',
+                back: { id: 'acc-btn-back', label: 'Volver' },
+            })}
+
+===== src/presentation/modules/archivo/views/CuentasSubView.js:127 =====
+${PageHeader.html({
+                title: 'Cuentas',
+                titleId: 'cc-page-title',
+                back: { id: 'cc-btn-back', label: 'Volver' },
+                actionsHtml: `
+                    <button class="icon-btn" id="cc-btn-nueva" type="button"
+                            aria-label="Nueva Cuenta" title="Nueva Cuenta">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+                             stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                    </button>
+                    <button class="icon-btn" id="cc-btn-guardar" type="button"
+                            aria-label="Guardar Cuenta" title="Guardar Cuenta" style="display:none;">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+                             stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </button>
+                `,
+            })}
+
+===== src/presentation/modules/archivo/views/LiquidacionSubView.js:164 =====
+${PageHeader.html({
+                title: 'Liquidaciones',
+                titleId: 'liq-page-title',
+                back: { id: 'liq-btn-back', label: 'Volver' },
+                actionsHtml: `
+                    <button class="icon-btn liq-btn-nueva" id="liq-btn-nueva" type="button"
+                            aria-label="Nueva Liquidación" title="Nueva Liquidación">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+                             stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                    </button>
+                    <button class="icon-btn liq-step-quick-summary" id="liq-btn-next-config" type="button"
+                            aria-label="Continuar" title="Continuar" style="display:none;">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+                             stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                    <button class="icon-btn liq-step-quick-summary" id="liq-btn-skip-summary" type="button"
+                            aria-label="Ver Resumen" title="Ver Resumen" style="display:none;">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+                             stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                    <button class="icon-btn liq-step-quick-summary" id="liq-btn-save-header" type="button"
+                            aria-label="Guardar Liquidación" title="Guardar Liquidación" style="display:none;">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+                             stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </button>
+                `,
+            })}
+
+===== src/presentation/modules/archivo/views/MisReportesSubView.js:72 =====
+${PageHeader.html({
+                title: 'Mis Reportes',
+                back: { id: 'ar-btn-back', label: 'Volver' },
+                actionsHtml: `
+                    ${this._esAdmin ? `
+                    <button type="button" class="icon-btn" id="ar-btn-config" aria-label="Configuración" title="Configuración">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                        </svg>
+                    </button>
+                    ` : `
+                    <div class="ar-cal-wrap" style="position:relative;display:inline-flex;align-items:center;justify-content:center;">
+                        <button type="button" class="icon-btn" id="ar-btn-cal" aria-label="Seleccionar fecha" title="Cambiar fecha" tabindex="0">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+                                 stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                        </button>
+                        <input type="date" id="ar-fecha" value="${this._filtroFecha}"
+                               aria-label="Fecha de reportes"
+                               title="Cambiar fecha"
+                               style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0.001;cursor:pointer;z-index:3;margin:0;padding:0;border:none;background:transparent;font-size:16px;">
+                    </div>
+                    `}
+                `,
+            })}
+
+===== src/presentation/modules/archivo/views/RuteroSubView.js:45 =====
+${PageHeader.html({
+                title: 'Rutero',
+                back: { id: 'btn-back-to-hub', label: 'Volver' },
+            })}
+
+===== src/presentation/modules/chats/ChatsModule.js:188 =====
+${PageHeader.html({
+                title: 'Chats',
+                back: { id: 'chats-btn-back', label: 'Volver a Apps' },
+                actionsHtml: `
+                    <button class="icon-btn" id="chats-btn-new" title="Nueva conversación" aria-label="Nueva conversación">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                    </button>
+                `,
+            })}
+
+===== src/presentation/modules/citas/CitasModule.js:180 =====
+${PageHeader.html({
+                title: 'Citas',
+                back: { id: 'citas-btn-back', label: 'Volver' },
+                actionsHtml: `
+                    <button type="button" class="icon-btn" id="citas-btn-nueva" aria-label="Nueva cita" title="Nueva cita">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                                        </svg>
+                                    </button>
+                `,
+            })}
+
+===== src/presentation/modules/citas/CitasModule.js:117 =====
+${PageHeader.html({
+                title: 'Citas',
+                back: { id: 'citas-btn-back-skeleton', label: 'Volver' },
+                actionsHtml: `
+                    <button type="button" class="icon-btn" id="citas-btn-nueva-skeleton" aria-label="Nueva cita" title="Nueva cita">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                                        </svg>
+                                    </button>
+                `,
+            })}
+
+===== src/presentation/modules/citas/views/NuevaCitaView.js:70 =====
+${PageHeader.html({
+                title: 'Nueva Cita',
+                back: { id: 'cita-btn-back', label: 'Volver' },
+                actionsHtml: `
+                    <button type="button" class="icon-btn" id="cita-btn-submit" aria-label="Guardar cita">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                                            <polyline points="17 21 17 13 7 13 7 21"/>
+                                            <polyline points="7 3 7 8 15 8"/>
+                                        </svg>
+                                    </button>
+                `,
+            })}
+
+===== src/presentation/modules/desempeno/views/CalidadSubView.js:324 =====
+${PageHeader.html({
+                title: 'Calidad',
+                back: { id: 'btn-back', label: 'Volver' },
+                actionsHtml: `
+                    <button class="icon-btn" id="btn-filters" aria-label="Filtros">
+                                        <i class="fas fa-filter"></i>
+                                    </button>
+                `,
+            })}
+
+===== src/presentation/modules/desempeno/views/CalidadSubView.js:292 =====
+${PageHeader.html({
+                title: 'Calidad',
+                back: { id: 'btn-back', label: 'Volver' },
+            })}
+
+===== src/presentation/modules/desempeno/views/CalidadSubView.js:68 =====
+${PageHeader.html({
+                title: 'Calidad',
+                back: { id: 'btn-back-skeleton', label: 'Volver' },
+            })}
+
+===== src/presentation/modules/desempeno/views/MetricasSubView.js:240 =====
+${PageHeader.html({
+                title: 'Métricas',
+                back: { id: 'btn-back', label: 'Volver' },
+                actionsHtml: `
+                    <button class="icon-btn" id="btn-filters" aria-label="Filtros">
+                                        <i class="fas fa-filter"></i>
+                                    </button>
+                `,
+            })}
+
+===== src/presentation/modules/desempeno/views/MetricasSubView.js:208 =====
+${PageHeader.html({
+                title: 'Métricas',
+                back: { id: 'btn-back', label: 'Volver' },
+            })}
+
+===== src/presentation/modules/desempeno/views/MetricasSubView.js:191 =====
+${PageHeader.html({
+                title: 'Métricas',
+                back: { id: 'btn-back-skeleton', label: 'Volver' },
+            })}
+
+===== src/presentation/modules/formularios/forms/AprobacionesSubForm.js:217 =====
+${PageHeader.html({
+                title: 'Aprobaciones',
+                back: { id: 'btn-back-to-hub', label: 'Volver' },
+                actionsHtml: `
+                    <button type="submit" class="icon-btn" id="btn-submit-aprobacion" form="form-aprobaciones" aria-label="Guardar aprobación" title="Guardar aprobación">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                            <polyline points="7 3 7 8 15 8"></polyline>
+                                        </svg>
+                                    </button>
+                `,
+            })}
+
+===== src/presentation/modules/formularios/forms/CalidadSubForm.js:171 =====
+${PageHeader.html({
+                title: 'Calidad',
+                back: { id: 'btn-back-to-hub', label: 'Volver' },
+                actionsHtml: `
+                    <button type="button" class="icon-btn" id="btn-submit-calidad-final" aria-label="Guardar auditoría" title="Guardar auditoría">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                            <polyline points="7 3 7 8 15 8"></polyline>
+                                        </svg>
+                                    </button>
+                `,
+            })}
+
+===== src/presentation/modules/formularios/forms/NovedadesSubForm.js:197 =====
+${PageHeader.html({
+                title: this.isEdit ? 'Editar Novedad' : 'Novedades',
+                back: { id: 'btn-back-to-hub', label: 'Volver' },
+                actionsHtml: `
+                    <button type="submit" class="icon-btn" id="btn-submit-novedad" form="form-novedades" aria-label="${this.isEdit ? 'Actualizar novedad' : 'Guardar novedad'}" title="${this.isEdit ? 'Actualizar novedad' : 'Guardar novedad'}">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                            <polyline points="7 3 7 8 15 8"></polyline>
+                                        </svg>
+                                    </button>
+                `,
+            })}
+
+===== src/presentation/modules/inicio/InicioModule.js:128 =====
+${PageHeader.html({
+                title: 'Inicio',
+                back: { label: 'Volver' },
+                actionsHtml: `
+                    <button class="icon-btn" id="ini-refresh" aria-label="Actualizar">
+                                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="23 4 23 10 17 10"/>
+                                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                                        </svg>
+                                    </button>
+                `,
+            })}
+
+===== src/presentation/modules/notificaciones/NotificacionesModule.js:116 =====
+${PageHeader.html({
+                title: 'Notificaciones',
+                back: { id: 'notif-btn-back', label: 'Volver a Apps' },
+                actionsHtml: `
+                    <button class="icon-btn" id="notif-btn-action" aria-label="Acción"></button>
+                `,
+            })}
+
+===== src/presentation/modules/nube/NubeModule.js:447 =====
+${PageHeader.html({
+                title: this._tituloHeader(),
+                titleId: 'nube-page-title',
+                back: { id: 'btn-nube-back', label: 'Volver' },
+                actionsHtml: `
+                    <button class="icon-btn" id="btn-switch-productora" aria-label="Cambiar Productora" style="display:none;">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="4" y="2" width="16" height="20" rx="2" ry="2"/>
+                                            <path d="M9 22v-4h6v4"/>
+                                            <path d="M8 6h.01M8 10h.01M8 14h.01M16 6h.01M16 10h.01M16 14h.01"/>
+                                        </svg>
+                                    </button>
+                `,
+            })}
+
+===== src/presentation/modules/nube/NubeModule.js:377 =====
+${PageHeader.html({
+                    title: 'Nube',
+                    back: { id: 'btn-nube-back', label: 'Volver' },
+                })}
+
+===== src/presentation/modules/perfil/PerfilModule.js:157 =====
+${PageHeader.htmlRaw({
+                    titleHtml: `
+                        <span id="header-profile-title">Perfil</span>
+                    `,
+                    titleId: 'header-profile-title-wrap',
+                    titleClass: 'profile-title',
+                    titleTag: 'div',
+                    back: { id: 'btn-header-back', label: 'Volver' },
+                    actionsHtml: `
+                        <button class="icon-btn" id="btn-perfil-logout" aria-label="Cerrar sesión" title="Cerrar sesión">
+                                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                                    <polyline points="16 17 21 12 16 7"/>
+                                                    <line x1="21" y1="12" x2="9" y2="12"/>
+                                                </svg>
+                                            </button>
+                    `,
+                    headerClass: 'profile-header',
+                })}
+
+===== src/presentation/modules/perfil/PerfilModule.js:143 =====
+${PageHeader.html({
+                    title: 'Perfil',
+                    titleClass: 'profile-title',
+                    back: { id: 'btn-header-back-skeleton', label: 'Volver' },
+                    headerClass: 'profile-header',
+                })}
+
+===== src/presentation/modules/personas/PersonasModule.js:83 =====
+${PageHeader.html({
+                title: 'Personas',
+                back: { id: 'p-btn-back', label: 'Volver' },
+                actionsClass: 'feed-actions',
+                actionsHtml: `
+                    <button class="icon-btn" id="p-btn-add" title="Agregar" aria-label="Agregar">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                    </button>
+                `,
+            })}
+
+===== src/presentation/modules/resolucion/ResolucionModule.js:92 =====
+${PageHeader.html({
+                title: 'Resolución',
+                back: { id: 'res-btn-back', label: 'Volver' },
+                actionsHtml: `
+                    <button class="icon-btn" id="res-btn-refresh" title="Recargar novedades" aria-label="Recargar novedades">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <polyline points="1 20 1 14 7 14"></polyline>
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                        </svg>
+                    </button>
+                `,
+            })}
+
+===== src/presentation/modules/rutero/RuteroModule.js:370 =====
+${PageHeader.html({
+                title: 'Nueva visita',
+                titleId: 'rut-nv-title',
+                back: { id: 'rut-nv-back', label: 'Volver', className: 'icon-btn' },
+                actionsClass: 'rut-header-actions',
+                actionsHtml: `
+                    <button class="icon-btn" id="rut-nv-save" aria-label="Guardar" style="display:none;" title="Guardar visitas">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </button>
+                `,
+            })}
+
+===== src/presentation/modules/rutero/RuteroModule.js:106 =====
+${PageHeader.html({
+                title: 'Rutero',
+                back: { id: 'rut-btn-back', label: 'Volver', className: 'icon-btn' },
+                actionsClass: 'rut-header-actions',
+                actionsHtml: `
+                    <button class="icon-btn" id="rut-btn-add" aria-label="Nueva visita" style="display:none;">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5"  y1="12" x2="19" y2="12"/>
+                        </svg>
+                    </button>
+                `,
+            })}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuenta de Cobro · Hacemos Moda S.A.S</title>
+
+  <!-- Iconos de la interfaz: Font Awesome guardado en el proyecto (uso local,
+       sin depender de internet). El proyecto no usa emojis. -->
+  <link rel="stylesheet" href="src/infraestructura/vendor/fontawesome/css/all.min.css">
+
+  <!-- Presentación (capa de infraestructura) -->
+  <link rel="stylesheet" href="src/infraestructura/vista/estilos.css">
+</head>
+<body>
+
+  <!-- Punto de montaje del adaptador de entrada: lo llena src/main.js -->
+  <div id="app"></div>
+
+  <!-- Aviso de arranque.
+       Los módulos ES solo cargan a través de http://; si la aplicación no ha
+       arrancado (por ejemplo, al abrir el archivo con doble clic), se explica
+       cómo servirla en lugar de dejar la página en blanco. -->
+  <script>
+    window.setTimeout(function () {
+      if (window.__APLICACION_MONTADA__) return;
+
+      document.getElementById('app').innerHTML =
+        '<div class="aviso">' +
+          '<strong>Falta un paso para ver el documento</strong>' +
+          '<p>Este proyecto usa módulos de JavaScript, que el navegador solo carga a través ' +
+          'de un servidor web: abrir el archivo con doble clic no funciona.</p>' +
+          '<p>Sirve esta carpeta con el servidor estático que prefieras ' +
+          '(por ejemplo la extensión <code>Live Server</code> de VS Code, IIS o un ' +
+          'hosting) y abre la página.</p>' +
+        '</div>';
+    }, 1200);
+  </script>
+
+  <!-- Punto de entrada de la aplicación (composition root) -->
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

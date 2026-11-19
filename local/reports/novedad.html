@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reporte de Novedad — Grupo TDM</title>
+  <meta name="description" content="Plantilla de impresión para Reportes de Novedades del sistema de calidad Grupo TDM.">
+
+  <!-- Fuentes Corporativas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Sistema de Diseño Compartido -->
+  <link rel="stylesheet" href="/assets/css/reporte-tokens.css">
+  <link rel="stylesheet" href="/assets/css/reporte-print.css">
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 9pt;
+      color: var(--text-body);
+      background: #f1f5f9;
+      line-height: 1.4;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      padding: 60px 0 0;
+      margin: 0;
+    }
+
+    /* ── Hoja Carta (Letter 8.5" × 11") ── */
+    .sheet {
+      width: 216mm;
+      max-width: 216mm;
+      min-height: 279mm;
+      background: #ffffff;
+      margin: 18px auto;
+      padding: 12mm 14mm 10mm;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(63, 81, 181, 0.08);
+      box-sizing: border-box;
+    }
+
+    /* ── Header de Control (estilo page-header, optimizado para móvil) ── */
+    .control-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 52px;
+      min-height: 52px;
+      padding: 0 1rem;
+      padding-top: env(safe-area-inset-top);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      z-index: 99999;
+      text-align: center;
+    }
+
+    .control-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+      margin: 0;
+      padding: 0 48px;
+      line-height: 1.3;
+      text-align: center;
+      width: 100%;
+      color: var(--text-body, #1e293b);
+    }
+
+    .btn-header {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--primary, #3f51b5);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.14s ease;
+      font-family: inherit;
+      position: absolute;
+      z-index: 2;
+    }
+
+    .btn-header:active { background: rgba(63, 81, 181, 0.12); }
+
+    .btn-header svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .btn-back {
+      left: 1rem;
+      color: #475569;
+    }
+
+    .btn-back:active { background: var(--border, #e2e8f0); }
+
+    .btn-print {
+      right: 1rem;
+      color: var(--primary, #3f51b5);
+    }
+
+    .btn-print:active { background: rgba(63, 81, 181, 0.12); }
+
+    @media print {
+      @page {
+        size: letter;
+        margin: 0;
+      }
+      body {
+        background: #ffffff;
+        padding-top: 0 !important;
+      }
+      .sheet {
+        margin: 0;
+        box-shadow: none;
+        border: none;
+        padding: 8mm 8mm 5mm;
+        width: 100%;
+        min-height: auto;
+      }
+      .control-header, .no-print {
+        display: none !important;
+      }
+    }
+
+    /* ── Vista móvil: la hoja ocupa toda la pantalla, sin gris del body ── */
+    @media screen and (max-width: 600px) {
+      body {
+        background: #ffffff;
+        padding: calc(52px + env(safe-area-inset-top)) 0 0;
+        overflow-x: hidden;
+      }
+      .sheet {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 8mm 5mm 10mm !important;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      /* El renderer genera #novedadSheet con max-width: 800px inline → forzar 100% */
+      #novedadSheet {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        min-height: auto !important;
+        padding: 8mm 5mm 10mm !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+
+      /* Solo el contenedor de dos columnas (DatosProducción + InfoTaller) → una columna */
+      #novedadSheet > div > div[style*="gap: 10px"][style*="margin-bottom"] {
+        flex-direction: column !important;
+        gap: 8px !important;
+      }
+
+      /* Tablas internas: que se adapten al ancho sin desbordar */
+      #novedadSheet table {
+        width: 100% !important;
+        max-width: 100% !important;
+        table-layout: auto !important;
+      }
+
+      /* Celdas y secciones: evitar desbordamiento */
+      #novedadSheet td,
+      #novedadSheet th {
+        word-break: break-word !important;
+        padding: 4px 6px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Fijo Superior de Control -->
+  <div class="control-header no-print">
+    <button class="btn-header btn-back" onclick="window.close()" aria-label="Regresar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <h1 class="control-title">Reporte de Novedad</h1>
+    <button class="btn-header btn-print" onclick="window.print()" aria-label="Imprimir / PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Contenedor Principal Montado por la Capa de Infraestructura -->
+  <main id="app">
+    <div class="sheet" style="text-align:center; padding: 60px 20px; color: var(--text-muted);">
+      <i class="fas fa-spinner fa-spin" style="font-size: 26px; margin-bottom: 12px; color: var(--primary);"></i>
+      <p style="font-weight: 600;">Cargando plantilla de novedad...</p>
+    </div>
+  </main>
+
+  <!-- Bootstrapper Modular con Arquitectura Hexagonal -->
+  <script type="module">
+    import { LocalStorageNovedadRepository } from '/src/infrastructure/report-repositories/LocalStorageNovedadRepository.js';
+    import { HtmlNovedadRenderer }          from '/src/infrastructure/report-renderers/HtmlNovedadRenderer.js';
+    import { iconoSvgInline }               from '/src/presentation/report-components/shared/reportIcons.js';
+
+    const repository = new LocalStorageNovedadRepository();
+    const renderer   = new HtmlNovedadRenderer();
+    const appEl      = document.getElementById('app');
+
+    async function init() {
+      try {
+        const novedad = await repository.getReportById();
+        appEl.innerHTML = renderer.render(novedad);
+        if (novedad.idNovedad) {
+          document.title = `Reporte Novedad — ${novedad.idNovedad}`;
+        }
+
+        // Solo se puede imprimir si la novedad está en estado ELABORACION
+        const btnPrint = document.querySelector('.btn-print');
+        if (novedad.estado !== 'ELABORACION') {
+          if (btnPrint) {
+            btnPrint.disabled = true;
+            btnPrint.style.opacity = '0.45';
+            btnPrint.style.cursor = 'not-allowed';
+            btnPrint.title = 'Solo se puede imprimir en estado ELABORACIÓN';
+            btnPrint.removeAttribute('onclick');
+            btnPrint.addEventListener('click', (e) => {
+              e.preventDefault();
+              alert(`La novedad está en estado ${novedad.estado || 'PENDIENTE'}. Debe cambiar su estado a ELABORACIÓN en el módulo de Resolución para poder imprimir.`);
+            });
+          }
+
+          const controlHeader = document.querySelector('.control-header');
+          if (controlHeader) {
+            const notice = document.createElement('div');
+            notice.className = 'no-print';
+            notice.style.cssText = 'font-size:11.5px; font-weight:700; color:#b91c1c; background:#fef2f2; border:1px solid #fecaca; padding:5px 12px; border-radius:6px; display:inline-flex; align-items:center; gap:6px;';
+            notice.innerHTML = `${iconoSvgInline('lock')} Novedad en ${novedad.estado || 'PENDIENTE'}: debe estar en ELABORACIÓN para imprimir`;
+            controlHeader.insertBefore(notice, btnPrint);
+          }
+        }
+      } catch (err) {
+        console.error('[reports/novedad.html] Error al inicializar:', err);
+        appEl.innerHTML = `
+          <div class="sheet" style="text-align:center; padding: 40px; color: #ef4444;">
+            <p style="font-weight: 700; font-size: 16px;">Error al cargar la novedad</p>
+            <p>${err.message}</p>
+          </div>
+        `;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

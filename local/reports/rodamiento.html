@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liquidación de Rodamiento — Grupo TDM</title>
+
+  <!-- Fuentes Corporativas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Estilos Hexagonales: Tokens & Print Layout -->
+  <link rel="stylesheet" href="/assets/css/reporte-tokens.css">
+  <link rel="stylesheet" href="/assets/css/reporte-print.css">
+
+  <style>
+    /* ── Documento: Siempre Carta Horizontal (Landscape) ─── */
+    @page {
+      size: letter landscape;
+      margin: 0.75cm;
+    }
+
+    /* ── Barra de control (NO se imprime) ─────────────────────── */
+    .control-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color, #e2e8f0);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      z-index: 10000;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    .btn-header {
+      padding: 9px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-print { background: var(--primary); color: #fff; }
+    .btn-print:active { transform: scale(0.97); }
+    .btn-back { background: #f1f5f9; color: #334155; text-decoration: none; }
+    .control-title { font-size: 12px; font-weight: 800; color: var(--text-dark); margin: 0; }
+
+    #app {
+      padding-top: 55px;
+    }
+
+    @media print {
+      #app {
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+      }
+      .control-header {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Barra de control (no imprime) -->
+  <header class="control-header no-print">
+    <a class="btn-header btn-back" href="#" onclick="window.close();return false;">← Volver</a>
+    <p class="control-title">Liquidación de Rodamiento</p>
+    <button class="btn-header btn-print" id="btnPrint" type="button">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 6 2 18 2 18 9"/>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+        <rect x="6" y="14" width="12" height="8"/>
+      </svg>
+      Imprimir / PDF
+    </button>
+  </header>
+
+  <!-- Documento -->
+  <main id="app">
+    <p style="text-align:center; padding:60px 20px; color:#64748b; font-size:13px;">
+      Cargando liquidación…
+    </p>
+  </main>
+
+  <script type="module">
+    import { LiquidacionRodamientoEntity }  from '/src/core/report-entities/liquidacion/LiquidacionRodamientoEntity.js';
+    import { HtmlLiquidacionRenderer }      from '/src/infrastructure/report-renderers/HtmlLiquidacionRenderer.js';
+
+    const appEl = document.getElementById('app');
+    const renderer = new HtmlLiquidacionRenderer();
+
+    function sinDatos() {
+      appEl.innerHTML = `
+        <div style="text-align:center;padding:60px 24px;color:#64748b;">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="none"
+               stroke="#cbd5e1" stroke-width="1.5"
+               style="margin:0 auto 16px;display:block;">
+            <rect x="4" y="2" width="16" height="20" rx="2"/>
+            <line x1="8" y1="7" x2="16" y2="7"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+            <line x1="8" y1="17" x2="13" y2="17"/>
+          </svg>
+          <p style="font-size:15px;font-weight:700;color:#1e293b;margin:0 0 6px;">
+            Sin datos de liquidación
+          </p>
+          <p style="font-size:13px;margin:0;">
+            Genera la liquidación desde <strong>Archivo → Liquidación</strong> y vuelve a imprimirla.
+          </p>
+        </div>
+      `;
+      document.getElementById('btnPrint').style.display = 'none';
+    }
+
+    function init() {
+      let datos = null;
+      try {
+        datos = JSON.parse(localStorage.getItem('printLiquidacionRodamiento') || 'null');
+      } catch (_) { datos = null; }
+
+      if (!datos || !datos.liquidacion) { sinDatos(); return; }
+
+      const entity = new LiquidacionRodamientoEntity(datos);
+      appEl.innerHTML = renderer.render(entity);
+
+      const sheet = document.getElementById('liquidacionSheet');
+      if (sheet) {
+        sheet.classList.add('landscape');
+      }
+    }
+
+    document.getElementById('btnPrint')?.addEventListener('click', () => window.print());
+    init();
+  </script>
+</body>
+</html>

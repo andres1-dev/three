@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprobación de Establecimiento — Grupo TDM</title>
+  <meta name="description" content="Plantilla de impresión y exportación de Aprobación de Establecimientos Grupo TDM.">
+
+  <!-- Fuentes Corporativas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --color-primary: #3f51b5;
+      --color-primary-dark: #303f9f;
+      --color-border: #e2e8f0;
+      --color-text-main: #1e293b;
+      --color-text-label: #64748b;
+      --glass-bg: rgba(255, 255, 255, 0.95);
+      --bg-table-header: #f8fafc;
+      --bg-total-row: #f1f5f9;
+      --bg-visita-cell: #dbeafe;
+      --color-visita-cell: #1e40af;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 9pt;
+      color: var(--color-text-main);
+      background: #f1f5f9;
+      line-height: 1.4;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      padding-top: 60px;
+    }
+
+    /* ── Hoja A4 ── */
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      margin: 18px auto;
+      padding: 12mm 14mm 10mm;
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(63, 81, 181, 0.08);
+    }
+
+    /* ── Bloque de Cabecera (Idéntico a liquidacion-rodamiento y calidad) ── */
+    .header-block {
+      margin-bottom: 0.8rem;
+      padding: 0.75rem 1rem;
+      background: var(--glass-bg);
+      border: 2px solid var(--color-primary);
+      border-radius: 8px;
+    }
+
+    .header-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--color-border);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .header-title-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .header-logo-svg {
+      width: 40px;
+      height: 40px;
+      display: block;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .header-title h2 {
+      font-size: 11.5pt;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      line-height: 1.2;
+    }
+
+    .header-title p {
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .header-prod-name {
+      font-size: 8pt;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-top: 2px;
+    }
+
+    .header-prod-nit {
+      font-size: 7pt;
+      font-weight: 600;
+      color: var(--color-text-label);
+      letter-spacing: 0.3px;
+      margin-top: 1px;
+    }
+
+    .header-data {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .header-data p {
+      margin: 0;
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: var(--color-text-main);
+      line-height: 1.25;
+    }
+
+    .header-data p strong {
+      display: block;
+      font-size: 6.5pt;
+      color: var(--color-text-label);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 1px;
+    }
+
+    /* ── Barra de Estado y Decisión ── */
+    .status-band {
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      margin-bottom: 0.75rem;
+      background: #f8fafc;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      font-size: 8pt;
+      overflow: hidden;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 11.5pt;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      background: transparent !important;
+      line-height: 1.2;
+      margin-top: -3.5px;
+      box-sizing: border-box;
+    }
+
+    .status-badge.aprobado {
+      background: transparent !important;
+      color: #16a34a;
+      border: 1.5px solid #16a34a;
+    }
+
+    .status-badge.rechazado {
+      background: transparent !important;
+      color: #dc2626;
+      border: 1.5px solid #dc2626;
+    }
+
+    .status-badge.pausado,
+    .status-badge.pending {
+      background: transparent !important;
+      color: #2563eb;
+      border: 1.5px solid #2563eb;
+    }
+
+    /* ── Secciones con Recuadros (summary / cards) ── */
+    .section-card {
+      background: #ffffff;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+
+    .section-header {
+      background: var(--bg-table-header);
+      border-bottom: 1px solid var(--color-border);
+      padding: 6px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-header h4 {
+      font-size: 8pt;
+      font-weight: 700;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-header span.badge-info {
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: var(--color-text-label);
+      background: #ffffff;
+      padding: 2px 8px;
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+    }
+
+    /* ── Cuadrícula de Datos de Operación y Taller ── */
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .data-cell {
+      border-right: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+      padding: 5px 10px;
+    }
+
+    .data-cell:nth-child(4n) {
+      border-right: none;
+    }
+
+    .data-cell.span2 {
+      grid-column: span 2;
+    }
+
+    .data-cell .lbl {
+      display: block;
+      font-size: 6.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--color-text-label);
+      letter-spacing: 0.4px;
+      margin-bottom: 2px;
+    }
+
+    .data-cell .val {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: var(--color-text-main);
+      word-break: break-word;
+    }
+
+    .data-cell .val.highlight {
+      color: var(--color-primary);
+    }
+
+    /* ── Tabla Estilo liquidacion-table (Exacto Legacy) ── */
+    .liquidacion-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0;
+      font-size: 8pt;
+    }
+
+    .liquidacion-table th,
+    .liquidacion-table td {
+      border: 1px solid var(--color-border);
+      padding: 4.5px 7px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .liquidacion-table th {
+      background: var(--bg-table-header);
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      font-size: 7pt;
+      letter-spacing: 0.5px;
+    }
+
+    .liquidacion-table td {
+      color: var(--color-text-main);
+    }
+
+    .liquidacion-table td.td-highlight {
+      background: #f8fafc;
+    }
+
+    .liquidacion-table tr:hover td,
+    .liquidacion-table tr:hover td.td-highlight {
+      background: #f1f5f9;
+    }
+
+    .liquidacion-table .planta-name {
+      text-align: left;
+      font-weight: 600;
+      color: var(--color-text-main);
+    }
+
+    .liquidacion-table .total-row {
+      background: var(--bg-total-row);
+      font-weight: 700;
+      color: var(--color-primary);
+      border-top: 1.5px solid var(--color-border);
+    }
+
+    .empty-msg {
+      padding: 12px;
+      text-align: center;
+      color: var(--color-text-label);
+      font-size: 8pt;
+      font-style: italic;
+    }
+
+    /* ── Observaciones (Estilo Summary Card) ── */
+    .obs-box {
+      padding: 8px 12px;
+      font-size: 8.5pt;
+      color: var(--color-text-main);
+      min-height: 44px;
+      line-height: 1.5;
+      white-space: pre-line;
+      word-break: break-word;
+      text-indent: 0;
+    }
+
+    /* ── Firmas (Estilo Liquidación) ── */
+    .firmas-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .firma-cell {
+      padding: 8px 14px;
+      text-align: center;
+      border-right: 1px solid var(--color-border);
+    }
+
+    .firma-cell:last-child {
+      border-right: none;
+    }
+
+    .firma-img-box {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+      overflow: hidden;
+    }
+
+    .firma-img-box img,
+    .firma-img-box svg {
+      max-height: 46px;
+      max-width: 160px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: inline-block;
+    }
+
+    .firma-line {
+      border-top: 1px solid #cbd5e1;
+      width: 75%;
+      margin: 0 auto 3px;
+    }
+
+    .firma-role {
+      font-size: 6.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--color-text-label);
+      letter-spacing: 0.4px;
+    }
+
+    .firma-name {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: var(--color-text-main);
+      margin-top: 1px;
+    }
+
+    .firma-cc {
+      font-size: 7pt;
+      color: var(--color-text-label);
+    }
+
+    /* ── Pie de Página ── */
+    .doc-footer {
+      margin-top: 8px;
+      border-top: 1px solid var(--color-border);
+      padding-top: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 6.5pt;
+      color: var(--color-text-label);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* ── Header de Control ── */
+    .control-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-bottom: 1px solid var(--color-border);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 99999;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-header {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-header:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-back {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .btn-back:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-print {
+      background: var(--color-primary);
+      color: #ffffff;
+    }
+
+    .btn-print:hover {
+      background: var(--color-primary-dark);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding-top: 0 !important;
+      }
+      .sheet {
+        margin: 0;
+        box-shadow: none;
+        border: none;
+        padding: 5mm 8mm;
+        width: 100%;
+        min-height: auto;
+      }
+      .control-header, .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Contenedor Principal de la Hoja de Impresión -->
+  <div class="sheet" id="app">
+    <div style="text-align:center; padding: 60px 20px; color: var(--color-text-label);">
+      <i class="fas fa-spinner fa-spin" style="font-size: 24px; margin-bottom: 12px; color: var(--color-primary);"></i>
+      <p style="font-weight: 600;">Cargando aprobación de establecimiento...</p>
+    </div>
+  </div>
+
+  <!-- Header Fijo Superior de Control (Idéntico a Calidad) -->
+  <div class="control-header no-print">
+    <button class="btn-header btn-back" onclick="window.close()">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      Regresar
+    </button>
+    <button class="btn-header btn-print" onclick="window.print()">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      Imprimir / PDF
+    </button>
+  </div>
+
+  <!-- Bootstrapper Modular -->
+  <script type="module">
+    import { LocalStorageAprobacionRepository } from '/src/infrastructure/report-repositories/LocalStorageAprobacionRepository.js';
+    import { HtmlAprobacionRenderer }           from '/src/infrastructure/report-renderers/HtmlAprobacionRenderer.js';
+
+    const repository = new LocalStorageAprobacionRepository();
+    const renderer   = new HtmlAprobacionRenderer();
+    const appEl      = document.getElementById('app');
+
+    async function init() {
+      try {
+        const aprobacion = await repository.getReportById();
+        // Si renderer.render retorna un div.sheet, reemplazamos el outerHTML o insertamos en el body
+        const renderedHtml = renderer.render(aprobacion);
+        if (renderedHtml.includes('class="sheet"')) {
+          appEl.outerHTML = renderedHtml;
+        } else {
+          appEl.innerHTML = renderedHtml;
+        }
+        if (aprobacion.nombrePlanta) {
+          document.title = `Aprobación — ${aprobacion.nombrePlanta}`;
+        }
+      } catch (err) {
+        console.error('[aprobacion.html] Error al renderizar plantilla:', err);
+        appEl.innerHTML = `
+          <p style="color:#ef4444; text-align:center; padding: 20px;">
+            Error cargando la información de aprobación: ${err.message}
+          </p>
+        `;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,886 @@
+/* ============================================================
+   CITAS.CSS — Módulo de Citas de Pedido
+   Arquitectura Hexagonal · Mobile-First
+   ============================================================ */
+
+/* ── Skeleton Loading ── */
+@keyframes skeleton-pulse {
+    0%   { opacity: 1; }
+    50%  { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+.skeleton-card {
+    pointer-events: none;
+}
+
+.skeleton-line {
+    background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+    background-size: 200% 100%;
+    border-radius: 6px;
+    animation: skeleton-pulse 1.5s ease-in-out infinite;
+    /* content (no strict): aísla el shimmer sin size containment, que
+       colapsaba la altura de los esqueletos sin medida propia */
+    contain: content;
+}
+
+/* ── Selector de lote: mismo ancho que el form-body ───────── */
+.mod-citas .f-mount-section {
+    max-width: 520px;
+    margin: 0 auto;
+    width: 100%;
+    /* Sin padding aquí: el f-lote-card-wrapper ya tiene padding: 0 16px */
+}
+
+/* ── Contenedor principal ────────────────────────────────── */
+.mod-citas {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    background: var(--color-bg, #f8fafc);
+    min-height: 0;
+    position: relative;
+    padding-bottom: 90px;
+}
+
+/* ── Form body: mismo ancho que f-lote-card-wrapper ──────── */
+.cita-form-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 520px;
+    margin: 12px auto 0;
+    width: 100%;
+    padding: 0 16px;
+}
+
+/* ── Datos del lote seleccionado (banner informativo) ────── */
+.cita-lote-info {
+    margin: 0 16px 0;
+}
+
+.cita-lote-info-inner {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 4px;
+}
+
+.cita-lote-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+}
+
+.cita-lote-op {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #1e293b;
+}
+
+.cita-lote-ref {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #6366f1;
+    background: #eef2ff;
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+.cita-lote-planta {
+    font-size: 0.78rem;
+    color: #64748b;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.cita-chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.cita-chip {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 20px;
+    background: #f1f5f9;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.cita-chip--proceso { background: #e0f2fe; color: #0369a1; }
+.cita-chip--genero  { background: #fce7f3; color: #9d174d; }
+.cita-chip--cant    { background: #dcfce7; color: #166534; }
+
+/* ── Tarjetas de sección del formulario ──────────────────── */
+.cita-section-card {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+}
+
+.cita-section-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+}
+
+.cita-section-label svg {
+    opacity: 0.6;
+    flex-shrink: 0;
+}
+
+/* ── Row fecha/hora ──────────────────────────────────────── */
+.cita-datetime-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.cita-input-group {
+    flex: 1 1 50%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.cita-input-group .f-input {
+    width: 100%;
+    box-sizing: border-box;
+    height: 42px;
+    min-width: 0;
+    /* iOS: forzar el mismo ancho y evitar desbordamiento */
+    -webkit-appearance: none;
+    appearance: none;
+    font-size: 16px; /* iOS: prevenir zoom */
+}
+
+/* ── Slots de fotos (captura / estado) ───────────────────── */
+.cita-fotos-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.cita-foto-slot {
+    min-width: 0;
+    position: relative;
+}
+
+/* Trigger: estado vacío */
+.cita-foto-trigger {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 96px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 14px;
+    cursor: pointer;
+    color: #64748b;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    background: #f8fafc;
+    transition: border-color var(--transition-fast, 0.15s ease),
+                background var(--transition-fast, 0.15s ease),
+                color var(--transition-fast, 0.15s ease);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.cita-foto-trigger:hover {
+    border-color: #93c5fd;
+    color: #1d4ed8;
+    background: #eff6ff;
+}
+
+.cita-foto-trigger:active {
+    transform: scale(0.99);
+}
+
+.cita-foto-trigger svg {
+    color: #94a3b8;
+    opacity: 1;
+    transition: color var(--transition-fast, 0.15s ease);
+}
+
+.cita-foto-trigger:hover svg {
+    color: #2563eb;
+}
+
+/* OK: estado con foto capturada (neutro + check discreto) */
+.cita-foto-ok {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 96px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    cursor: default;
+    color: #334155;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    background: #ffffff;
+    position: relative;
+    transition: border-color var(--transition-fast, 0.15s ease);
+}
+
+.cita-foto-ok:hover {
+    border-color: #cbd5e1;
+}
+
+/* Check dentro de un badge circular suave (solo el ícono) */
+.cita-foto-ok > svg {
+    box-sizing: content-box;
+    width: 15px;
+    height: 15px;
+    padding: 6px;
+    border-radius: 50%;
+    color: #059669;
+    background: #ecfdf5;
+}
+
+/* Botón quitar foto: neutro por defecto, rojo solo al interactuar */
+.cita-foto-remove {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    transition: background var(--transition-fast, 0.15s ease),
+                border-color var(--transition-fast, 0.15s ease),
+                color var(--transition-fast, 0.15s ease),
+                transform var(--transition-fast, 0.15s ease);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.cita-foto-remove svg {
+    color: currentColor;
+}
+
+.cita-foto-remove:hover {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #dc2626;
+    transform: scale(1.05);
+}
+
+.cita-foto-remove:active {
+    transform: scale(0.94);
+}
+
+/* ── Preview imagen composite ────────────────────────────── */
+.cita-preview-refresh {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    color: #6366f1;
+    margin-left: auto;
+    transition: background 0.15s;
+}
+
+.cita-preview-refresh:hover { background: #eef2ff; }
+
+.cita-preview-wrap {
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f1f5f9;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cita-preview-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: #94a3b8;
+}
+
+.cita-preview-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+}
+
+/* ── Acciones post-submit ────────────────────────────────── */
+.cita-acciones-post {
+    margin: 4px 16px 0;
+    background: #f0fdf4;
+    border: 1.5px solid #86efac;
+    border-radius: 16px;
+    padding: 16px;
+}
+
+.cita-acciones-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #166534;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cita-acciones-title::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+}
+
+.cita-link-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: #ffffff;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+}
+
+.cita-link-lbl {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #166534;
+    white-space: nowrap;
+}
+
+.cita-link-url {
+    font-size: 0.75rem;
+    color: #6366f1;
+    text-decoration: underline;
+    word-break: break-all;
+    flex: 1;
+}
+
+.cita-btn-copy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 4px 7px;
+    cursor: pointer;
+    color: #64748b;
+    flex-shrink: 0;
+    transition: all 0.15s;
+}
+
+.cita-btn-copy:hover { background: #f1f5f9; color: #6366f1; }
+
+.cita-post-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.cita-post-btn {
+    flex: 1;
+    min-width: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    color: #334155;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+}
+
+.cita-post-btn:hover {
+    background: #f8fafc;
+    border-color: #6366f1;
+    color: #6366f1;
+}
+
+/* ── Lista de citas ──────────────────────────────────────── */
+.citas-lista-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.citas-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 48px 24px;
+    color: #94a3b8;
+    font-size: 0.85rem;
+}
+
+/* ── Empty state (idéntico a notif-empty) ────────────────── */
+.citas-lista-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+#citas-lista-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.citas-empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+    color: #94a3b8;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.citas-empty-icon {
+    width: 60px;
+    height: 60px;
+    color: #94a3b8;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.citas-empty-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #475569;
+    margin: 0 0 6px 0;
+}
+
+.citas-empty-desc {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin: 0;
+    max-width: 280px;
+    line-height: 1.45;
+}
+
+/* FAB nueva cita */
+.citas-fab-row {
+    display: flex;
+    justify-content: flex-end;
+    padding: 12px 16px 4px;
+}
+
+.citas-fab {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #6366f1;
+    color: #ffffff;
+    border: none;
+    border-radius: 24px;
+    padding: 10px 18px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+    transition: all 0.18s;
+}
+
+.citas-fab:hover {
+    background: #4f46e5;
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.45);
+    transform: translateY(-1px);
+}
+
+/* ── Cards de citas (estilo Mis Reportes) ─────────────────── */
+.citas-cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 8px 16px 24px;
+}
+
+.citas-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px 16px;
+    transition: box-shadow 0.15s, transform 0.12s, border-color 0.15s;
+    position: relative;
+    overflow: hidden;
+}
+
+.citas-card:active { transform: scale(0.99); }
+
+.citas-card.ar-card-clickable {
+    cursor: pointer;
+}
+
+.citas-card.ar-card-clickable:hover {
+    border-color: #6366f1;
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.12);
+    transform: translateY(-1px);
+}
+
+/* ── Cita recién creada (llegada desde Mis Reportes) ───────── */
+.citas-card.citas-card-highlight,
+.citas-card.citas-card-highlight:hover {
+    border-color: #a78bfa;
+}
+
+.citas-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    gap: 8px;
+}
+
+.citas-tipo-badge {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 10px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.citas-card-fecha {
+    font-size: 11px;
+    color: #94a3b8;
+    white-space: nowrap;
+}
+
+.citas-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.citas-card-lote,
+.citas-card-ref,
+.citas-card-planta,
+.citas-card-genero {
+    font-size: 13px;
+    color: #1e293b;
+    margin: 0;
+}
+
+.citas-card-ref,
+.citas-card-planta { color: #64748b; }
+
+.citas-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    margin-top: 8px;
+    border-top: 1px solid #f1f5f9;
+    gap: 8px;
+}
+
+.citas-card-actions-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.citas-card-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: transparent;
+    color: #334155;
+    border: none;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.citas-card-btn:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+    transform: translateY(-1px);
+}
+
+.citas-card-btn:active { transform: scale(0.96); }
+
+/* ── Modal Ver Cita ──────────────────────────────────────── */
+.citas-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.28s ease;
+}
+
+.citas-modal-backdrop.visible { opacity: 1; }
+
+.citas-modal-sheet {
+    background: #ffffff;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    border-radius: 20px 20px 0 0;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(100%);
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: hidden;
+}
+
+.citas-modal-backdrop.visible .citas-modal-sheet { transform: translateY(0); }
+
+.citas-modal-handle {
+    width: 36px;
+    height: 4px;
+    background: #e2e8f0;
+    border-radius: 2px;
+    margin: 10px auto 0;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.citas-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px 12px;
+    flex-shrink: 0;
+}
+
+.citas-modal-header h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+}
+
+.citas-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    transition: background 0.15s;
+}
+
+.citas-modal-close:hover { background: #f1f5f9; color: #475569; }
+
+.citas-modal-body {
+    overflow-y: auto;
+    padding: 0 16px 20px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.citas-modal-img {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.citas-modal-img-placeholder {
+    width: 100%;
+    height: 120px;
+    background: #f1f5f9;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+}
+
+.citas-modal-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.citas-modal-fecha {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.citas-modal-data {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 14px;
+}
+
+.citas-modal-data p {
+    font-size: 13px;
+    color: #475569;
+    margin: 0;
+}
+
+.citas-modal-data strong {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+/* Curva en el modal */
+.citas-modal-curva {
+    margin-bottom: 14px;
+}
+
+.citas-modal-curva-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+}
+
+.citas-modal-curva-scroll {
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.citas-modal-curva-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    min-width: 200px;
+}
+
+.citas-modal-curva-table th {
+    background: #1e293b;
+    color: #94a3b8;
+    font-weight: 700;
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.citas-modal-curva-table th:first-child { text-align: left; }
+
+.citas-modal-curva-table td {
+    padding: 6px 8px;
+    text-align: center;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.citas-modal-curva-table td:first-child {
+    text-align: left;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 11px;
+}
+
+.citas-modal-curva-table tr:nth-child(even) td { background: #f8fafc; }
+
+.citas-modal-curva-total td {
+    background: #e0e7ff !important;
+    font-weight: 800;
+    color: #4f46e5;
+    border-top: 2px solid #c7d2fe;
+}
+
+.citas-modal-actions {
+    display: flex;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.citas-modal-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-decoration: none;
+}
+
+.citas-modal-btn-enviar {
+    background: #6366f1;
+    color: #ffffff;
+}
+
+.citas-modal-btn-enviar:hover { background: #4f46e5; }
+
+.citas-modal-btn-link {
+    background: #f1f5f9;
+    color: #6366f1;
+}
+
+.citas-modal-btn-link:hover { background: #eef2ff; }

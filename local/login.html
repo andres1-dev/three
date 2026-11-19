@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TDM · Acceso</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" type="image/svg+xml" href="assets/icons/apple-touch-icon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+    <!-- ── Tema visual: blanco en todos los modos ── -->
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light">
+
+    <!-- ── PWA capabilities ── -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="TDM">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- ── Open Graph (WhatsApp, Telegram, Twitter, LinkedIn) ── -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TDM · Sistema de Gestión">
+    <meta property="og:title" content="TDM · Sistema de Gestión">
+    <meta property="og:description" content="Sistema de gestión del Grupo TDM. Conecta y hace seguimiento a toda la operación, en tiempo real y desde cualquier dispositivo.">
+    <meta property="og:url" content="https://local.soporte1grupotdm.workers.dev/">
+    <meta property="og:image" content="https://local.soporte1grupotdm.workers.dev/assets/og/portada-calidad.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calidad · Sistema de Gestión">
+    <meta property="og:locale" content="es_CO">
+
+    <!-- ── Twitter Card ── -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="TDM · Sistema de Gestión">
+    <meta name="twitter:description" content="Sistema de gestión del Grupo TDM. Conecta y hace seguimiento a toda la operación, en tiempo real y desde cualquier dispositivo.">
+    <meta name="twitter:image" content="https://local.soporte1grupotdm.workers.dev/assets/og/portada-calidad.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --color-bg:           #ffffff;
+    --color-surface:      #ffffff;
+    --color-border:       #f8fafc;
+    --color-border-focus: #3f51b5;
+    --color-text:         #0f172a;
+    --color-text-muted:   #64748b;
+    --color-text-light:   #94a3b8;
+    --color-primary:      #3f51b5;
+    --color-primary-dim:  rgba(63,81,181,.1);
+    --color-primary-glow: rgba(63,81,181,.28);
+    --color-error:        #dc2626;
+    --color-error-dim:    rgba(220,38,38,.07);
+    --color-success:      #3f51b5;
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --radius-sm: 11px;
+    --radius-md: 22px;
+    --transition: .2s cubic-bezier(.4,0,.2,1);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box; margin: 0; padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    background: #f8fafc;
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    padding: 24px 16px;
+    background: #f8fafc;
+    touch-action: manipulation;
+    position: relative;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+input, textarea, select, button {
+    font-family: inherit;
+    touch-action: manipulation;
+}
+
+/* ── Card ── */
+.login-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 360px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    animation: rise .5s cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(24px) scale(.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Header con perfecta simetría ── */
+.login-head {
+    padding: 16px 28px 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ── Insignia: SVG con el círculo y la silueta ya compuestos ── */
+.login-logo {
+    width: 76px;
+    height: auto;
+    display: block;
+    margin-top: -4px;
+}
+
+/* Wordmark en color de marca mediante máscara (el SVG original es negro) */
+.login-app-name {
+    display: block;
+    width: 190px;
+    aspect-ratio: 4096 / 572;
+    margin-top: 24px;
+    background-color: #3F52B5;
+    -webkit-mask: url('assets/icons/texto.svg') no-repeat center / contain;
+            mask: url('assets/icons/texto.svg') no-repeat center / contain;
+}
+
+/* ── Formulario ── */
+.login-body {
+    padding: 12px 28px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* El formulario define la altura (posición original del login-body).
+   bmHero se superpone en ese mismo hueco y no agranda el card. */
+#loginForm {
+    display: grid;
+    position: relative;
+    align-content: start;
+}
+#manualView {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    pointer-events: none;
+}
+#manualView.is-on {
+    visibility: visible;
+    pointer-events: auto;
+}
+#bmView {
+    grid-area: 1 / 1;
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+#bmView.is-on,
+#manualView.is-on {
+    visibility: visible;
+    pointer-events: auto;
+}
+#loginForm.is-reset #bmView,
+#loginForm.is-reset #manualView {
+    display: none;
+}
+
+.field { margin-bottom: 12px; }
+
+.field-wrap { position: relative; }
+
+.field-icon {
+    position: absolute;
+    left: 13px; top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    display: flex; align-items: center;
+    transition: color var(--transition);
+}
+.field-icon svg {
+    width: 15px; height: 15px;
+    stroke: var(--color-text-light); fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    transition: stroke var(--transition);
+}
+.field-wrap:focus-within .field-icon svg {
+    stroke: var(--color-primary);
+}
+
+.field-input {
+    width: 100%;
+    padding: 12px 14px 12px 40px;
+    border: 0.5px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: #ffffff;
+    color: var(--color-text);
+    font-size: .875rem;
+    font-family: var(--font);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+.field-input::placeholder { color: var(--color-text-light); font-weight: 400; letter-spacing: normal; }
+.field-input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-dim);
+    background: #ffffff;
+}
+.field-input-pw { padding-right: 42px; }
+
+/* ── Neutralizar el fondo amarillo de AutoFill en iOS/Safari ──
+   iOS ignora background-color en campos autocompletados y pinta
+   su propio amarillo; el único override fiable es una sombra
+   interior opaca del color real del campo. */
+.field-input:-webkit-autofill,
+.field-input:-webkit-autofill:hover,
+.field-input:-webkit-autofill:active {
+    -webkit-text-fill-color: var(--color-text);
+    -webkit-box-shadow: inset 0 0 0 1000px #ffffff;
+            box-shadow: inset 0 0 0 1000px #ffffff;
+    caret-color: var(--color-text);
+    transition: background-color 9999s ease-out 0s;
+}
+.field-input:-webkit-autofill:focus {
+    border-color: var(--color-primary);
+    -webkit-text-fill-color: var(--color-text);
+    -webkit-box-shadow: inset 0 0 0 1000px #ffffff, 0 0 0 3px var(--color-primary-dim);
+            box-shadow: inset 0 0 0 1000px #ffffff, 0 0 0 3px var(--color-primary-dim);
+    caret-color: var(--color-text);
+}
+
+.pw-toggle {
+    position: absolute; right: 10px; top: 50%;
+    transform: translateY(-50%);
+    background: none; border: none; cursor: pointer;
+    color: var(--color-text-muted); padding: 4px;
+    display: flex; align-items: center;
+    transition: color var(--transition);
+    border-radius: 6px;
+}
+.pw-toggle:hover { color: var(--color-text); }
+.pw-toggle svg {
+    width: 16px; height: 16px;
+    stroke: currentColor; fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* ── Error ── */
+.err-box {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--color-error-dim);
+    border: 1px solid rgba(220,38,38,.18);
+    border-radius: var(--radius-sm);
+    margin-bottom: 14px;
+    animation: shake .3s ease;
+}
+.err-box.show { display: flex; }
+@keyframes shake {
+    0%,100%{ transform:translateX(0) }
+    25%    { transform:translateX(-5px) }
+    75%    { transform:translateX(5px) }
+}
+.err-box svg {
+    width: 14px; height: 14px;
+    stroke: var(--color-error); fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    flex-shrink: 0;
+}
+.err-txt { font-size: .78rem; color: var(--color-error); line-height: 1.3; }
+
+/* ── Botón principal ── */
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    background: #3f51b5;
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: .875rem;
+    font-weight: 700;
+    font-family: var(--font);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    letter-spacing: .01em;
+    transition: opacity var(--transition), transform var(--transition), box-shadow var(--transition);
+    box-shadow: 0 4px 16px var(--color-primary-glow);
+}
+.btn-login:hover:not(:disabled) {
+    opacity: .92;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 22px var(--color-primary-glow);
+}
+.btn-login:active:not(:disabled){ transform: translateY(0); box-shadow: 0 2px 8px var(--color-primary-glow); }
+.btn-login:disabled { opacity: .5; cursor: not-allowed; }
+.btn-login svg {
+    width: 15px; height: 15px;
+    stroke: currentColor; fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.btn-login.ok {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    box-shadow: 0 4px 16px rgba(22,163,74,.3);
+}
+
+/* Spinner */
+.spin {
+    width: 15px; height: 15px; flex-shrink: 0;
+    border: 2px solid rgba(255,255,255,.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: rot .5s linear infinite;
+}
+@keyframes rot { to { transform: rotate(360deg); } }
+
+/* ── Links de acceso ── */
+.login-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 13px;
+}
+.forgot {
+    display: inline-flex;
+    align-items: center;
+    font-size: .73rem;
+    color: var(--color-text-muted);
+    background: none; border: none;
+    cursor: pointer; font-family: var(--font);
+    padding: 0;
+    transition: color var(--transition);
+}
+.forgot:hover { color: var(--color-primary); }
+.links-sep {
+    width: 0.5px;
+    height: 12px;
+    background: var(--color-border);
+    flex-shrink: 0;
+}
+
+/* ── Footer ── */
+.login-foot {
+    padding: 12px 28px 20px;
+    text-align: center;
+    letter-spacing: .2px;
+}
+.foot-social-msg {
+    font-size: .68rem;
+    color: var(--color-text-muted);
+    margin-bottom: 12px;
+}
+.foot-social {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 26px;
+    margin-bottom: 14px;
+}
+.foot-social-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    transition: transform var(--transition);
+}
+.foot-social-item img {
+    display: block;
+    width: 20px;
+    height: 20px;
+    opacity: .7;
+    transition: opacity var(--transition);
+}
+.foot-social-item span {
+    display: block;
+    font-size: .62rem;
+    font-weight: 500;
+    color: var(--color-text-light);
+    transition: color var(--transition);
+}
+.foot-social-item:hover { transform: translateY(-2px); }
+.foot-social-item:hover img { opacity: 1; }
+.foot-social-item:hover span { color: var(--color-primary); }
+.foot-dev {
+    font-size: .64rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+}
+
+/* ── Vista biométrica ── */
+.bm-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 8px 0 20px;
+}
+.bm-hero-icon {
+    position: relative;
+    width: 80px; height: 80px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--color-primary);
+    margin-bottom: 14px;
+}
+
+/* Icono respira sutilmente */
+ .bm-hero-icon svg {
+     position: relative;
+     z-index: 1;
+     width: 44px; height: 44px;
+     animation: bmBreathe 2s ease-in-out infinite;
+ }
+ @keyframes bmBreathe {
+     0%, 100% { transform: scale(1); }
+     50%       { transform: scale(1.12); }
+ }
+
+/* Estado del proceso biométrico */
+.bm-status {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: .875rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    margin-bottom: 4px;
+}
+.bm-status.ok    { color: var(--color-success); }
+.bm-status.error { color: var(--color-error); }
+
+/* ── Estado de login con contraseña (minimalista y pulido) ── */
+.login-loading-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 26px 0;
+    min-height: 96px;
+}
+
+/* Estado fullscreen: oculta todo el card y centra el hero en el viewport */
+.login-loading-hero.is-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: #f8fafc;
+    padding: 0;
+    min-height: unset;
+    visibility: visible !important;
+}
+
+.login-loading-anim {
+    width: 46px;
+    height: auto;
+    margin-bottom: 14px;
+}
+
+.login-loading-hero.is-fullscreen .login-loading-anim {
+    width: 64px;
+    margin-bottom: 20px;
+    visibility: visible !important;
+}
+
+.login-loading-check {
+    width: 18px;
+    height: 18px;
+    display: none;
+    color: var(--color-success);
+    margin-bottom: 12px;
+    animation: checkPop 0.4s cubic-bezier(.22,1,.36,1);
+}
+
+@keyframes checkPop {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.login-loading-text {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #3f51b5;
+    letter-spacing: 0.01em;
+    text-align: center;
+}
+
+.login-loading-hero.is-fullscreen .login-loading-text {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #3f51b5;
+    visibility: visible !important;
+}
+
+.login-loading-text.ok {
+    color: #3f51b5;
+    font-weight: 600;
+}
+
+/* Elementos a ocultar durante carga */
+.login-form-fields { transition: opacity 0.25s ease; }
+.login-form-fields.hidden { opacity: 0; pointer-events: none; }
+
+/* ── Modal biometría (registro) ── */
+.bm-backdrop {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(15,23,42,.45);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    align-items: flex-end;
+    justify-content: center;
+}
+.bm-backdrop.open { display: flex; animation: fadeIn .2s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.bm-sheet {
+    width: 100%;
+    max-width: 480px;
+    background: #fff;
+    border-radius: 24px 24px 0 0;
+    padding: 28px 28px calc(env(safe-area-inset-bottom, 0px) + 28px);
+    animation: slideUp .3s cubic-bezier(.22,1,.36,1);
+}
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+}
+.f-sheet-pill {
+    width: 36px; height: 4px;
+    background: #e2e8f0;
+    border-radius: 2px;
+    margin: 0 auto 24px;
+}
+.bm-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px; height: 72px;
+    margin: 0 auto 16px;
+    background: var(--color-primary-dim);
+    border-radius: 20px;
+    color: var(--color-primary);
+}
+.bm-icon svg { width: 36px; height: 36px; }
+.bm-title {
+    font-size: 1.05rem; font-weight: 700;
+    color: var(--color-text); text-align: center; margin-bottom: 8px;
+}
+.bm-desc {
+    font-size: .82rem; color: var(--color-text-muted);
+    text-align: center; line-height: 1.5; margin-bottom: 28px;
+}
+.bm-actions { display: flex; flex-direction: column; gap: 10px; }
+.bm-btn-activate {
+    width: 100%; padding: 13px;
+    background: var(--color-primary); color: #fff;
+    border: none; border-radius: var(--radius-sm);
+    font-size: .9rem; font-weight: 700; font-family: var(--font);
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: opacity var(--transition);
+    box-shadow: 0 4px 16px var(--color-primary-glow);
+}
+.bm-btn-activate:disabled { opacity: .5; cursor: not-allowed; }
+.bm-btn-skip {
+    width: 100%; padding: 11px;
+    background: none; color: var(--color-text-muted);
+    border: 1.5px solid var(--color-border); border-radius: var(--radius-sm);
+    font-size: .85rem; font-weight: 600; font-family: var(--font);
+    cursor: pointer; transition: color var(--transition), border-color var(--transition);
+}
+.bm-btn-skip:hover { color: var(--color-text); border-color: #cbd5e1; }
+
+@media(max-width: 400px) {
+    .login-head, .login-body, .login-foot { padding-left: 20px; padding-right: 20px; }
+}
+
+/* ── Encabezado orgánico asimétrico (Organic Curved Header) ── */
+.curved-header-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 25vh;
+    min-height: 180px;
+    max-height: 280px;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+.curved-header-bg svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* ── Barra superior y botón cápsula (Pill Button) ── */
+.top-nav-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: calc(env(safe-area-inset-top, 0px) + 14px) calc(env(safe-area-inset-right, 0px) + 18px) 0;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.support-pill-wrapper {
+    position: relative;
+    pointer-events: auto;
+    margin-top: 14px;
+}
+
+.support-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 15px 7px 17px;
+    margin-top: 8px;
+    background: #ffffff;
+    border: 0.5px solid #cbd5e1;
+    border-radius: 9999px;
+    color: #0f172a;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    font-family: var(--font);
+    line-height: 1.2;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    transition: background-color var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    user-select: none;
+}
+.support-pill-btn:hover {
+    background: #f8fafc;
+    border-color: #3f51b5;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.09);
+}
+.support-pill-btn:active {
+    transform: scale(0.97);
+}
+.support-pill-btn:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+.support-pill-btn .chevron-icon {
+    transition: transform var(--transition);
+}
+.support-pill-btn[aria-expanded="true"] .chevron-icon {
+    transform: rotate(180deg);
+}
+
+/* ── Menú flotante de soporte ── */
+.support-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 250px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    padding: 6px;
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    z-index: 150;
+    transform-origin: top right;
+}
+.support-menu.open {
+    display: flex;
+    animation: menuDrop .18s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes menuDrop {
+    from { opacity: 0; transform: scale(.94) translateY(-6px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.support-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: var(--color-text);
+    text-decoration: none;
+    font-family: var(--font);
+    transition: background-color var(--transition);
+}
+.support-menu-item:hover,
+.support-menu-item:focus-visible {
+    background: #f1f5f9;
+    outline: none;
+}
+.support-menu-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.icon-help {
+    background: #eff6ff;
+    color: #3b82f6;
+}
+.support-item-texts {
+    display: flex;
+    flex-direction: column;
+}
+.support-item-title {
+    font-weight: 600;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    color: #0f172a;
+}
+.support-item-desc {
+    font-size: 0.6875rem;
+    color: #64748b;
+    margin-top: 1px;
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- Encabezado con curva orgánica asimétrica -->
+<div class="curved-header-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#ffffff" d="M 0,0 L 0,165 C 380,165 520,255 760,255 C 1000,255 1240,135 1440,110 L 1440,0 Z"></path>
+    </svg>
+</div>
+
+<!-- Barra superior con botón cápsula Soporte -->
+<nav class="top-nav-bar" aria-label="Soporte y contacto">
+    <div class="support-pill-wrapper" id="supportPillWrapper">
+        <button type="button" 
+                class="support-pill-btn" 
+                id="supportPillBtn" 
+                aria-haspopup="true" 
+                aria-expanded="false" 
+                aria-controls="supportMenu"
+                aria-label="Opciones de contacto y soporte">
+            <span>Soporte</span>
+            <svg class="chevron-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </button>
+
+        <div class="support-menu" id="supportMenu" role="menu" aria-labelledby="supportPillBtn">
+            <a href="https://wa.me/573168007979?text=Hola%2C%20necesito%20ayuda%20con%20el%20acceso%20a%20la%20plataforma." 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               class="support-menu-item" 
+               role="menuitem"
+               id="supportOptionHelp">
+                <div class="support-menu-icon icon-help" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                </div>
+                <div class="support-item-texts">
+                    <span class="support-item-title">Ayuda y asistencia</span>
+                    <span class="support-item-desc">Atención al usuario</span>
+                </div>
+            </a>
+        </div>
+    </div>
+</nav>
+
+
+<div class="login-card">
+
+    <div class="login-head">
+        <img class="login-logo" src="assets/icons/app.svg" alt="Grupo TDM" draggable="false">
+        <span class="login-app-name" role="img" aria-label="Grupo TDM"></span>
+    </div>
+
+    <div class="login-body">
+        <form id="loginForm" novalidate>
+
+            <!-- ── VISTA BIOMÉTRICA (se muestra si hay credencial guardada) ── -->
+            <div id="bmView">
+                <!-- Icono grande animado y estado -->
+                <div class="bm-hero" id="bmHero"></div>
+                <div class="err-box" id="errBox" role="alert">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <span class="err-txt" id="errTxt"></span>
+                </div>
+                <div class="login-links" style="margin-top:16px">
+                    <button type="button" class="forgot" id="switchToManualBtn">
+                        Ingresar con contraseña
+                    </button>
+                    <span class="links-sep" aria-hidden="true"></span>
+                    <button type="button" class="forgot" id="clearCredsBtn">
+                        Eliminar credenciales
+                    </button>
+                </div>
+            </div>
+
+            <!-- ── VISTA MANUAL (formulario clásico) ── -->
+            <div id="manualView" class="is-on">
+                <!-- Hero de carga (minimalista) -->
+                <div class="login-loading-hero" id="loginLoadingHero" style="display:none">
+                    <img class="login-loading-anim" id="loginLoadingSpinner" src="assets/icons/animado.svg" alt="" aria-hidden="true">
+                    <div class="login-loading-check" id="loginLoadingCheck">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    <div class="login-loading-text" id="loginLoadingText">Verificando...</div>
+                </div>
+
+                <!-- Campos del formulario -->
+                <div class="login-form-fields" id="loginFormFields">
+                    <div class="field">
+                        <div class="field-wrap">
+                            <div class="field-icon">
+                                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            </div>
+                            <input type="email" id="f-email" class="field-input"
+                                   placeholder="Correo electrónico"
+                                   autocomplete="email" inputmode="email" spellcheck="false" required autofocus>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <div class="field-wrap">
+                            <div class="field-icon">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            </div>
+                            <input type="password" id="f-pass" class="field-input field-input-pw"
+                                   placeholder="Contraseña"
+                                   autocomplete="current-password" required>
+                            <button type="button" class="pw-toggle" id="pwToggle" tabindex="-1" aria-label="Mostrar contraseña">
+                                <svg id="eyeIcon" viewBox="0 0 24 24">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="err-box" id="errBoxManual" role="alert">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        <span class="err-txt" id="errTxtManual"></span>
+                    </div>
+
+                    <button type="submit" class="btn-login" id="loginBtn">
+                        <svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                        <span id="btnTxt">Ingresar</span>
+                    </button>
+
+                    <div class="login-links">
+                        <button type="button" class="forgot" id="forgotBtn">
+                            ¿Olvidaste tu contraseña?
+                        </button>
+                        <span class="links-sep" id="bmLinkSep" aria-hidden="true"></span>
+                        <button type="button" class="forgot bm-toggle-btn" id="clearCredsBtn2" aria-pressed="false">
+                            <span id="bmToggleCheck" style="display:none;color:#3f51b5;margin-right:4px;font-weight:700">✓</span><span id="bmToggleTxt">Activar biometría</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── VISTA RESTABLECER CONTRASEÑA (al abrir link del correo) ── -->
+            <div id="resetPwView" style="display:none">
+                <div style="text-align:center;margin-bottom:18px;">
+                    <h3 style="font-size:1.05rem;font-weight:600;color:var(--color-text);margin-bottom:4px;">Nueva Contraseña</h3>
+                    <p style="font-size:.82rem;color:var(--color-text-muted);">Crea una nueva contraseña segura para tu cuenta.</p>
+                </div>
+
+                <div class="field">
+                    <div class="field-wrap">
+                        <div class="field-icon">
+                            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        </div>
+                        <input type="password" id="f-newpass" class="field-input field-input-pw"
+                               placeholder="Nueva contraseña (mín. 6 caracteres)"
+                               autocomplete="new-password" required>
+                        <button type="button" class="pw-toggle" id="pwToggleNew" tabindex="-1" aria-label="Mostrar contraseña">
+                            <svg id="eyeIconNew" viewBox="0 0 24 24">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <div class="field-wrap">
+                        <div class="field-icon">
+                            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        </div>
+                        <input type="password" id="f-confirmpass" class="field-input field-input-pw"
+                               placeholder="Confirmar nueva contraseña"
+                               autocomplete="new-password" required>
+                    </div>
+                </div>
+
+                <div class="err-box" id="errBoxReset" role="alert">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <span class="err-txt" id="errTxtReset"></span>
+                </div>
+
+                <button type="button" class="btn-login" id="saveNewPwBtn">
+                    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span id="savePwBtnTxt">Guardar contraseña</span>
+                </button>
+
+                <div class="bm-status" id="resetStatus" style="display:none"></div>
+
+                <div class="login-links" style="margin-top:14px;">
+                    <button type="button" class="forgot" id="cancelResetBtn">
+                        Volver a inicio de sesión
+                    </button>
+                </div>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="login-foot">
+    </div>
+
+</div>
+
+<!-- ── Modal de activación biométrica ── -->
+<div class="bm-backdrop" id="bmBackdrop" role="dialog" aria-modal="true" aria-labelledby="bmTitle">
+    <div class="bm-sheet">
+        <div class="f-sheet-pill" aria-hidden="true"></div>
+        <div class="bm-icon" id="bmIcon"></div>
+        <h2 class="bm-title" id="bmTitle">Activar Biometría</h2>
+        <p class="bm-desc" id="bmDesc">
+            Usa tu biometría para ingresar más rápido la próxima vez, sin escribir tu contraseña.
+        </p>
+        <div class="bm-actions">
+            <button class="bm-btn-activate" id="bmActivate">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span id="bmActivateTxt">Activar</span>
+            </button>
+            <button class="bm-btn-skip" id="bmSkip">Ahora no</button>
+        </div>
+    </div>
+</div>
+
+<!-- Supabase SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+
+
+/* ── Config Supabase ── */
+const SUPABASE_URL  = 'https://efocfgjunowtkrgxepbn.supabase.co';
+const SUPABASE_KEY  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVmb2NmZ2p1bm93dGtyZ3hlcGJuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg0NDY4NTMsImV4cCI6MjEwNDAyMjg1M30.zNT_9F-tYTt9_auHFehszbSkq8enCBm0ICheExMuOeM';
+const FUNCTIONS_URL = 'https://efocfgjunowtkrgxepbn.supabase.co/functions/v1';
+const BM_MAP_KEY    = 'calidad_biometric_ids';
+
+/* ── Guard: sesión activa → index.html ── */
+(async function () {
+    sessionStorage.removeItem('_auth_redirecting');
+
+    // Si la URL contiene parámetros de recuperación de contraseña, NO redirigir a index.html
+    const hash = window.location.hash || '';
+    const search = window.location.search || '';
+    if (hash.includes('type=recovery') || search.includes('type=recovery') || 
+        hash.includes('mode=reset-password') || search.includes('mode=reset-password')) {
+        console.log('[AUTH] Enlace de recuperación detectado — omitiendo redirección automática.');
+        return;
+    }
+
+    try {
+        // Primero buscar tokens en localStorage
+        let foundToken = false;
+        for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (!k || !k.includes('-auth-token')) continue;
+            const s = JSON.parse(localStorage.getItem(k) || 'null');
+            if (s && s.access_token) {
+                foundToken = true;
+                break;
+            }
+        }
+
+        if (!foundToken) return;
+
+        // Validar que la sesión esté realmente activa con Supabase
+        const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+            auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+        }) : null;
+
+        if (sb) {
+            const { data: { session }, error } = await sb.auth.getSession();
+            if (session && session.access_token && !error) {
+                const dest = sessionStorage.getItem('auth_redirect') || 'index.html';
+                sessionStorage.removeItem('auth_redirect');
+                window.location.replace(/login/i.test(dest) ? 'index.html' : dest);
+                return;
+            } else {
+                // Sesión inválida: limpiar tokens corruptos
+                for (let i = localStorage.length - 1; i >= 0; i--) {
+                    const k = localStorage.key(i);
+                    if (k && (k.includes('-auth-token') || k.startsWith('sb-'))) {
+                        localStorage.removeItem(k);
+                    }
+                }
+            }
+        }
+    } catch (_) { }
+})();
+
+/* ── Cliente Supabase ── */
+let _sb = null;
+function getSB() {
+    if (_sb) return _sb;
+    if (typeof window.supabase === 'undefined') return null;
+    _sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    });
+    return _sb;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BIOMETRY HELPERS (inline BiometryService — login es standalone)
+═══════════════════════════════════════════════════════════════ */
+const BM = {
+    async isSupported() {
+        try {
+            return !!(window.PublicKeyCredential &&
+                await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable());
+        } catch (_) { return false; }
+    },
+    getType() {
+        const ua = navigator.userAgent.toLowerCase();
+        const pl = (navigator.platform || '').toLowerCase();
+        if (/iphone|ipad|ipod/.test(ua)) {
+            const ratio = window.devicePixelRatio || 1;
+            return (window.screen.height * ratio / (window.screen.width * ratio) > 2) ? 'faceid' : 'touchid';
+        }
+        if (/android/.test(ua))    return 'fingerprint';
+        if (/win/.test(pl))        return 'windows_hello';
+        if (/mac|linux/.test(pl))  return 'touchid';
+        return 'generic';
+    },
+    getLabel() {
+        return { faceid: 'Face ID', touchid: 'Touch ID', fingerprint: 'Huella Digital', windows_hello: 'Windows Hello', generic: 'Biometría' }[this.getType()] || 'Biometría';
+    },
+    getIcon() {
+        const t = this.getType();
+        if (t === 'faceid') return `<svg viewBox="0 0 80 80" fill="currentColor" width="100%" height="100%" aria-hidden="true"><path fill-rule="nonzero" d="M4.114,21.943L4.114,13.029C4.114,7.993,7.993,4.114,13.029,4.114L21.943,4.114C23.079,4.114,24,3.193,24,2.057C24,0.921,23.079,0,21.943,0L13.029,0C5.721,0,0,5.721,0,13.029L0,21.943C0,23.079,0.921,24,2.057,24C3.193,24,4.114,23.079,4.114,21.943Z"/><g transform="translate(68.07,11.93) scale(-1,1) translate(-68.07,-11.93) translate(56.14,0)"><path fill-rule="nonzero" d="M4.114,21.943L4.114,13.029C4.114,7.993,7.993,4.114,13.029,4.114L21.943,4.114C23.079,4.114,24,3.193,24,2.057C24,0.921,23.079,0,21.943,0L13.029,0C5.721,0,0,5.721,0,13.029L0,21.943C0,23.079,0.921,24,2.057,24C3.193,24,4.114,23.079,4.114,21.943Z"/></g><g transform="translate(11.93,68.07) scale(1,-1) translate(-11.93,-68.07) translate(0,56.14)"><path fill-rule="nonzero" d="M4.114,21.943L4.114,13.029C4.114,7.993,7.993,4.114,13.029,4.114L21.943,4.114C23.079,4.114,24,3.193,24,2.057C24,0.921,23.079,0,21.943,0L13.029,0C5.721,0,0,5.721,0,13.029L0,21.943C0,23.079,0.921,24,2.057,24C3.193,24,4.114,23.079,4.114,21.943Z"/></g><g transform="translate(68.07,68.07) scale(-1,-1) translate(-68.07,-68.07) translate(56.14,56.14)"><path fill-rule="nonzero" d="M4.114,21.943L4.114,13.029C4.114,7.993,7.993,4.114,13.029,4.114L21.943,4.114C23.079,4.114,24,3.193,24,2.057C24,0.921,23.079,0,21.943,0L13.029,0C5.721,0,0,5.721,0,13.029L0,21.943C0,23.079,0.921,24,2.057,24C3.193,24,4.114,23.079,4.114,21.943Z"/></g><path d="M21.754,30.213L21.754,35.931C21.754,37.114,22.65,38.074,23.754,38.074C24.859,38.074,25.754,37.114,25.754,35.931L25.754,30.213C25.754,29.03,24.859,28.07,23.754,28.07C22.65,28.07,21.754,29.03,21.754,30.213Z"/><path d="M54.737,30.213L54.737,35.931C54.737,37.114,55.632,38.074,56.737,38.074C57.841,38.074,58.737,37.114,58.737,35.931L58.737,30.213C58.737,29.03,57.841,28.07,56.737,28.07C55.632,28.07,54.737,29.03,54.737,30.213Z"/><path d="M25.932,59.083C29.833,62.724,34.558,64.561,40,64.561C45.442,64.561,50.167,62.724,54.068,59.083C54.918,58.29,54.964,56.957,54.171,56.107C53.377,55.257,52.045,55.211,51.195,56.005C48.079,58.913,44.382,60.351,40,60.351C35.618,60.351,31.921,58.913,28.805,56.005C27.955,55.211,26.623,55.257,25.829,56.107C25.036,56.957,25.082,58.29,25.932,59.083Z"/><path d="M40,30.175L40,44.912C40,45.855,39.539,46.316,38.591,46.316L37.193,46.316C36.03,46.316,35.088,47.258,35.088,48.421C35.088,49.584,36.03,50.526,37.193,50.526L38.591,50.526C41.863,50.526,44.211,48.182,44.211,44.912L44.211,30.175C44.211,29.013,43.268,28.07,42.105,28.07C40.943,28.07,40,29.013,40,30.175Z"/></svg>`;
+        if (t === 'fingerprint' || t === 'touchid') return `<svg viewBox="0 0 32 32" fill="currentColor" width="100%" height="100%" aria-hidden="true"><path d="M7,5.21a.77.77,0,0,1-.46-1.38A15.46,15.46,0,0,1,16,1c2.66,0,6.48.45,9.5,2.62a.77.77,0,0,1,.18,1.07.78.78,0,0,1-1.08.17A15,15,0,0,0,16,2.53,14,14,0,0,0,7.5,5.05A.74.74,0,0,1,7,5.21Z"/><path d="M28.23,12.26a.78.78,0,0,1-.63-.33C25.87,9.49,22.78,6.24,16,6.24a14,14,0,0,0-11.63,5.7.77.77,0,0,1-1.07.17A.76.76,0,0,1,3.15,11,15.54,15.54,0,0,1,16,4.71c5.61,0,9.81,2.08,12.84,6.34a.77.77,0,0,1-.19,1.07A.79.79,0,0,1,28.23,12.26Z"/><path d="M12.28,31a.78.78,0,0,1-.72-.49.75.75,0,0,1,.44-1c4.37-1.68,7-5.12,7-9.21a2.8,2.8,0,0,0-3-3c-1.86,0-2.76,1-3,3.35a4.27,4.27,0,0,1-4.52,3.83,4.27,4.27,0,0,1-4.32-4.59A11.71,11.71,0,0,1,16,8.39a12,12,0,0,1,12,11.93,18.66,18.66,0,0,1-1.39,6.5.78.78,0,0,1-1,.41.76.76,0,0,1-.41-1,17.25,17.25,0,0,0,1.27-5.91A10.45,10.45,0,0,0,16,9.92a10.18,10.18,0,0,0-10.38,10,2.77,2.77,0,0,0,2.79,3.06,2.74,2.74,0,0,0,3-2.48c.36-3.11,1.89-4.69,4.56-4.69a4.31,4.31,0,0,1,4.52,4.56c0,4.74-3,8.72-8,10.63A.92.92,0,0,1,12.28,31Z"/><path d="M19.77,30.28a.81.81,0,0,1-.52-.2.76.76,0,0,1,0-1.08,12.63,12.63,0,0,0,3.54-8.68c0-1.56-.48-6.65-6.7-6.65a6.83,6.83,0,0,0-4.94,1.87A6.17,6.17,0,0,0,9.32,20a.77.77,0,0,1-.77.76h0A.76.76,0,0,1,7.78,20,7.73,7.73,0,0,1,10,14.46a8.34,8.34,0,0,1,6-2.32c6.08,0,8.24,4.4,8.24,8.18A14.09,14.09,0,0,1,20.34,30,.75.75,0,0,1,19.77,30.28Z"/><path d="M8.66,27.74a14.14,14.14,0,0,1-1.56-.09.76.76,0,1,1,.17-1.52c2.49.28,4.45-.16,5.84-1.32a6.37,6.37,0,0,0,2.12-4.53.75.75,0,0,1,.82-.71.78.78,0,0,1,.72.81A7.89,7.89,0,0,1,14.09,26,8.2,8.2,0,0,1,8.66,27.74Z"/></svg>`;
+        if (t === 'windows_hello') return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="100%" height="100%" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4"/><circle cx="12" cy="10" r="3"/><path d="M6 20c0-3.31 2.69-6 6-6s6 2.69 6 6"/></svg>`;
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="100%" height="100%" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg>`;
+    },
+    getMap() { try { return JSON.parse(localStorage.getItem(BM_MAP_KEY) || '{}'); } catch (_) { return {}; } },
+    saveCredential(email, credId) { const map = this.getMap(); map[email.toLowerCase()] = credId; localStorage.setItem(BM_MAP_KEY, JSON.stringify(map)); },
+    getCredentialId(email) { return this.getMap()[email.toLowerCase()] || null; },
+    hasCredential(email) { return !!this.getCredentialId(email); },
+    clearAll() { localStorage.removeItem(BM_MAP_KEY); },
+    rawIdToB64(rawId) { return btoa(String.fromCharCode(...new Uint8Array(rawId))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,''); },
+    b64ToUint8(b64) { return Uint8Array.from(atob(b64.replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0)); },
+    async createCredential(email) {
+        const cred = await navigator.credentials.create({
+            publicKey: {
+                challenge: crypto.getRandomValues(new Uint8Array(32)),
+                rp: { name: 'Grupo TDM', id: window.location.hostname },
+                user: { id: crypto.getRandomValues(new Uint8Array(16)), name: email, displayName: email },
+                pubKeyCredParams: [{ alg: -7, type: 'public-key' }, { alg: -257, type: 'public-key' }],
+                authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+                timeout: 60000,
+            },
+        });
+        if (!cred) throw new Error('El usuario canceló el registro.');
+        return this.rawIdToB64(cred.rawId);
+    },
+    async assertCredential(credIdB64) {
+        await navigator.credentials.get({
+            publicKey: {
+                challenge: crypto.getRandomValues(new Uint8Array(32)),
+                allowCredentials: [{ type: 'public-key', id: this.b64ToUint8(credIdB64) }],
+                userVerification: 'required',
+                timeout: 60000,
+            },
+        });
+    },
+};
+
+/* ── DOM ── */
+const form      = document.getElementById('loginForm');
+const emailEl   = document.getElementById('f-email');
+const passEl    = document.getElementById('f-pass');
+const loginBtn  = document.getElementById('loginBtn');
+const errBox        = document.getElementById('errBox');
+const errTxt        = document.getElementById('errTxt');
+const pwToggle      = document.getElementById('pwToggle');
+const eyeIcon       = document.getElementById('eyeIcon');
+const forgotBtn     = document.getElementById('forgotBtn');
+const bmBackdrop    = document.getElementById('bmBackdrop');
+const bmIcon        = document.getElementById('bmIcon');
+const bmTitle       = document.getElementById('bmTitle');
+const bmDesc        = document.getElementById('bmDesc');
+const bmActivate    = document.getElementById('bmActivate');
+const bmActivateTxt = document.getElementById('bmActivateTxt');
+const bmSkip        = document.getElementById('bmSkip');
+const bmView        = document.getElementById('bmView');
+const manualView    = document.getElementById('manualView');
+const bmHero        = document.getElementById('bmHero');
+const switchToManualBtn = document.getElementById('switchToManualBtn');
+
+/* ── Año dinámico del footer ── */
+const footYearEl = document.getElementById('footYear');
+if (footYearEl) footYearEl.textContent = new Date().getFullYear();
+
+/* ═══════════════════════════════════════════════════════════════
+   INICIALIZACIÓN: decide qué vista mostrar al cargar
+   - Si hay biometría guardada para algún usuario → vista biométrica
+     y auto-dispara la verificación biométrica de inmediato.
+   - Si no → formulario clásico.
+═══════════════════════════════════════════════════════════════ */
+let _bmSupported = false;
+let _bmEmail     = null;
+
+function _showResetPwView() {
+    if (bmView) bmView.classList.remove('is-on');
+    if (manualView) manualView.classList.remove('is-on');
+    if (form) form.classList.add('is-reset');
+    const resetView = document.getElementById('resetPwView');
+    if (resetView) {
+        resetView.style.display = 'block';
+        setTimeout(() => document.getElementById('f-newpass')?.focus(), 250);
+    }
+}
+
+(async function initView() {
+    const hash = window.location.hash || '';
+    const search = window.location.search || '';
+    if (hash.includes('type=recovery') || search.includes('type=recovery') || 
+        hash.includes('mode=reset-password') || search.includes('mode=reset-password')) {
+        _showResetPwView();
+        return;
+    }
+
+    // Escuchar evento PASSWORD_RECOVERY si el token llega por callback asíncrono
+    const sb = getSB();
+    if (sb) {
+        sb.auth.onAuthStateChange((event) => {
+            if (event === 'PASSWORD_RECOVERY') {
+                console.log('[AUTH] Evento PASSWORD_RECOVERY activado');
+                _showResetPwView();
+            }
+        });
+    }
+
+    _bmSupported = await BM.isSupported();
+
+    if (_bmSupported) {
+        const map    = BM.getMap();
+        const emails = Object.keys(map);
+        if (emails.length > 0) {
+            _bmEmail = emails[0];
+            _showBmView(_bmEmail);
+            // Auto-lanzar biometría tras un pequeño delay (la UI necesita renderizarse)
+            setTimeout(() => _triggerBiometric(), 400);
+            return;
+        }
+    }
+
+    _showManualView();
+})();
+
+function _showBmView(email) {
+    const label = BM.getLabel();
+    const icon  = BM.getIcon();
+
+    bmHero.innerHTML = `
+        <div class="bm-hero-icon">${icon}</div>
+        <div class="bm-status" id="bmStatus"></div>
+    `;
+    _setBmStatus('verifying', label);
+
+    // Pintar modal de enroll
+    bmIcon.innerHTML = icon;
+    bmTitle.textContent = `Activar ${label}`;
+    bmDesc.textContent  = `Usa tu ${label} para ingresar más rápido la próxima vez.`;
+    bmActivateTxt.textContent = `Activar ${label}`;
+
+    if (form) form.classList.remove('is-reset');
+    bmView.classList.add('is-on');
+    manualView.classList.remove('is-on');
+}
+
+function _setBmStatus(state, label) {
+    const lbl = label || BM.getLabel();
+    const bmStatus = document.getElementById('bmStatus');
+    if (!bmStatus) return;
+
+    // Ocultar links durante verificación
+    const linksEl = bmView.querySelector('.login-links');
+    if (linksEl) {
+        linksEl.style.display = (state === 'verifying' || state === 'ok') ? 'none' : 'flex';
+    }
+
+    // Hero fullscreen compartido con el flujo manual
+    const heroEl    = document.getElementById('loginLoadingHero');
+    const spinnerEl = document.getElementById('loginLoadingSpinner');
+    const checkEl   = document.getElementById('loginLoadingCheck');
+    const textEl    = document.getElementById('loginLoadingText');
+    const headEl    = document.querySelector('.login-head');
+    const footEl    = document.querySelector('.login-foot');
+
+    if (state === 'verifying') {
+        bmStatus.className = 'bm-status';
+        bmStatus.innerHTML = '';
+        // Ocultar el ícono biométrico — el hero fullscreen lo reemplaza
+        if (bmHero) bmHero.style.display = 'none';
+        if (headEl)   headEl.style.display   = 'none';
+        if (footEl)   footEl.style.display   = 'none';
+        if (heroEl)   { heroEl.style.display = 'flex'; heroEl.classList.add('is-fullscreen'); }
+        if (spinnerEl) spinnerEl.style.display = 'block';
+        if (checkEl)   checkEl.style.display   = 'none';
+        if (textEl)    { textEl.textContent = `Verificando ${lbl}...`; textEl.classList.remove('ok'); }
+    } else if (state === 'ok') {
+        bmStatus.className = 'bm-status ok';
+        bmStatus.innerHTML = '';
+        // Ocultar el ícono biométrico — el hero fullscreen lo reemplaza
+        if (bmHero) bmHero.style.display = 'none';
+        if (headEl)   headEl.style.display   = 'none';
+        if (footEl)   footEl.style.display   = 'none';
+        if (heroEl)   { heroEl.style.display = 'flex'; heroEl.classList.add('is-fullscreen'); }
+        if (spinnerEl) spinnerEl.style.display = 'block';
+        if (checkEl)   checkEl.style.display   = 'none';
+        if (textEl)    { textEl.textContent = '¡Bienvenido!'; textEl.classList.add('ok'); }
+    } else if (state === 'retry') {
+        // Restaurar vista biométrica normal — devolver el ícono biométrico
+        if (bmHero) bmHero.style.display = '';
+        if (heroEl)   { heroEl.style.display = 'none'; heroEl.classList.remove('is-fullscreen'); }
+        if (headEl)   headEl.style.display   = '';
+        if (footEl)   footEl.style.display   = '';
+        if (textEl)   textEl.classList.remove('ok');
+        bmStatus.className = 'bm-status';
+        bmStatus.innerHTML = `<span style="color:var(--color-text-muted);font-size:.8rem;cursor:pointer;text-decoration:underline" id="retryBmLink">Toca aquí para reintentar</span>`;
+        document.getElementById('retryBmLink')?.addEventListener('click', () => {
+            _setBmStatus('verifying', lbl);
+            _triggerBiometric();
+        });
+    }
+}
+
+async function _triggerBiometric() {
+    if (!_bmEmail) return;
+    const credId = BM.getCredentialId(_bmEmail);
+    if (!credId) return;
+
+    hideErr();
+    try {
+        // 1. Verificar biometría en hardware (dispara el diálogo del SO)
+        await BM.assertCredential(credId);
+
+        // 2. Obtener sesión del servidor
+        const res = await fetch(`${FUNCTIONS_URL}/biometric-auth`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'authenticate', email: _bmEmail, credential_id: credId }),
+        });
+        const result = await res.json();
+        if (!res.ok || !result.success) throw new Error(result.error || 'Error en el servidor.');
+
+        // 3. Establecer sesión
+        const sb = getSB();
+        if (!sb) throw new Error('Sin conexión al servidor.');
+        const { error: sessErr } = await sb.auth.setSession(result.session);
+        if (sessErr) throw sessErr;
+
+        _setBmStatus('ok');
+        setTimeout(_redirectAfterLogin, 600);
+
+    } catch (err) {
+        if (err.name === 'NotAllowedError') {
+            // Usuario canceló → mostrar opción de reintentar
+            _setBmStatus('retry');
+        } else {
+            showErr(err.message || 'Error biométrico. Intenta con contraseña.');
+            _setBmStatus('retry');
+        }
+    }
+}
+
+function _showManualView() {
+    if (form) form.classList.remove('is-reset');
+    bmView.classList.remove('is-on');
+    manualView.classList.add('is-on');
+    // Limpiar hero fullscreen si quedó activo desde el flujo biométrico
+    const heroEl = document.getElementById('loginLoadingHero');
+    const headEl = document.querySelector('.login-head');
+    const footEl = document.querySelector('.login-foot');
+    if (heroEl)  { heroEl.style.display = 'none'; heroEl.classList.remove('is-fullscreen'); }
+    if (headEl)  headEl.style.display = '';
+    if (footEl)  footEl.style.display = '';
+    if (bmHero)  bmHero.style.display = '';
+    emailEl.focus();
+}
+
+function _redirectAfterLogin() {
+    _tempPass = null;
+    try { localStorage.setItem('calidad_login_timestamp', String(Date.now())); } catch (_) {}
+    const dest = sessionStorage.getItem('auth_redirect') || 'index.html';
+    sessionStorage.removeItem('auth_redirect');
+    // Marcar que viene de un gesto de login — permite disparar el saludo en index.html
+    sessionStorage.setItem('_from_login_gesture', '1');
+    window.location.replace(/login/i.test(dest) ? 'index.html' : dest);
+}
+
+/* ── Botón "Ingresar con contraseña" ── */
+switchToManualBtn.addEventListener('click', () => _showManualView());
+
+/* ═══════════════════════════════════════════════════════════════
+   MODAL DE ACTIVACIÓN BIOMÉTRICA (post login manual)
+═══════════════════════════════════════════════════════════════ */
+let _tempPass = null;
+
+function _showBmModal(email) {
+    // Pintar ícono del dispositivo pero texto genérico
+    const icon  = BM.getIcon();
+    bmIcon.innerHTML          = icon;
+    bmTitle.textContent       = 'Activar biometría';
+    bmDesc.textContent        = 'Usa tu biometría para ingresar más rápido la próxima vez.';
+    bmActivateTxt.textContent = 'Activar biometría';
+
+    bmBackdrop.classList.add('open');
+
+    bmActivate.onclick = async () => {
+        if (!_tempPass) { bmBackdrop.classList.remove('open'); showErrManual('Sesión expirada, inicia sesión de nuevo.'); return; }
+        bmActivate.disabled = true;
+        const spinEl = document.createElement('div');
+        spinEl.className = 'spin';
+        bmActivate.prepend(spinEl);
+        bmActivateTxt.textContent = 'Activando...';
+
+        try {
+            const credId = await BM.createCredential(email);
+
+            const res = await fetch(`${FUNCTIONS_URL}/biometric-auth`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'enroll', email, password: _tempPass, credential_id: credId }),
+            });
+            const result = await res.json();
+            if (!res.ok || !result.success) throw new Error(result.error || 'Error en el servidor.');
+
+            BM.saveCredential(email, credId);
+            _tempPass = null;
+            bmBackdrop.classList.remove('open');
+            // Marcar el botón con palomita de confirmación
+            if (clearCredsBtn2) {
+                clearCredsBtn2.innerHTML = `<span style="color:#3f51b5;margin-right:4px;font-weight:700">✓</span><span>Activar biometría</span>`;
+            }
+            setOk('Biometría activada');
+            setTimeout(_redirectAfterLogin, 700);
+
+        } catch (err) {
+            bmActivate.disabled = false;
+            spinEl.remove();
+            bmActivateTxt.textContent = 'Activar biometría';
+            bmBackdrop.classList.remove('open');
+            if (err.name === 'NotAllowedError') {
+                // Usuario canceló → quedarse en el login, puede reintentar o continuar
+            } else {
+                _tempPass = null;
+                showErrManual('No se pudo activar: ' + (err.message || 'Error desconocido.'));
+            }
+        }
+    };
+
+    bmSkip.onclick = () => {
+        _tempPass = null;
+        bmBackdrop.classList.remove('open');
+        _redirectAfterLogin();
+    };
+    bmBackdrop.onclick = (e) => { if (e.target === bmBackdrop) bmSkip.click(); };
+}
+
+/* ── Toggle contraseña ── */
+let pwVisible = false;
+pwToggle.addEventListener('click', () => {
+    pwVisible = !pwVisible;
+    passEl.type = pwVisible ? 'text' : 'password';
+    eyeIcon.innerHTML = pwVisible
+        ? `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>`
+        : `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>`;
+});
+
+/* ── UI Helpers — vista restablecer contraseña ── */
+const errBoxReset = document.getElementById('errBoxReset');
+const errTxtReset = document.getElementById('errTxtReset');
+function showErrReset(msg) { 
+    if (errTxtReset) errTxtReset.textContent = msg; 
+    if (errBoxReset) errBoxReset.className = 'err-box show'; 
+}
+function hideErrReset() { 
+    if (errBoxReset) errBoxReset.className = 'err-box'; 
+}
+
+/* ── Toggle nueva contraseña ── */
+const pwToggleNew = document.getElementById('pwToggleNew');
+const eyeIconNew  = document.getElementById('eyeIconNew');
+const newPassEl   = document.getElementById('f-newpass');
+const confirmPassEl = document.getElementById('f-confirmpass');
+let pwNewVisible = false;
+
+if (pwToggleNew && newPassEl && eyeIconNew) {
+    pwToggleNew.addEventListener('click', () => {
+        pwNewVisible = !pwNewVisible;
+        newPassEl.type = pwNewVisible ? 'text' : 'password';
+        eyeIconNew.innerHTML = pwNewVisible
+            ? `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>`
+            : `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>`;
+    });
+}
+
+/* ── Cancelar restablecimiento y volver al login ── */
+const cancelResetBtn = document.getElementById('cancelResetBtn');
+if (cancelResetBtn) {
+    cancelResetBtn.addEventListener('click', () => {
+        if (window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname);
+        }
+        document.getElementById('resetPwView').style.display = 'none';
+        if (form) form.classList.remove('is-reset');
+        _showManualView();
+    });
+}
+
+/* ── Guardar nueva contraseña ── */
+const saveNewPwBtn = document.getElementById('saveNewPwBtn');
+if (saveNewPwBtn) {
+    saveNewPwBtn.addEventListener('click', async () => {
+        hideErrReset();
+        const p1 = (newPassEl?.value || '').trim();
+        const p2 = (confirmPassEl?.value || '').trim();
+
+        if (!p1 || p1.length < 6) {
+            showErrReset('La contraseña debe tener al menos 6 caracteres.');
+            newPassEl?.focus();
+            return;
+        }
+        if (p1 !== p2) {
+            showErrReset('Las contraseñas no coinciden. Verifica de nuevo.');
+            confirmPassEl?.focus();
+            return;
+        }
+
+        saveNewPwBtn.disabled = true;
+        const savePwBtnTxt = document.getElementById('savePwBtnTxt');
+        if (savePwBtnTxt) savePwBtnTxt.textContent = 'Actualizando...';
+
+        try {
+            const sb = getSB();
+            if (!sb) throw new Error('Sin conexión con el servidor.');
+
+            const { data, error } = await sb.auth.updateUser({ password: p1 });
+            if (error) throw error;
+
+            // Limpiar credenciales biométricas locales anteriores (ya no coinciden con la nueva clave)
+            BM.clearAll();
+
+            // Limpiar parámetros de la URL
+            if (window.history.replaceState) {
+                window.history.replaceState(null, '', window.location.pathname);
+            }
+
+            saveNewPwBtn.style.display = 'none';
+            const resetStatus = document.getElementById('resetStatus');
+            if (resetStatus) {
+                resetStatus.style.display = 'flex';
+                resetStatus.className = 'bm-status ok';
+                resetStatus.innerHTML = `<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><polyline points="20 6 9 17 4 12"/></svg><span>¡Contraseña actualizada!</span>`;
+            }
+
+            // Redirigir a la app tras éxito
+            setTimeout(() => {
+                sessionStorage.setItem('_from_login_gesture', '1');
+                window.location.replace('index.html');
+            }, 1200);
+
+        } catch (err) {
+            saveNewPwBtn.disabled = false;
+            if (savePwBtnTxt) savePwBtnTxt.textContent = 'Guardar contraseña';
+            const m = err.message || '';
+            if (/same_password/i.test(m)) {
+                showErrReset('La nueva contraseña debe ser diferente a la anterior.');
+            } else if (/expired|invalid/i.test(m)) {
+                showErrReset('El enlace ha expirado o es inválido. Solicita uno nuevo.');
+            } else {
+                showErrReset(m || 'Error al actualizar la contraseña.');
+            }
+        }
+    });
+}
+
+/* ── Recuperar contraseña ── */
+forgotBtn.addEventListener('click', async () => {
+    const email = emailEl.value.trim();
+    if (!email || !email.includes('@')) {
+        showErrManual('Ingresa tu correo en el campo superior primero.'); 
+        emailEl.focus(); 
+        return;
+    }
+    hideErrManual(); 
+    setLoading(true, 'Enviando enlace seguro...');
+
+    const redirectUrl = 'https://local.soporte1grupotdm.workers.dev/login.html';
+
+    try {
+        // 1. Intentar enviar con Edge Function 'emails' (vía GAS y con plantilla oficial Grupo TDM)
+        let enviado = false;
+        try {
+            const res = await fetch(`${FUNCTIONS_URL}/emails`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    accion: 'RECUPERAR_PASSWORD',
+                    email: email,
+                    redirectTo: redirectUrl
+                })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok && data.success) {
+                enviado = true;
+            } else {
+                console.warn('[AUTH] Edge function emails aviso:', data.message);
+            }
+        } catch (fnErr) {
+            console.warn('[AUTH] Error llamando Edge Function emails:', fnErr);
+        }
+
+        // 2. Si no se pudo por Edge Function, fallback nativo a Supabase Auth
+        if (!enviado) {
+            console.log('[AUTH] Utilizando canal de recuperación directo de Supabase Auth');
+            const { error: sbErr } = await getSB().auth.resetPasswordForEmail(email, {
+                redirectTo: redirectUrl
+            });
+            if (sbErr) throw sbErr;
+        }
+
+        // 3. Confirmación corta en azul según diseño
+        setOk('¡Correo enviado!');
+        setTimeout(() => {
+            setLoading(false);
+            loginBtn.style.display = '';
+        }, 3500);
+    } catch (err) {
+        console.error('[AUTH] Error en restablecimiento:', err);
+        // Mensaje genérico de seguridad corto en azul
+        setOk('¡Correo enviado!');
+        setTimeout(() => {
+            setLoading(false);
+            loginBtn.style.display = '';
+        }, 3500);
+    }
+});
+
+/* ── Eliminar credenciales (vista biométrica) ── */
+const clearCredsBtn = document.getElementById('clearCredsBtn');
+if (clearCredsBtn) {
+    clearCredsBtn.addEventListener('click', _clearAllCreds);
+}
+
+/* ── Toggle "Activar biometría" (vista manual) ── */
+const clearCredsBtn2  = document.getElementById('clearCredsBtn2');
+const bmLinkSep       = document.getElementById('bmLinkSep');
+const bmToggleCheck   = document.getElementById('bmToggleCheck');
+let   _bmActivar      = false;
+
+// Ocultar si ya hay credenciales guardadas
+(function initBmBtn() {
+    if (!clearCredsBtn2) return;
+    if (Object.keys(BM.getMap()).length > 0) {
+        // Tiene credenciales → mostrar "Eliminar credenciales" en vez del toggle
+        clearCredsBtn2.innerHTML = '<span>Eliminar credenciales</span>';
+        clearCredsBtn2.setAttribute('aria-pressed', 'false');
+        clearCredsBtn2.onclick = _clearAllCreds;
+    }
+}());
+
+if (clearCredsBtn2) {
+    clearCredsBtn2.addEventListener('click', () => {
+        _bmActivar = !_bmActivar;
+        clearCredsBtn2.setAttribute('aria-pressed', _bmActivar);
+        if (bmToggleCheck) bmToggleCheck.style.display = _bmActivar ? '' : 'none';
+    });
+}
+
+async function _clearAllCreds() {
+    const inBmView = bmView.classList.contains('is-on');
+    const showMsg  = (m) => inBmView ? showErr(m) : showErrManual(m);
+
+    // Indicar que está procesando
+    showMsg('Eliminando credenciales...');
+
+    // 1. Obtener access_token del localStorage ANTES de borrar nada
+    let accessToken = null;
+    try {
+        for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (!k || !k.includes('-auth-token')) continue;
+            const s = JSON.parse(localStorage.getItem(k) || 'null');
+            if (s && s.access_token) { accessToken = s.access_token; break; }
+        }
+    } catch (_) {}
+
+    // 2. Revocar en Supabase PRIMERO (esperar resultado)
+    let revokeOk = false;
+    const bmMap   = BM.getMap();
+    const bmEmail = Object.keys(bmMap)[0] || '';
+    const bmCred  = bmEmail ? bmMap[bmEmail] : '';
+
+    if (bmCred) {
+        try {
+            // Intento A: revoke con token de sesión (más seguro)
+            if (accessToken) {
+                const res = await fetch(`${FUNCTIONS_URL}/biometric-auth`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type':  'application/json',
+                        'Authorization': `Bearer ${accessToken}`,
+                    },
+                    body: JSON.stringify({ action: 'revoke', email: bmEmail, credential_id: bmCred }),
+                });
+                const rawA = await res.text();
+                let resultA = {};
+                try { resultA = JSON.parse(rawA); } catch (_) {}
+                console.log('[BM] Revoke (token) status:', res.status, rawA);
+                revokeOk = res.ok && resultA.success;
+            }
+
+            // Intento B: revoke_by_credential si A falló o no había token
+            if (!revokeOk) {
+                const res2 = await fetch(`${FUNCTIONS_URL}/biometric-auth`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'revoke_by_credential', email: bmEmail, credential_id: bmCred }),
+                });
+                const rawB = await res2.text();
+                let resultB = {};
+                try { resultB = JSON.parse(rawB); } catch (_) {}
+                console.log('[BM] Revoke (credId) status:', res2.status, rawB);
+                revokeOk = res2.ok && resultB.success;
+            }
+        } catch (e) {
+            console.warn('[BM] Revoke error de red:', e);
+        }
+    } else {
+        // Sin credential_id local no hay nada que revocar en Supabase
+        revokeOk = true;
+    }
+
+    // 3. Solo si el revoke remoto fue exitoso (o no había sesión),
+    //    limpiar localStorage y mapa local
+    if (revokeOk) {
+        let cleared = 0;
+        for (let i = localStorage.length - 1; i >= 0; i--) {
+            const k = localStorage.key(i);
+            if (k && (k.includes('-auth-token') || k.startsWith('sb-'))) {
+                localStorage.removeItem(k);
+                cleared++;
+            }
+        }
+        BM.clearAll();
+        sessionStorage.clear();
+
+        const msg = cleared > 0 ? `${cleared} credenciales eliminadas.` : 'Credenciales biométricas eliminadas.';
+        showMsg(msg);
+        setTimeout(() => window.location.reload(), 1200);
+    } else {
+        showMsg('No se pudo conectar con el servidor. Intenta de nuevo.');
+    }
+}
+
+/* ── Submit (vista manual) ── */
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    hideErrManual();
+    const email = emailEl.value.trim();
+    const pass  = passEl.value;
+    if (!email || !pass)      return showErrManual('Completa todos los campos.');
+    if (!email.includes('@')) return showErrManual('Ingresa un correo válido.');
+
+    setLoading(true, 'Verificando...');
+    try {
+        const sb = getSB();
+        if (!sb) throw new Error('Sin conexión al servidor.');
+        const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
+        if (error) throw error;
+        if (!data.session) throw new Error('No se pudo establecer la sesión.');
+
+        _tempPass = pass;
+        passEl.value = '';
+        setOk('¡Bienvenido!');
+
+        // Si el toggle "Activar biometría" está marcado → mostrar modal.
+        // En cualquier otro caso → redirigir directo.
+        if (_bmActivar && _bmSupported && !BM.hasCredential(email)) {
+            setTimeout(() => _showBmModal(email), 800);
+        } else {
+            setTimeout(_redirectAfterLogin, 600);
+        }
+
+    } catch (err) {
+        _tempPass = null;
+        setLoading(false);
+        passEl.value = ''; passEl.focus();
+        const m = err.message || '';
+        if (/invalid.login|invalid_credentials/i.test(m)) showErrManual('Correo o contraseña incorrectos.');
+        else if (/not confirmed/i.test(m))                showErrManual('Confirma tu correo antes de ingresar.');
+        else if (/too many|rate.limit/i.test(m))          showErrManual('Demasiados intentos. Espera un momento.');
+        else if (/network|fetch|failed/i.test(m))         showErrManual('Sin conexión. Verifica tu red.');
+        else showErrManual(m || 'Error al ingresar. Inténtalo de nuevo.');
+    }
+});
+
+/* ── UI Helpers — vista biométrica ── */
+function showErr(msg)    { errTxt.textContent = msg; errBox.className = 'err-box show'; }
+function hideErr()       { errBox.className = 'err-box'; }
+
+/* ── UI Helpers — vista manual ── */
+const errBoxManual = document.getElementById('errBoxManual');
+const errTxtManual = document.getElementById('errTxtManual');
+function showErrManual(msg) { errTxtManual.textContent = msg; errBoxManual.className = 'err-box show'; }
+function hideErrManual()    { errBoxManual.className = 'err-box'; }
+
+function setLoading(on, label) {
+    loginBtn.disabled = emailEl.disabled = passEl.disabled = on;
+    loginBtn.style.display = on ? 'none' : '';
+
+    const heroEl   = document.getElementById('loginLoadingHero');
+    const fieldsEl = document.getElementById('loginFormFields');
+    const spinnerEl = document.getElementById('loginLoadingSpinner');
+    const checkEl  = document.getElementById('loginLoadingCheck');
+    const textEl   = document.getElementById('loginLoadingText');
+    const headEl   = document.querySelector('.login-head');
+    const footEl   = document.querySelector('.login-foot');
+
+    if (on) {
+        // Ocultar logo, campos y pie — fullscreen desde el primer estado
+        if (fieldsEl) fieldsEl.classList.add('hidden');
+        if (headEl)   headEl.style.display = 'none';
+        if (footEl)   footEl.style.display = 'none';
+        if (heroEl)   { heroEl.style.display = 'flex'; heroEl.classList.add('is-fullscreen'); }
+        // Actualizar texto
+        if (textEl) { textEl.textContent = label; textEl.classList.remove('ok'); }
+        // Mostrar spinner, ocultar check
+        if (spinnerEl) spinnerEl.style.display = 'block';
+        if (checkEl)   checkEl.style.display = 'none';
+    } else {
+        // Restaurar todo — formulario + logo + pie
+        if (fieldsEl) fieldsEl.classList.remove('hidden');
+        if (heroEl)   { heroEl.style.display = 'none'; heroEl.classList.remove('is-fullscreen'); }
+        if (headEl)   headEl.style.display = '';
+        if (footEl)   footEl.style.display = '';
+    }
+}
+
+function setOk(label) {
+    loginBtn.style.display = 'none';
+
+    const heroEl   = document.getElementById('loginLoadingHero');
+    const fieldsEl = document.getElementById('loginFormFields');
+    const spinnerEl = document.getElementById('loginLoadingSpinner');
+    const checkEl  = document.getElementById('loginLoadingCheck');
+    const textEl   = document.getElementById('loginLoadingText');
+    const headEl   = document.querySelector('.login-head');
+    const footEl   = document.querySelector('.login-foot');
+
+    // Fullscreen: ocultar logo, campos, pie — solo queda el hero
+    if (fieldsEl) fieldsEl.classList.add('hidden');
+    if (headEl)  headEl.style.display = 'none';
+    if (footEl)  footEl.style.display = 'none';
+    if (heroEl)  { heroEl.style.display = 'flex'; heroEl.classList.add('is-fullscreen'); }
+
+    // Spinner visible, checkmark oculto
+    if (spinnerEl) spinnerEl.style.display = 'block';
+    if (checkEl)   checkEl.style.display = 'none';
+
+    // Texto de bienvenida
+    if (textEl) { textEl.textContent = label; textEl.classList.add('ok'); }
+}
+
+/* ── Lógica del Menú Desplegable de Soporte ── */
+(function initSupportDropdown() {
+    const wrapper = document.getElementById('supportPillWrapper');
+    const btn = document.getElementById('supportPillBtn');
+    const menu = document.getElementById('supportMenu');
+    if (!wrapper || !btn || !menu) return;
+
+    function openMenu() {
+        menu.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        const first = menu.querySelector('a');
+        if (first) first.focus();
+    }
+
+    function closeMenu() {
+        menu.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+    }
+
+    btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = menu.classList.contains('open');
+        if (isOpen) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
+    });
+
+    menu.querySelectorAll('.support-menu-item').forEach(item => {
+        item.addEventListener('click', () => {
+            closeMenu();
+        });
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!wrapper.contains(e.target)) {
+            closeMenu();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.classList.contains('open')) {
+            closeMenu();
+            btn.focus();
+        }
+    });
+})();
+
+</script>
+
+</body>
+</html>

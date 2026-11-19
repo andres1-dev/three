@@ -1,0 +1,575 @@
+/* ============================================================================
+   Cuenta de cobro · Hoja de estilos del adaptador de entrada.
+
+   Dos ideas mandan en este archivo:
+
+   1. El documento vive en una hoja de tamaño CARTA (8.5 x 11 pulgadas). Lo que
+      se ve en pantalla es exactamente lo que sale por la impresora y lo que se
+      guarda en el PDF: misma hoja, mismo margen, misma escala.
+   2. Nada de la interfaz (barra de acciones, botones, avisos) forma parte del
+      documento: se ocultan al imprimir y no se capturan al generar el PDF.
+   ========================================================================== */
+
+/* --- Medidas de la hoja y paleta ------------------------------------------ */
+:root {
+  --ancho-hoja: 8.5in;   /* 215,9 mm: ancho carta */
+  --alto-hoja: 11in;     /* 279,4 mm: alto carta  */
+  --margen-hoja: 0.5in;  /* 12,7 mm de margen interno de la hoja */
+
+  --tinta: #2c4a6b;
+  --tinta-media: #3a5570;
+  --tinta-tenue: #5a7590;
+  --linea: #a8bcd0;
+  --linea-fuerte: #7a95b0;
+  --fondo: #f3f6fa;
+}
+
+/* --- Reinicio ------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(145deg, #f3f6fa 0%, #e4eaf2 100%);
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--tinta-media);
+  min-height: 100vh;
+  padding-bottom: 2.5rem;
+}
+
+/* Contenedor de montaje de la vista (adaptador de entrada). */
+#app {
+  display: contents;
+}
+
+/* Columna única: barra de acciones arriba, avisos y hoja debajo. */
+.interfaz {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* --- Barra de acciones: SIEMPRE arriba de la hoja ------------------------- */
+.barra-acciones {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem 1rem;
+  background: rgba(243, 246, 250, 0.94);
+  border-bottom: 1px solid rgba(168, 188, 208, 0.5);
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1.6rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: var(--tinta);
+  border: 1.5px solid var(--tinta);
+  border-radius: 3rem;
+  cursor: pointer;
+  box-shadow: 0 10px 20px -10px rgba(44, 74, 107, 0.55);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.boton:hover:not(:disabled) {
+  background: #1e3a5f;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 24px -10px rgba(44, 74, 107, 0.6);
+}
+
+.boton:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.boton:disabled {
+  opacity: 0.65;
+  cursor: progress;
+  transform: none;
+}
+
+.boton i {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.boton--secundario {
+  color: var(--tinta);
+  background: #ffffff;
+  border-color: var(--linea-fuerte);
+  box-shadow: 0 10px 20px -12px rgba(44, 74, 107, 0.45);
+}
+
+.boton--secundario:hover:not(:disabled) {
+  background: #eef4fa;
+}
+
+/* --- Hoja carta ----------------------------------------------------------
+   `.lienzo` reserva en pantalla el espacio que ocupa la hoja ya escalada;
+   `.hoja` es la página carta de verdad, con su margen interno. */
+.lienzo {
+  --escala-pantalla: 1;
+  flex: none;
+  width: calc(var(--ancho-hoja) * var(--escala-pantalla, 1));
+  height: calc(var(--alto-hoja) * var(--escala-pantalla, 1));
+}
+
+.hoja {
+  width: var(--ancho-hoja);
+  height: var(--alto-hoja);
+  padding: var(--margen-hoja);
+  background: #ffffff;
+  /* Aspecto de hoja en pantalla: al imprimir y al capturar el PDF se anula
+     (abajo), porque el papel ya es la hoja y ahí solo debe verse el marco. */
+  border: 1px solid #d7e1ec;
+  border-radius: 1.25rem;
+  box-shadow: 0 20px 44px -22px rgba(30, 58, 95, 0.4), 0 6px 16px -10px rgba(30, 58, 95, 0.16);
+  overflow: hidden;
+  transform: scale(var(--escala-pantalla, 1));
+  transform-origin: top left;
+}
+
+/* Marco interior del documento: parte del documento, así que se imprime y se
+   captura en el PDF igual que se ve en pantalla. El documento respira un poco
+   por dentro del marco. */
+.marco {
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--tinta);
+  border-radius: 1rem;
+  padding: 24px 30px 26px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Área útil del marco. Si el contenido es más alto que la página, la vista
+   baja `--escala-ajuste` para que todo siga cabiendo en una sola hoja. */
+.documento {
+  --escala-ajuste: 1;
+  width: calc(100% / var(--escala-ajuste, 1));
+  height: 100%;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--tinta-media);
+  transform: scale(var(--escala-ajuste, 1));
+  transform-origin: top left;
+}
+
+/* --- Documento: ritmo vertical calculado para una sola hoja carta ---------
+   El alto útil de la hoja es de 10in (960 px CSS), y del marco quedan unos
+   900 px para el documento. El bloque de firmas se ancla al pie con
+   `margin-top: auto`, así la hoja queda completa sin desbordarse. */
+.fecha {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 13px;
+  color: var(--tinta-media);
+  /* La fecha queda claramente separada del encabezado (HACEMOS MODA S.A.S). */
+  margin-bottom: 48px;
+}
+
+.fecha strong {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--tinta);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.5px;
+  color: var(--tinta);
+  margin-bottom: 2px;
+}
+
+.header .nit {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tinta-tenue);
+}
+
+.debe-a {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--tinta);
+  margin: 18px 0 14px;
+}
+
+/* Filas de datos: el rótulo queda centrado frente al valor y con un tamaño
+   proporcional a él. */
+.data-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 9px;
+}
+
+.data-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--tinta);
+  text-align: right;
+}
+
+.data-value {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--tinta-media);
+  border-bottom: 1.5px solid var(--linea);
+  padding-bottom: 3px;
+  padding-left: 4px;
+}
+
+/* Por concepto de */
+.concepto-label {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--tinta);
+  margin: 22px 0 12px;
+}
+
+.concepto-value {
+  width: 90%;
+  margin: 0 auto 20px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--tinta);
+  border-bottom: 2px solid var(--linea);
+  padding-bottom: 6px;
+}
+
+/* Total y letras */
+.total-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.total-line .label {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--tinta);
+  min-width: 64px;
+}
+
+.total-line .value-box {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+  color: var(--tinta);
+  background: #f5f9fd;
+  border: 2px solid var(--linea-fuerte);
+  border-radius: 0.6rem;
+  padding: 5px 20px;
+}
+
+.total-line .value-text {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--tinta-media);
+  border-bottom: 1.5px solid var(--linea);
+  padding: 4px 10px;
+}
+
+/* Tabla de requerimientos tributarios */
+.tabla {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  /* Aire extra entre la línea LETRAS y la tabla de retenciones. */
+  margin-top: 26px;
+  border: 1.5px solid var(--linea-fuerte);
+  border-radius: 0.8rem;
+  overflow: hidden;
+}
+
+.tabla th,
+.tabla td {
+  border-right: 1px solid var(--linea);
+  border-bottom: 1px solid var(--linea);
+  padding: 7px 8px;
+}
+
+.tabla th:last-child,
+.tabla td:last-child {
+  border-right: none;
+}
+
+.tabla tr:last-child td {
+  border-bottom: none;
+}
+
+.tabla th {
+  background: #e4ecf5;
+  color: var(--tinta);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  text-align: center;
+}
+
+.tabla th:first-child {
+  text-align: left;
+  padding-left: 12px;
+}
+
+.tabla td {
+  background: #ffffff;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--tinta-media);
+  text-align: center;
+}
+
+.tabla td:first-child {
+  text-align: left;
+  padding-left: 12px;
+}
+
+.tabla tbody tr:nth-child(even) td {
+  background: #f8fbfe;
+}
+
+.tabla .check {
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+/* Firmas: ancladas al pie de la hoja */
+.firmas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: auto;
+  padding-top: 22px;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.firma-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.firma-linea {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-bottom: 1.5px solid var(--linea-fuerte);
+  padding-bottom: 3px;
+}
+
+.firma-svg {
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  opacity: 0.9;
+}
+
+.firma-label {
+  width: 100%;
+  margin-top: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--tinta);
+}
+
+/* --- Avisos de la capa de presentación (errores y confirmaciones) --------- */
+.aviso {
+  max-width: 800px;
+  width: calc(100% - 2rem);
+  background: #ffffff;
+  border-radius: 1rem;
+  border-left: 6px solid var(--tinta);
+  box-shadow: 0 18px 36px -20px rgba(30, 58, 95, 0.35);
+  padding: 1rem 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--tinta-media);
+}
+
+.aviso strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 1rem;
+  color: var(--tinta);
+}
+
+.aviso p {
+  margin: 0;
+}
+
+.aviso code {
+  background: #eef4fa;
+  border-radius: 0.3rem;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.85rem;
+}
+
+.aviso-error {
+  border-left-color: #b23c3c;
+}
+
+.aviso-error strong {
+  color: #b23c3c;
+}
+
+.aviso-exito {
+  border-left-color: #2f7d5b;
+}
+
+.aviso-exito strong {
+  color: #2f7d5b;
+}
+
+.avisos {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* --- Impresión: una sola página carta, sin la interfaz --------------------
+   La hoja mide exactamente lo mismo que la página y `@page` no añade márgenes:
+   el margen de 12,7 mm lo pone la propia hoja, así el resultado es idéntico al
+   de la pantalla y al del PDF. Con `overflow: hidden` queda garantizado que
+   nunca se genere una segunda hoja. */
+@page {
+  size: letter portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    width: var(--ancho-hoja);
+    height: var(--alto-hoja);
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    overflow: hidden;
+  }
+
+  body {
+    display: block;
+  }
+
+  .interfaz {
+    display: block;
+    gap: 0;
+  }
+
+  .barra-acciones,
+  .avisos {
+    display: none !important;
+  }
+
+  .lienzo {
+    /* `!important` porque la vista fija esta escala como estilo en línea. */
+    --escala-pantalla: 1 !important;
+    width: var(--ancho-hoja) !important;
+    height: var(--alto-hoja) !important;
+  }
+
+  .hoja {
+    transform: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .marco {
+    border-color: var(--tinta);
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .documento {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* --- Captura para el PDF --------------------------------------------------
+   El PDF se fabrica a partir de la misma hoja: se devuelve la escala de
+   pantalla a 1 (y se esconde la barra) para que la captura sea siempre la
+   página carta completa, mida lo que mida la ventana. */
+.capturando-pdf .lienzo {
+  /* `!important` porque la vista fija esta escala como estilo en línea. */
+  --escala-pantalla: 1 !important;
+  width: var(--ancho-hoja) !important;
+  height: var(--alto-hoja) !important;
+}
+
+.capturando-pdf .hoja {
+  transform: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.capturando-pdf .barra-acciones,
+.capturando-pdf .avisos {
+  display: none !important;
+}

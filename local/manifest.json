@@ -1,0 +1,32 @@
+{
+  "name": "TDM · Sistema de Gestión",
+  "short_name": "TDM",
+  "description": "Sistema de gestión del Grupo TDM. Conecta y hace seguimiento a toda la operación, en tiempo real y desde cualquier dispositivo.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "es",
+  "icons": [
+    { "src": "assets/icons/favicon.svg",         "sizes": "any",     "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icons/apple-touch-icon.svg", "sizes": "180x180", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png",        "sizes": "512x512", "type": "image/png",     "purpose": "any" },
+    { "src": "assets/icons/icon-192.png",        "sizes": "192x192", "type": "image/png",     "purpose": "any" },
+    { "src": "assets/icons/icon-maskable.svg",   "sizes": "any",     "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "categories": ["business", "productivity"],
+  "shortcuts": [
+    {
+      "name": "Mis Apps",
+      "url": "./index.html#apps",
+      "icons": [{ "src": "assets/icons/favicon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "Mi Perfil",
+      "url": "./index.html#perfil",
+      "icons": [{ "src": "assets/icons/favicon.svg", "sizes": "any" }]
+    }
+  ]
+}
